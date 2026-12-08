@@ -471,6 +471,140 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   .hero .row{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- Seitenkopf, links ausgerichtet ---------- */
+.phead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:40px 0 24px}
+.phead>div:first-child{min-width:0;flex:1 1 420px}
+.phead .row{flex:none}
+.eyebrow{font-size:13px;color:var(--ink-3);margin:0 0 8px}
+.ptitle{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.01em;margin:0}
+.plead{color:var(--ink-2);font-size:15px;line-height:1.5;margin:12px 0 0;max-width:64ch}
+.small{font-size:12px}
+.section{padding:40px 0 16px}
+.section>.h2{text-align:left;font-size:clamp(30px,3.6vw,40px)}
+.section>.lead,.section>.plead{text-align:left;margin:8px 0 20px}
+.seg{margin:0 0 24px}
+.glabel{font-size:13px;color:var(--ink-3);margin:20px 0 8px}
+.glabel:first-child{margin-top:0}
+
+/* ---------- Vokabeln: Sterne + Heute ---------- */
+.vtop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:16px;align-items:start}
+.galaxy-p{padding:20px 24px 16px}
+.ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.ptop .h3{font-size:26px}
+.galaxy-p .galaxy{margin:8px auto 0;max-width:600px}
+.vside{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vside .today{margin-top:0;grid-template-columns:1fr 1fr}
+.vside .today .tc:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
+.vside .today .tc:nth-child(2){border-left:0}
+.vside .quick{margin-top:0}
+.vside .quick .h3{font-size:24px}
+@media (max-width:1100px){.vtop{grid-template-columns:1fr}.vside .today{grid-template-columns:1.3fr 1fr 1fr}.vside .today .tc:first-child{grid-column:auto;border-bottom:0}.vside .today .tc:nth-child(2){border-left:1px solid var(--line)}}
+
+/* ---------- Caesar ---------- */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start;margin-top:8px}
+.cside{display:flex;flex-direction:column;gap:12px;position:sticky;top:24px}
+.ctools{padding:12px}
+.ctools .h3{font-size:22px;padding:4px 8px 8px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 8px;color:var(--ink);transition:background-color .15s var(--ease)}
+.trow:hover:not(:disabled){background:var(--surface-2)}
+.trow:disabled{opacity:.45;cursor:default}
+.trow b{display:block;font-weight:500;font-size:14px}
+.trow small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
+.chev{color:var(--ink-3);font-size:18px;line-height:1;flex:none}
+.cside details.facts{margin-top:0;padding:16px 20px}
+.cside details.facts summary{font-size:22px}
+.factgrid.one{grid-template-columns:1fr;gap:12px}
+.bookh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 12px}
+.bookh:first-child{margin-top:8px}
+.bookh .h2{font-size:clamp(28px,3vw,34px)}
+.bookh .muted{font-size:14px}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.ctext{border:0;text-align:left;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:4px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease)}
+.ctext:hover{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ctext.now{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
+.ctext .cref{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ctext .star{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink-3)}
+.ctext .star.on{background:var(--ink-3);box-shadow:none}
+.ctext .star.full{background:var(--gold)}
+.ctext .la{font-family:var(--serif);font-size:24px;line-height:1.1;font-weight:500}
+.ctext .de{font-size:14px;color:var(--ink-2)}
+.ctext .meta{font-size:12px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
+#caeExamBox .examb{margin:0 0 16px}
+@media (max-width:1180px){.cgrid{grid-template-columns:1fr}.cside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}.cside details.facts{grid-column:1/-1}}
+@media (max-width:640px){.cside{grid-template-columns:1fr}}
+
+/* ---------- Reader: Caesar als Prosa ---------- */
+.wrap.rwrap{max-width:920px}
+.verses.prose .lat{font-size:clamp(20px,2.6vw,23px);line-height:1.5}
+.verses.prose li{padding:12px 0;align-items:start}
+.verses.prose .n{align-self:start;padding-top:6px}
+.verses.prose .tr{font-size:15px;line-height:1.5;margin-top:4px}
+.qctx.prose{font-size:19px;line-height:1.45}
+.moral.kern{font-style:normal}
+.moral small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--ink-3);margin-bottom:4px}
+.rnav{display:flex;justify-content:space-between;gap:8px;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.rn{border:0;background:none;text-align:left;padding:8px 12px;border-radius:10px;display:flex;flex-direction:column;gap:2px;max-width:48%;color:var(--ink)}
+.rn.nx{text-align:right;margin-left:auto}
+.rn:hover{background:var(--surface)}
+.rn small{font-size:12px;color:var(--ink-3)}
+.rn span{font-size:14px}
+
+/* ---------- Seitenleiste ab 1024 px ---------- */
+.side-foot{display:flex;align-items:center;gap:8px}
+.side-exam{border:0;background:none;text-align:left;border-radius:10px;color:var(--ink)}
+.side-exam small{display:block;font-size:12px;color:var(--ink-3)}
+.side-exam span{font-size:13px;color:var(--ink-2)}
+.side-exam b{font-family:var(--serif);font-weight:500;font-size:28px;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:1023px){.side-exam{display:none}}
+@media (min-width:1024px){
+  #app{padding-left:248px}
+  .top{position:fixed;left:0;top:0;bottom:0;width:248px;border-bottom:0;border-right:1px solid var(--line);background:var(--void-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .top .wrap{height:100%;max-width:none;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px 12px 16px;gap:0;overflow-y:auto}
+  .brand{padding:0 10px;margin-bottom:24px;min-height:36px;font-size:15px}
+  .tabs{flex-direction:column;gap:2px;background:none;padding:0;box-shadow:none;border-radius:0}
+  .tabs button{height:36px;padding:0 10px;font-size:14px;width:100%;justify-content:flex-start;gap:10px}
+  .tabs button:hover{color:var(--ink);background:var(--surface)}
+  .tabs button[aria-selected="true"]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+  .side-foot{margin-top:auto;flex-direction:column;align-items:stretch;gap:8px}
+  .side-exam{padding:12px;box-shadow:inset 0 0 0 1px var(--line)}
+  .side-exam:hover{background:var(--surface)}
+  .side-foot .ghost{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;font-size:14px;width:100%;text-align:left}
+  .side-foot .ghost svg{width:16px;height:16px}
+  .wrap{max-width:1200px;padding:0 40px;margin:0}
+  .sheet{left:calc(50% + 124px)}
+  .focus #app{padding-left:0}
+  .focus .top{display:none}
+  .focus .wrap{margin:0 auto}
+}
+@media (min-width:1600px){.wrap{max-width:1280px;padding:0 56px}}
+
+/* ---------- Tablet: kompakte Leiste oben ---------- */
+@media (min-width:761px) and (max-width:1023px){
+  .brand-t{display:none}
+  .top .ghost.hide-m span{display:none}
+  .top .ghost.hide-m{display:flex;align-items:center}
+  .top .ghost.hide-m svg{width:18px;height:18px}
+  .tabs button{padding:8px 12px}
+  .wrap{padding:0 24px}
+}
+
+/* ---------- Handy ---------- */
+@media (max-width:760px){
+  .phead{padding:24px 0 16px;align-items:stretch}
+  .phead>div:first-child{flex-basis:100%}
+  .phead .row .pill{flex:1}
+  .phead .row{width:100%}
+  .ptitle{font-size:40px}
+  .plead{font-size:14px}
+  .galaxy-p{padding:16px}
+  .clist{grid-template-columns:1fr}
+  .bookh{margin-top:24px}
+  .rnav{flex-direction:column}
+  .rn,.rn.nx{max-width:none;text-align:left;margin-left:0}
+  .view{padding-bottom:104px}
+  .focus .view{padding-bottom:32px}
+}
 </style>
 </head>
 <body>
@@ -479,35 +613,46 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 <header class="top"><div class="wrap">
   <button class="brand" data-tab="vok" aria-label="Navigium Learn">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="var(--gold)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="var(--ink-3)" stroke-width="1.4" transform="rotate(-24 12 12)"/><circle cx="20.4" cy="8.3" r="1.3" fill="var(--ink-2)"/></svg>
-    Navigium Learn
+    <span class="brand-t">Navigium Learn</span>
   </button>
   <nav class="tabs" role="tablist" aria-label="Bereiche">
-    <button role="tab" data-tab="vok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg>Vokabeln</button>
-    <button role="tab" data-tab="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5.5c3-1 5 0 7 1.5 2-1.5 4-2.5 7-1.5v13c-3-1-5 0-7 1.5-2-1.5-4-2.5-7-1.5z"/><path d="M12 7v13"/></svg>Fabeln</button>
-    <button role="tab" data-tab="gra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg>Grammatik</button>
-    <button role="tab" data-tab="pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>Fortschritt</button>
+    <button role="tab" data-tab="vok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg><span>Vokabeln</span></button>
+    <button role="tab" data-tab="cae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v8M9 11h6"/></svg><span>Caesar</span></button>
+    <button role="tab" data-tab="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5c3-1 5 0 7 1.5 2-1.5 4-2.5 7-1.5v13c-3-1-5 0-7 1.5-2-1.5-4-2.5-7-1.5z"/><path d="M12 7v13"/></svg><span>Phaedrus</span></button>
+    <button role="tab" data-tab="gra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg><span>Grammatik</span></button>
+    <button role="tab" data-tab="pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Fortschritt</span></button>
   </nav>
-  <button class="ghost hide-m" id="btnList">Wortliste</button>
+  <div class="side-foot">
+    <button class="side-exam hidden" id="sideExam"></button>
+    <button class="ghost hide-m" id="btnList"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Wortliste</span></button>
+  </div>
 </div></header>
 
 <!-- VOKABELN -->
 <main id="v-vok" class="view"><div class="wrap">
-  <section class="hero">
-    <h1 class="h-hero">Navigium</h1>
-    <p class="lead" id="vokLead">Jede Lektion ist ein Stern – je besser du sie kannst, desto heller leuchtet er.</p>
-    <div class="row c"><button class="pill primary" id="heroStart">Lernen starten</button><button class="pill secondary" id="heroPick">Auswahl ändern</button></div>
-    <div class="galaxy"><svg id="gal" viewBox="0 0 640 640" role="group" aria-label="Lektionen 1 bis 36 als Sterne"></svg><div class="cap">Tippe auf einen Stern, um die Lektion auszuwählen.</div></div>
-  </section>
-  <div id="todayBox"></div>
-  <div class="quick">
-    <button class="panel" id="goBlitz"><span class="h3">Blitzrunde</span><p>60 Sekunden, vier Antworten, Combo-Bonus. Mit deiner aktuellen Auswahl.</p><span class="go" id="blitzBest">Rekord: –</span></button>
-    <button class="panel" id="goLeech"><span class="h3">Problemwörter</span><p>Wörter, die du immer wieder vergisst – gezielt nachtrainieren.</p><span class="go" id="leechN">0 Wörter</span></button>
+  <header class="phead">
+    <div><h1 class="ptitle">Vokabeln</h1><p class="plead" id="vokLead"></p></div>
+    <div class="row"><button class="pill primary" id="heroStart">Lernen starten</button><button class="pill secondary" id="heroPick">Auswahl ändern</button></div>
+  </header>
+  <div class="vtop">
+    <section class="panel galaxy-p" aria-labelledby="galT">
+      <div class="ptop"><h2 class="h3" id="galT">Lektionen</h2><span class="muted small">Je heller der Stern, desto sicherer die Lektion</span></div>
+      <div class="galaxy"><svg id="gal" viewBox="0 0 640 640" role="group" aria-label="Lektionen 1 bis 36 als Sterne"></svg></div>
+      <div class="cap">Tippe auf einen Stern, um die Lektion auszuwählen</div>
+    </section>
+    <div class="vside">
+      <div id="todayBox"></div>
+      <div class="quick">
+        <button class="panel" id="goBlitz"><span class="h3">Blitzrunde</span><p>60 Sekunden, vier Antworten, Combo-Bonus. Mit deiner aktuellen Auswahl.</p><span class="go" id="blitzBest">Rekord: –</span></button>
+        <button class="panel" id="goLeech"><span class="h3">Problemwörter</span><p>Wörter, die du immer wieder vergisst, gezielt nachtrainieren.</p><span class="go" id="leechN">0 Wörter</span></button>
+      </div>
+    </div>
   </div>
   <section class="section" id="pick">
     <h2 class="h2">Was möchtest du lernen?</h2>
-    <p class="lead">Lektionen, Fabel-Wortschatz, Themen oder Wortarten.</p>
+    <p class="plead">Lektionen, Caesar- und Fabel-Wortschatz, Themen oder Wortarten</p>
     <div class="seg" role="tablist" id="modeSeg">
-      <button data-mode="lessons">Lektionen</button><button data-mode="fables">Fabeln</button><button data-mode="themes">Themen</button><button data-mode="pos">Wortarten</button>
+      <button data-mode="lessons">Lektionen</button><button data-mode="caesar">Caesar</button><button data-mode="fables">Fabeln</button><button data-mode="themes">Themen</button><button data-mode="pos">Wortarten</button>
     </div>
     <div class="tools"><span id="selInfo"></span><span><button class="ghost" id="selAll">Alle</button><button class="ghost" id="selNone">Keine</button></span></div>
     <div class="grid" id="chips"></div>
@@ -516,7 +661,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
       <div class="opt"><label>Neue Karten pro Runde</label><div class="seg" id="newSeg"><button data-n="10">10</button><button data-n="20">20</button><button data-n="30">30</button><button data-n="50">50</button></div></div>
     </div>
     <div class="dock"><div class="dock-in"><div class="txt" id="dockTxt"></div><button class="pill primary" id="dockStart">Starten</button></div></div>
-    <div class="row c" style="margin-top:22px"><button class="ghost" id="btnList2">Wortliste ansehen</button><button class="ghost" id="btnReset">Fortschritt zurücksetzen</button></div>
+    <div class="row" style="margin-top:24px"><button class="ghost" id="btnList2">Wortliste ansehen</button><button class="ghost" id="btnReset">Fortschritt zurücksetzen</button></div>
   </section>
 </div></main>
 
@@ -556,12 +701,37 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   <ul class="wl" id="wl"></ul>
 </div></main>
 
+<!-- CAESAR -->
+<main id="v-cae" class="view hidden"><div class="wrap">
+  <header class="phead">
+    <div><div class="eyebrow">Gaius Iulius Caesar</div><h1 class="ptitle">De bello Gallico</h1><p class="plead" id="caeLead"></p></div>
+    <div class="row"><button class="pill primary" id="caeNext">Weiterlesen</button><button class="pill secondary" id="caeExam">Probeklausur</button></div>
+  </header>
+  <div id="caeExamBox"></div>
+  <div class="cgrid">
+    <section class="csec" id="caeTexts"></section>
+    <aside class="cside">
+      <div class="panel ctools">
+        <h2 class="h3">Üben</h2>
+        <button class="trow" id="caeGram"><span><b>Grammatik an den Texten</b><small id="caeGramN"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="trow" id="caeParts"><span><b>Partizip-Training</b><small id="caePartsN"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="trow" id="caeVoc"><span><b>Caesar-Vokabeln</b><small id="caeVocN"></small></span><span class="chev" aria-hidden="true">›</span></button>
+        <button class="trow" id="caeQuiz"><span><b>Wissens-Check</b><small id="caeQuizN"></small></span><span class="chev" aria-hidden="true">›</span></button>
+      </div>
+      <div class="panel ctools">
+        <h2 class="h3">Tipps &amp; Erklärungen</h2>
+        <div id="caeWiki"></div>
+      </div>
+      <details class="panel facts" id="caeFactsBox"><summary>Grundwissen Caesar</summary><div class="factgrid one" id="caeFacts"></div></details>
+    </aside>
+  </div>
+</div></main>
+
 <!-- FABELN -->
 <main id="v-fab" class="view hidden"><div class="wrap">
-  <section class="hero" style="padding-bottom:0">
-    <h1 class="h-hero" style="font-size:clamp(52px,11vw,110px)">Phaedrus</h1>
-    <p class="lead" id="fabLead"></p>
-  </section>
+  <header class="phead">
+    <div><div class="eyebrow">Fabeln</div><h1 class="ptitle">Phaedrus</h1><p class="plead" id="fabLead"></p></div>
+  </header>
   <div class="feature">
     <button class="panel" id="goParts"><span class="h3">Partizip-Training</span><p>PPP, PPA und PC an jeder Stelle im Fabeltext bestimmen – Form, Zeitverhältnis und Übersetzung.</p><span class="go" id="partsN"></span></button>
     <button class="panel" id="goExam"><span class="h3">Probeklausur</span><p>Übersetzung, Grammatik und Interpretation zu einer Fabel – mit Erwartungshorizont und Note.</p><span class="go" id="examLast">45 Minuten · starten</span></button>
@@ -582,17 +752,18 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
     <h3 class="h3" style="margin-top:26px">Prolog zu Buch I</h3>
     <ol class="verses all" id="prolog" style="margin-top:8px"></ol>
   </details>
-  <h2 class="h2" style="margin-top:44px">Die Fabeln</h2>
+  <h2 class="h2" style="margin-top:48px">Die Fabeln</h2>
   <div class="fablist" id="fablist"></div>
 </div></main>
 
 <!-- READER -->
-<main id="v-read" class="view hidden"><div class="wrap">
-  <div class="back-link"><button class="ghost" data-tab="fab">← Alle Fabeln</button></div>
+<main id="v-read" class="view hidden"><div class="wrap rwrap">
+  <div class="back-link"><button class="ghost" id="rBack">← Alle Fabeln</button></div>
   <div class="rhead"><div class="ref" id="rRef"></div><div class="la" id="rLa"></div><div class="de" id="rDe"></div></div>
-  <div class="seg rtabs" id="rTabs" style="margin-left:0"><button data-r="text">Text</button><button data-r="aufbau">Aufbau</button><button data-r="stil">Stilmittel</button><button data-r="fragen">Fragen</button><button data-r="voc">Vokabeln</button></div>
+  <div class="seg rtabs" id="rTabs"><button data-r="text">Text</button><button data-r="aufbau">Aufbau</button><button data-r="stil">Stilmittel</button><button data-r="fragen">Fragen</button><button data-r="voc">Vokabeln</button></div>
   <div id="rBody"></div>
-  <div class="row" style="margin-top:28px"><button class="pill primary" id="rGram">Grammatik zu dieser Fabel</button><button class="pill secondary" id="rVoc">Vokabeln lernen</button><button class="pill secondary" id="rExam">Als Probeklausur</button></div>
+  <div class="row" style="margin-top:32px"><button class="pill primary" id="rGram">Grammatik zu diesem Text</button><button class="pill secondary" id="rVoc">Vokabeln lernen</button><button class="pill secondary" id="rExam">Als Probeklausur</button></div>
+  <div class="rnav" id="rNav"></div>
 </div></main>
 
 <!-- BLITZ -->
@@ -604,7 +775,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 
 <!-- FORTSCHRITT -->
 <main id="v-pro" class="view hidden"><div class="wrap">
-  <section class="hero" style="padding-bottom:0"><h1 class="h-hero" style="font-size:clamp(52px,11vw,110px)">Fortschritt</h1><p class="lead" id="proLead"></p></section>
+  <header class="phead"><div><h1 class="ptitle">Fortschritt</h1><p class="plead" id="proLead"></p></div></header>
   <div class="kpis" id="kpis"></div>
   <div class="pgrid">
     <div class="panel"><h3 class="h3">Aktivität</h3><p class="muted" style="font-size:13px;margin:4px 0 14px">Wiederholungen pro Tag, letzte 16 Wochen</p><div class="heat" id="heat"></div></div>
@@ -618,28 +789,25 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   <div class="panel" style="margin-top:12px"><h3 class="h3">Einstellungen</h3>
     <div class="set"><span>Tagesziel (Karten)</span><div class="seg" id="goalSeg"><button data-g="10">10</button><button data-g="20">20</button><button data-g="40">40</button><button data-g="80">80</button></div></div>
     <div class="set"><span>Antworten</span><div class="seg" id="ansSeg"><button data-a="flip">Aufdecken</button><button data-a="type">Eintippen</button></div></div>
-    <div class="set"><span>Nächste Klassenarbeit</span><span class="row"><input type="date" id="exDate"><div class="seg" id="exWhat"><button data-w="vok">Vokabeln</button><button data-w="fab">Phaedrus</button></div></span></div>
+    <div class="set"><span>Nächste Klassenarbeit</span><span class="row"><input type="date" id="exDate"><div class="seg" id="exWhat"><button data-w="cae">Caesar</button><button data-w="vok">Vokabeln</button><button data-w="fab">Phaedrus</button></div></span></div>
     <div class="set"><span>Einrichtung</span><span class="row"><button class="ghost" id="reOb">Neu einrichten</button><button class="ghost" id="btnReset3">Vokabel-Fortschritt zurücksetzen</button></span></div>
   </div>
 </div></main>
 
 <!-- GRAMMATIK -->
 <main id="v-gra" class="view hidden"><div class="wrap">
-  <section class="hero" style="padding-bottom:0">
-    <h1 class="h-hero" style="font-size:clamp(52px,11vw,110px)">Grammatik</h1>
-    <p class="lead" id="graLead"></p>
-  </section>
-  <section class="section" style="padding-top:34px;padding-bottom:0">
-    <h2 class="h2" style="text-align:left">Verstehen</h2>
-    <p class="muted" style="margin:8px 0 0;max-width:60ch">Erklärung, Formentabellen, Beispiele aus den Fabeln und Eselsbrücken – pro Thema eine Seite.</p>
+  <header class="phead"><div><h1 class="ptitle">Grammatik</h1><p class="plead" id="graLead"></p></div></header>
+  <section class="section" style="padding-top:8px;padding-bottom:0">
+    <h2 class="h2">Verstehen</h2>
+    <p class="plead">Erklärung, Formentabellen, Beispiele aus den Texten und Eselsbrücken, pro Thema eine Seite</p>
     <div class="wgrid" id="wGrid"></div>
   </section>
-  <section class="section" style="padding-top:44px">
-    <h2 class="h2" style="text-align:left;margin-bottom:18px">Üben</h2>
+  <section class="section" style="padding-top:48px">
+    <h2 class="h2" style="margin-bottom:16px">Üben</h2>
     <div class="tools"><span>Themen</span><span><button class="ghost" id="gtAll">Alle</button><button class="ghost" id="gtNone">Keine</button></span></div>
     <div class="grid wide" id="gTopics"></div>
-    <div class="tools" style="margin-top:22px"><span>Fabeln</span><span><button class="ghost" id="gfAll">Alle</button><button class="ghost" id="gfNone">Keine</button></span></div>
-    <div class="grid wide" id="gFabs"></div>
+    <div class="tools" style="margin-top:24px"><span>Texte</span><span><button class="ghost" id="gfAll">Alle</button><button class="ghost" id="gfNone">Keine</button></span></div>
+    <div id="gFabs"></div>
     <div class="dock"><div class="dock-in"><div class="txt" id="gDock"></div><button class="pill primary" id="gStart">10 Aufgaben</button></div></div>
   </section>
 </div></main>
@@ -685,6 +853,7 @@ __GRAM__
 __PARTS__
 __WISSEN__
 __MORPHOLOGY__
+__CAESAR__
 const THEMES=["Familie & Menschen","Körper & Gesundheit","Natur & Orte","Gefühle & Charakter","Sprechen & Denken","Zeit & Zahlen","Krieg & Militär","Staat, Politik & Recht","Götter & Religion"];
 const POS=["Verben","Substantive","Adjektive","Pronomen","Kleine Wörter","Wendungen"];
 const MIN=60e3, DAY=864e5, KEY="navigium-learn-v1";
@@ -693,21 +862,30 @@ const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const strip=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const FAB=Object.fromEntries(FABLES.map(f=>[f.id,f]));
+const TEXTS=CAESAR.concat(FABLES);
+const FAB=Object.fromEntries(TEXTS.map(f=>[f.id,f]));
+const isC=f=>!!f&&f.id[0]==="c";
+const UNIT=f=>isC(f)?"Satz":"V.";
+const srcOf=f=>isC(f)?`Caesar, BG ${f.ref}`:`Phaedrus ${f.ref}`;
 
 /* fable vocab as SRS cards */
 const FWORDS=[];
 FABLES.forEach((f,fi)=>{const seen=new Set();f.voc.forEach((v,i)=>{const k=v[1]+"|"+v[3];if(seen.has(k))return;seen.add(k);FWORDS.push({id:"P"+(fi+1)+"-"+i,fab:f.id,la:v[1],f:v[2],de:v[3],p:"Phaedrus",t:[]})})});
-const ALL=WORDS.concat(FWORDS);
+const CWORDS=[];
+CAESAR.forEach((f,ci)=>{const seen=new Set();f.voc.forEach((v,i)=>{const k=v[1]+"|"+v[3];if(seen.has(k))return;seen.add(k);CWORDS.push({id:"C"+f.id.slice(1)+"-"+i,fab:f.id,la:v[1],f:v[2],de:v[3],p:"Caesar",t:[]})})});
+const ALL=WORDS.concat(FWORDS,CWORDS);
 const byId=Object.fromEntries(ALL.map(w=>[w.id,w]));
 /* per-fable form lookup */
 const LOOK={};
-FABLES.forEach(f=>{const m={};f.voc.forEach(v=>v[0].split(" ").forEach(x=>m[strip(x)]=v));LOOK[f.id]=m});
+TEXTS.forEach(f=>{const m={};f.voc.forEach(v=>v[0].split(" ").forEach(x=>m[strip(x)]=v));LOOK[f.id]=m});
 const CURSUS={};WORDS.forEach(w=>w.la.split("/").forEach(x=>{const k=strip(x.replace(/[!?()]/g,"").trim());if(k&&!k.includes(" ")&&!CURSUS[k])CURSUS[k]=w}));
 
-let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:FABLES.map(f=>f.id)},wissen:null,exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
+let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],caesar:["c1"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:TEXTS.map(f=>f.id),caesarAdded:true},wissen:null,cwissen:null,read:{},exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
 try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S={...S,...p,settings:{...S.settings,...p.settings},sel:{...S.sel,...p.sel},gsel:{...S.gsel,...(p.gsel||{})},profile:{...S.profile,...(p.profile||{})}}}}catch(e){}
 if(!S.settings.answer)S.settings.answer="flip";
+if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.read)S.read={};
+// neue Caesar-Texte und -Themen einmalig in die Grammatik-Auswahl übernehmen
+if(!S.gsel.caesarAdded){S.gsel.f=[...new Set([...S.gsel.f,...CAESAR.map(c=>c.id)])];["Oratio obliqua","Gerundium & Gerundiv"].forEach(x=>{if(!S.gsel.t.includes(x))S.gsel.t.push(x)});S.gsel.caesarAdded=true}
 (function migrate(){const OLD="Nebensätze & Konjunktiv";
   if(S.gram&&S.gram[OLD]){S.gram["Nebensätze"]=S.gram[OLD];delete S.gram[OLD]}
   let changed=false;
@@ -764,19 +942,22 @@ const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return d.getTime()};
 let TAB="vok";
 function show(v){document.body.classList.toggle("focus",["study","quiz","exam","blitz"].includes(v));if(v!=="blitz")stopBlitz();document.querySelectorAll("main.view").forEach(m=>m.classList.toggle("hidden",m.id!=="v-"+v));hideSheet();window.scrollTo(0,0)}
 function tab(t){TAB=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  if(t==="vok"){show("vok");renderVok()}if(t==="fab"){show("fab");renderFab()}if(t==="gra"){show("gra");renderGra()}if(t==="pro"){show("pro");renderPro()}}
+  if(t==="vok"){show("vok");renderVok()}if(t==="cae"){show("cae");renderCae()}if(t==="fab"){show("fab");renderFab()}if(t==="gra"){show("gra");renderGra()}if(t==="pro"){show("pro");renderPro()}}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+function markTab(t){TAB=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t))}
 function rerender(){if(TAB==="vok"&&!$("v-vok").classList.contains("hidden"))renderVok()}
 
 /* ---------- vocab selection ---------- */
 function selected(){const s=S.sel;
   if(s.mode==="lessons")return WORDS.filter(w=>s.lessons.includes(w.l));
   if(s.mode==="fables")return FWORDS.filter(w=>s.fables.includes(w.fab));
+  if(s.mode==="caesar")return CWORDS.filter(w=>s.caesar.includes(w.fab));
   if(s.mode==="themes")return WORDS.filter(w=>w.t.some(t=>s.themes.includes(t)));
   return WORDS.filter(w=>s.pos.includes(w.p))}
 function groups(){const m=S.sel.mode;
   if(m==="lessons")return Array.from({length:36},(_,i)=>({key:i+1,label:String(i+1),words:WORDS.filter(w=>w.l===i+1)}));
   if(m==="fables")return FABLES.map(f=>({key:f.id,label:f.la,words:FWORDS.filter(w=>w.fab===f.id)}));
+  if(m==="caesar")return CAESAR.map(f=>({key:f.id,label:f.ref+" · "+f.de,words:CWORDS.filter(w=>w.fab===f.id)}));
   if(m==="themes")return THEMES.map(t=>({key:t,label:t,words:WORDS.filter(w=>w.t.includes(t))}));
   return POS.map(p=>({key:p,label:p,words:WORDS.filter(w=>w.p===p)}))}
 const selArr=()=>S.sel[S.sel.mode];
@@ -797,7 +978,7 @@ function renderGalaxy(){
   svg.querySelectorAll(".st").forEach(g=>{const f=()=>{const L=+g.dataset.l;if(S.sel.mode!=="lessons"){S.sel.mode="lessons"}const a=S.sel.lessons,i=a.indexOf(L);i>=0?a.splice(i,1):a.push(L);save();renderVok()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
 }
 function renderVok(){
-  $("vokLead").textContent=`${WORDS.length.toLocaleString("de-DE")} Wörter aus Cursus und ${FWORDS.length} aus den Phaedrus-Fabeln. Jede Lektion ist ein Stern – je besser du sie kannst, desto heller leuchtet er.`;
+  $("vokLead").textContent=`${WORDS.length.toLocaleString("de-DE")} Wörter aus Cursus, ${CWORDS.length.toLocaleString("de-DE")} aus Caesar und ${FWORDS.length} aus den Phaedrus-Fabeln`;
 
   const now=Date.now(),E=eod(),all=Object.values(S.cards);
   renderToday();
@@ -812,7 +993,7 @@ function renderVok(){
     b.innerHTML=`<div class="num">${esc(gr.label)}</div><div class="sub">${gr.words.length}<span class="w-lbl"> Wörter</span>${due?` · ${due} fällig`:""}</div><div class="bar"><i style="width:${Math.round(learned/Math.max(1,gr.words.length)*100)}%"></i></div>`;
     b.onclick=()=>{const a=selArr(),i=a.indexOf(gr.key);i>=0?a.splice(i,1):a.push(gr.key);save();renderVok()};box.appendChild(b)}
   const words=selected(),nNew=words.filter(w=>!S.cards[w.id]).length,nDue=words.filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).length;
-  const U={lessons:["Lektion","Lektionen"],fables:["Fabel","Fabeln"],themes:["Thema","Themen"],pos:["Wortart","Wortarten"]}[S.sel.mode];
+  const U={lessons:["Lektion","Lektionen"],caesar:["Kapitel","Kapitel"],fables:["Fabel","Fabeln"],themes:["Thema","Themen"],pos:["Wortart","Wortarten"]}[S.sel.mode];
   $("selInfo").textContent=`${sel.length} ${sel.length===1?U[0]:U[1]} · ${words.length} Wörter`;
   const plan=nDue+Math.min(nNew,S.settings.newPer);
   $("dockTxt").innerHTML=words.length?`<b>${plan} Karten</b> in dieser Runde<br>${nDue} fällig · ${Math.min(nNew,S.settings.newPer)} neu`:`Wähle mindestens ein Element aus.`;
@@ -823,7 +1004,7 @@ document.querySelectorAll("#dirSeg button").forEach(b=>b.onclick=()=>{S.settings
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{S.settings.newPer=+b.dataset.n;save();renderVok()});
 $("selAll").onclick=()=>{S.sel[S.sel.mode]=groups().map(g=>g.key);save();renderVok()};
 $("selNone").onclick=()=>{S.sel[S.sel.mode]=[];save();renderVok()};
-$("heroPick").onclick=()=>$("pick").scrollIntoView({behavior:"smooth"});
+$("heroPick").onclick=()=>$("pick").scrollIntoView({behavior:"smooth",block:"start"});
 $("btnList").onclick=$("btnList2").onclick=()=>{show("list");renderList()};
 $("btnReset").onclick=()=>$("dlg").showModal();$("dlgNo").onclick=()=>$("dlg").close();
 $("dlgYes").onclick=()=>{S.cards={};S.log={};save();$("dlg").close();renderVok()};
@@ -845,7 +1026,7 @@ function next(){const now=Date.now();Q.lrn.sort((a,b)=>a.due-b.due);let id=null;
   if(!id)return finish();
   Q.cur=id;const w=byId[id];const dir=S.settings.dir==="mix"?(Math.random()<.5?"la":"de"):S.settings.dir;Q.flip=dir==="de";
   const kind=!S.cards[id]?"Neu":S.cards[id].ivl===0?"Lernen":"Wiederholung";
-  const src=w.fab?`Phaedrus ${FAB[w.fab].ref} · ${FAB[w.fab].la}`:`Lektion ${w.l} · ${w.p}`;
+  const src=w.fab?`${srcOf(FAB[w.fab])} · ${FAB[w.fab].la}`:`Lektion ${w.l} · ${w.p}`;
   $("cMeta").textContent=`${src} · ${kind}`;
   const f=$("cFront");if(Q.flip){f.textContent=w.de;f.className="front de-f";$("cForms").textContent=""}else{f.textContent=w.la;f.className="front";$("cForms").textContent=w.f}
   $("cBack").classList.add("hidden");$("grades").classList.add("hidden");$("cVerdict").classList.add("hidden");
@@ -881,7 +1062,7 @@ $("quit").onclick=quit;
 function renderList(){const qs=strip($("search").value.trim());
   const words=selected().filter(w=>!qs||strip(w.la).includes(qs)||strip(w.de).includes(qs));
   $("listCount").textContent=`${words.length} Wörter`;
-  $("wl").innerHTML=words.map(w=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div><div class="f">${w.fab?"Phaedrus "+FAB[w.fab].ref:"Lektion "+w.l+" · "+esc(w.p)}</div></div></li>`).join("")||`<li><span></span><div class="d">Keine Treffer. Prüfe die Schreibweise oder erweitere die Auswahl.</div></li>`}
+  $("wl").innerHTML=words.map(w=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div><div class="f">${w.fab?esc(srcOf(FAB[w.fab])):"Lektion "+w.l+" · "+esc(w.p)}</div></div></li>`).join("")||`<li><span></span><div class="d">Keine Treffer. Prüfe die Schreibweise oder erweitere die Auswahl.</div></li>`}
 $("search").oninput=renderList;
 
 /* ---------- fables ---------- */
@@ -938,11 +1119,20 @@ function renderFab(){
   $("wissenBest").textContent=S.wissen!=null?`Bestes Ergebnis: ${S.wissen} von ${WISSEN.length} · starten`:"starten";
 }
 let RF=null,RT="text";
-function openFable(id){RF=FAB[id];RT="text";show("read");$("rRef").textContent=`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;renderReader()}
+function openFable(id){RF=FAB[id];RT="text";show("read");const c=isC(RF);markTab(c?"cae":"fab");
+  $("rRef").textContent=c?`Caesar, De bello Gallico ${RF.ref} · ${RF.type}`:`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;
+  $("rBack").textContent=c?"← Alle Caesar-Texte":"← Alle Fabeln";
+  if(c){S.read[RF.id]=S.read[RF.id]||today();save()}
+  const list=c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
+  $("rNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Zurück</small><span>${esc(c?pv.ref+" · "+pv.de:pv.la)}</span></button>`:"<span></span>"}${nx?`<button class="rn nx" data-f="${nx.id}"><small>Weiter</small><span>${esc(c?nx.ref+" · "+nx.de:nx.la)}</span></button>`:""}`;
+  $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
+  renderReader()}
+$("rBack").onclick=()=>tab(isC(RF)?"cae":"fab");
 function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.r===RT));let h="";
-  if(RT==="text"){h=`<div class="toolbar"><span>Tippe auf ein Wort für die Vokabelhilfe, auf die Versnummer für die Übersetzung.</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung Vers ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol><div class="moral">${esc(f.moral)}</div>`}
-  if(RT==="aufbau")h=`<div class="tbl">${f.aufbau.map(a=>`<div class="it"><div class="k">${esc(a[0])}<small>V. ${a[1]}</small></div><div><p style="margin:0">${esc(a[2])}</p></div></div>`).join("")}</div><div class="moral">${esc(f.moral)}</div>`;
-  if(RT==="stil")h=`<div class="tbl">${f.stil.map(a=>`<div class="it"><div class="k">${esc(a[0])}</div><div><div class="src">${esc(a[1])}</div><p>${esc(a[2])}</p></div></div>`).join("")}</div><p class="muted" style="font-size:13.5px;margin-top:16px">Klausur-Tipp: Stilmittel immer mit Fachbegriff, Textstelle und Wirkung nennen.</p><button class="ghost wlink" data-wiki="stil">Alle Stilmittel mit Eselsbrücken</button>`;
+  const c=isC(f),un=c?"Satz":"Vers";
+  if(RT==="text"){h=`<div class="toolbar"><span>Tippe auf ein Wort für die Vokabelhilfe, auf die ${un}nummer für die Übersetzung</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}
+  if(RT==="aufbau")h=`<div class="tbl">${f.aufbau.map(a=>`<div class="it"><div class="k">${esc(a[0])}<small>${c?"Satz":"V."} ${a[1]}</small></div><div><p style="margin:0">${esc(a[2])}</p></div></div>`).join("")}</div><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`;
+  if(RT==="stil")h=`<div class="tbl">${f.stil.map(a=>`<div class="it"><div class="k">${esc(a[0])}</div><div><div class="src">${esc(a[1])}</div><p>${esc(a[2])}</p></div></div>`).join("")}</div><p class="muted" style="font-size:13px;margin-top:16px">Klausur-Tipp: Stilmittel immer mit Fachbegriff, Textstelle und Wirkung nennen</p><button class="ghost wlink" data-wiki="${c&&GWISSEN.some(p=>p.id==="caesar-stil")?"caesar-stil":"stil"}">${c?"Caesars Stil und Absicht":"Alle Stilmittel mit Eselsbrücken"}</button>`;
   if(RT==="fragen")h=f.fragen.map((q,i)=>`<div class="qa"><div class="q">${i+1}. ${esc(q[0])}</div><button class="pill secondary" data-qa="${i}" style="padding:9px 16px;font-size:13.5px">Musterlösung zeigen</button><div class="a hidden" id="qa${i}">${esc(q[1])}</div></div>`).join("");
   if(RT==="voc")h=`<ul class="vlist">${f.voc.map(v=>`<li><span class="l">${esc(v[1])}</span> <span class="f">${esc(v[2])}</span><div class="d">${esc(v[3])}</div></li>`).join("")}</ul>`;
   $("rBody").innerHTML=h;wireWords($("rBody"));
@@ -951,10 +1141,42 @@ function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").fo
   $("rBody").querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{$("qa"+b.dataset.qa).classList.remove("hidden");b.remove()});
 }
 document.querySelectorAll("#rTabs button").forEach(b=>b.onclick=()=>{RT=b.dataset.r;renderReader()});
-$("rGram").onclick=()=>startQuiz(shuffle(GRAM.filter(g=>g.f===RF.id)).map(normG),"gram",()=>openFable(RF.id));
-$("rVoc").onclick=()=>{S.sel.mode="fables";S.sel.fables=[RF.id];save();tab("vok");startSession()};
+$("rGram").onclick=()=>{const fid=RF.id;startQuiz(shuffle(GRAM.filter(g=>g.f===fid)).map(normG),"gram",()=>openFable(fid))};
+$("rVoc").onclick=()=>{const c=isC(RF);S.sel.mode=c?"caesar":"fables";S.sel[S.sel.mode]=[RF.id];save();tab("vok");startSession()};
 $("rExam").onclick=()=>startExam(RF.id);
-$("goExam").onclick=()=>examSetup();
+$("goExam").onclick=()=>examSetup("fab");
+/* ---------- Caesar ---------- */
+const BOOKS=[[1,"Buch 1","Gallien und die Helvetier"],[4,"Buch 4","Landung in Britannien"],[6,"Buch 6","Gallier und Germanen"]];
+function cMastery(id){const ws=CWORDS.filter(w=>w.fab===id);return ws.length?ws.filter(w=>S.cards[w.id]&&S.cards[w.id].ivl>0).length/ws.length:0}
+function cGram(id){const qs=GRAM.filter(g=>g.f===id).length;return qs}
+function renderCae(){
+  const nw=CAESAR.reduce((a,f)=>a+fwords(f),0),nq=GRAM.filter(g=>isC(FAB[g.f])).length;
+  $("caeLead").textContent=CAESAR.length?`${CAESAR.length} Kapitel aus Buch 1, 4 und 6 · ${nw.toLocaleString("de-DE")} Wörter Originaltext mit Übersetzung, Vokabelhilfe, ${nq} Grammatikaufgaben und Interpretation`:"Die Caesar-Texte werden gerade vorbereitet.";
+  const next=caeToday();$("caeNext").textContent=next&&S.read[next.id]?"Wiederholen":"Weiterlesen";$("caeNext").disabled=!next;
+  $("caeNext").onclick=()=>next&&openFable(next.id);$("caeExam").onclick=()=>examSetup("cae");$("caeExam").disabled=!CAESAR.length;
+  const ex=examInfo();
+  $("caeExamBox").innerHTML=ex&&ex.what==="cae"?`<div class="examb"><div class="l"><b>Klassenarbeit ${ex.days===0?"heute":ex.days===1?"morgen":`in ${ex.days} Tagen`}</b>${CAESAR.filter(c=>S.read[c.id]).length} von ${CAESAR.length} Kapiteln gelesen. Heute dran: BG ${esc(next.ref)}, ${esc(next.de)}.</div><button class="pill primary" id="caeGo">Los</button></div>`
+    :ex?"":`<div class="examb ghostb"><div class="l">Trag das Datum der Caesar-Klassenarbeit ein, dann bekommst du jeden Tag ein Kapitel.</div><button class="pill secondary" id="caeSet">Eintragen</button></div>`;
+  const go=$("caeGo");if(go)go.onclick=()=>openFable(next.id);
+  const st=$("caeSet");if(st)st.onclick=()=>{S.profile.exam={date:"",what:"cae"};save();tab("pro");setTimeout(()=>$("exDate").focus(),50)};
+  $("caeTexts").innerHTML=BOOKS.map(([b,t,sub])=>{const list=CAESAR.filter(c=>+c.ref.split(",")[0]===b);if(!list.length)return"";
+    return `<div class="bookh"><h2 class="h2">${t}</h2><span class="muted">${sub}</span></div><div class="clist">${list.map(f=>{const m=cMastery(f.id),rd=!!S.read[f.id];
+      return `<button class="ctext${next&&next.id===f.id?" now":""}" data-f="${f.id}"><span class="cref"><span class="star${rd?" on":""}${m>=.6?" full":""}" aria-hidden="true"></span>BG ${f.ref}</span><span class="la">${esc(f.la)}</span><span class="de">${esc(f.de)}</span><span class="meta">${fwords(f)} Wörter · ${f.v.length} Sätze · ${cGram(f.id)} Aufgaben${rd?" · gelesen":""}</span></button>`}).join("")}</div>`}).join("")||`<p class="muted">Noch keine Texte.</p>`;
+  $("caeTexts").querySelectorAll(".ctext").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
+  const cp=partQuestions(CAESAR.map(c=>c.id));
+  $("caeGramN").textContent=`${nq} Aufgaben direkt am Text`;$("caePartsN").textContent=`${cp.length} Aufgaben zu ${Object.entries(PARTS).filter(([k])=>k[0]==="c").reduce((a,[,l])=>a+l.length,0)} Partizipstellen`;
+  $("caeVocN").textContent=`${CWORDS.length} Wörter, nach Kapiteln`;$("caeQuizN").textContent=S.cwissen!=null?`Bestes Ergebnis: ${S.cwissen} von ${CWISSEN.length}`:`${CWISSEN.length} Fragen zu Caesar und dem Gallischen Krieg`;
+  $("caeGram").disabled=!nq;$("caeParts").disabled=!cp.length;$("caeVoc").disabled=!CWORDS.length;$("caeQuiz").disabled=!CWISSEN.length;
+  const pages=["caesar-tipps","oo","gerund","caesar-stil","ablabs","pc","aci"].map(id=>GWISSEN.find(p=>p.id===id)).filter(Boolean);
+  $("caeWiki").innerHTML=pages.map(p=>`<button class="trow" data-w="${p.id}"><span><b>${esc(p.t)}</b><small>${esc(p.sub)}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("");
+  $("caeWiki").querySelectorAll(".trow").forEach(b=>b.onclick=()=>openWiki(b.dataset.w,"cae"));
+  $("caeFacts").innerHTML=CAESAR_FACTS.map(f=>`<div><b>${esc(f[0])}</b>${fmtTxt(f[1])}</div>`).join("");$("caeFactsBox").classList.toggle("hidden",!CAESAR_FACTS.length);
+}
+$("caeGram").onclick=()=>{const ids=CAESAR.map(c=>c.id);startQuiz(shuffle(GRAM.filter(g=>ids.includes(g.f))).slice(0,10).map(normG),"gram",()=>tab("cae"))};
+$("caeParts").onclick=()=>startQuiz(shuffle(partQuestions(CAESAR.map(c=>c.id))).slice(0,15),"gram",()=>tab("cae"));
+$("caeVoc").onclick=()=>{S.sel.mode="caesar";if(!S.sel.caesar.length)S.sel.caesar=[caeToday().id];save();tab("vok");$("pick").scrollIntoView({block:"start"})};
+$("caeQuiz").onclick=()=>startQuiz(shuffle(CWISSEN.map(w=>({q:w[0],o:w[1],a:w[2],x:w[3]}))),"cwissen",()=>tab("cae"));
+
 /* ---------- Partizip-Training ---------- */
 const PTYP=["PPP","PPA","PFA","Gerundivum"];
 const PROLLE=[["PC","Participium coniunctum (bezogen auf ein Satzglied)"],
@@ -1003,7 +1225,7 @@ $("goWissen").onclick=()=>startQuiz(shuffle(WISSEN.map(w=>({q:w[0],o:w[1],a:w[2]
 function normG(g){return{ctx:g.f?{f:g.f,v:g.v,h:g.h}:null,q:g.q,o:g.o,a:g.a,x:g.x,t:g.t,w:g.w}}
 function gPool(){return GRAM.filter(g=>S.gsel.t.includes(g.t)&&(!g.f||S.gsel.f.includes(g.f)))}
 function renderGra(){
-  $("graLead").textContent=`${GWISSEN.length} Erklärseiten mit vollständigen Formentabellen und ${GRAM.length} Aufgaben zu Formen und Phaedrus-Texten. Jede Antwort wird erklärt.`;
+  $("graLead").textContent=`${GWISSEN.length} Erklärseiten und ${GRAM.length} Aufgaben zu Formen, Caesar und Phaedrus. Jede Antwort wird erklärt.`;
   $("wGrid").innerHTML=GWISSEN.map(p=>{const tips=p.s.reduce((a,x)=>a+(x.tips?x.tips.length:0),0),ex=p.s.reduce((a,x)=>a+(x.ex?x.ex.length:0),0);
     return `<button class="wcard" data-w="${p.id}"><span class="t">${esc(p.t)}</span><span class="s">${esc(p.sub)}</span><span class="m">${p.forms?`${p.s.length} Abschnitte · ${wikiPool(p).length} Übungen`:`${tips} Eselsbrücken · ${ex} Fabel-Beispiele`}</span></button>`}).join("");
   $("wGrid").querySelectorAll(".wcard").forEach(b=>b.onclick=()=>openWiki(b.dataset.w,"gra"));
@@ -1011,18 +1233,19 @@ function renderGra(){
   const box=$("gTopics");box.innerHTML=GTOPICS.map(t=>{const n=GRAM.filter(g=>g.t===t).length,st=S.gram[t];const pct=st&&st.n?Math.round(st.c/st.n*100):null;
     return `<button class="chip" data-t="${esc(t)}" aria-pressed="${S.gsel.t.includes(t)}"><div class="num">${esc(t)}</div><div class="sub">${n} Aufgaben${pct!=null?` · ${pct} % richtig`:""}</div><div class="bar"><i style="width:${pct||0}%"></i></div></button>`}).join("");
   box.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const a=S.gsel.t,i=a.indexOf(b.dataset.t);i>=0?a.splice(i,1):a.push(b.dataset.t);save();renderGra()});
-  const fb=$("gFabs");fb.innerHTML=FABLES.map(f=>`<button class="chip" data-f="${f.id}" aria-pressed="${S.gsel.f.includes(f.id)}"><div class="num">${esc(f.la)}</div><div class="sub">${GRAM.filter(g=>g.f===f.id).length} Aufgaben · Buch ${f.ref}</div></button>`).join("");
+  const chip=f=>`<button class="chip" data-f="${f.id}" aria-pressed="${S.gsel.f.includes(f.id)}"><div class="num">${esc(isC(f)?f.ref+" · "+f.de:f.la)}</div><div class="sub">${GRAM.filter(g=>g.f===f.id).length} Aufgaben · ${isC(f)?"Caesar":"Phaedrus "+f.ref}</div></button>`;
+  const fb=$("gFabs");fb.innerHTML=(CAESAR.length?`<div class="glabel">Caesar</div><div class="grid wide">${CAESAR.map(chip).join("")}</div>`:"")+`<div class="glabel">Phaedrus</div><div class="grid wide">${FABLES.map(chip).join("")}</div>`;
   fb.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const a=S.gsel.f,i=a.indexOf(b.dataset.f);i>=0?a.splice(i,1):a.push(b.dataset.f);save();renderGra()});
-  const n=gPool().length;$("gDock").innerHTML=n?`<b>${n} Aufgaben</b> passen zu deiner Auswahl`:"Wähle mindestens ein Thema und eine Fabel.";
+  const n=gPool().length;$("gDock").innerHTML=n?`<b>${n} Aufgaben</b> passen zu deiner Auswahl`:"Wähle mindestens ein Thema und einen Text";
   $("gStart").disabled=!n;$("gStart").textContent=`${Math.min(10,n)||10} Aufgaben`;
 }
 $("gtAll").onclick=()=>{S.gsel.t=[...GTOPICS];save();renderGra()};$("gtNone").onclick=()=>{S.gsel.t=[];save();renderGra()};
-$("gfAll").onclick=()=>{S.gsel.f=FABLES.map(f=>f.id);save();renderGra()};$("gfNone").onclick=()=>{S.gsel.f=[];save();renderGra()};
+$("gfAll").onclick=()=>{S.gsel.f=TEXTS.map(f=>f.id);save();renderGra()};$("gfNone").onclick=()=>{S.gsel.f=[];save();renderGra()};
 $("gStart").onclick=()=>startQuiz(shuffle(gPool()).slice(0,10).map(normG),"gram",()=>tab("gra"));
 
 /* ---------- Grammatik-Wissen ---------- */
 function fmtTxt(t){return esc(t||"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/_(.+?)_/g,'<i class="lat">$1</i>')}
-const WMAP={"Partizipien":"part","Ablativus absolutus":"ablabs","AcI & NcI":"aci","Konjunktiv":"konjform","Nebensätze":"neben","Kasusfunktionen":"kasus","Formen":"formen","Stilmittel":"stil"};
+const WMAP={"Oratio obliqua":"oo","Gerundium & Gerundiv":"gerund","Partizipien":"part","Ablativus absolutus":"ablabs","AcI & NcI":"aci","Konjunktiv":"konjform","Nebensätze":"neben","Kasusfunktionen":"kasus","Formen":"formen","Stilmittel":"stil"};
 function wikiFor(it){const id=it.w||WMAP[it.t];return GWISSEN.find(p=>p.id===id)||null}
 let WFROM="gra",WCUR=null;
 function verseMark(fid,v,h){const f=FAB[fid];let line=esc(f.v[v][0]);
@@ -1038,30 +1261,31 @@ function openWiki(id,from){const p=GWISSEN.find(x=>x.id===id);if(!p)return;WCUR=
     if(x.tips)h+=`<ul class="tipbox">${x.tips.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ul>`;
     if(x.steps)h+=`<ol class="steps">${x.steps.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ol>`;
     if(x.list)h+=`<ul class="errs">${x.list.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ul>`;
-    if(x.ex)h+=x.ex.map(([fid,v,hl,note])=>{const f=FAB[fid];return `<button class="wex" data-f="${fid}"><div class="lat">${verseMark(fid,v,hl)}</div><div class="tr">${esc(f.v[v][1])}</div><div class="wnote">${fmtTxt(note)}</div><span class="src">${esc(f.la)}, V. ${v+1} · Fabel öffnen</span></button>`}).join("");
+    if(x.ex)h+=x.ex.map(([fid,v,hl,note])=>{const f=FAB[fid];return `<button class="wex" data-f="${fid}"><div class="lat">${verseMark(fid,v,hl)}</div><div class="tr">${esc(f.v[v][1])}</div><div class="wnote">${fmtTxt(note)}</div><span class="src">${esc(isC(f)?srcOf(f):f.la)}, ${UNIT(f)} ${v+1} · Text öffnen</span></button>`}).join("");
     h+=`</section>`});
   $("wBody").innerHTML=h;
-  $("wBody").querySelectorAll(".wex").forEach(b=>b.onclick=()=>{tab("fab");openFable(b.dataset.f)});
+  $("wBody").querySelectorAll(".wex").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
   $("wBody").querySelectorAll(".wtoc a").forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth"})});
   const n=wikiPool(p).length;
   $("wDock").innerHTML=`<b>${n} Aufgaben</b> zu ${esc(p.quiz)}`;
   $("wPractice").textContent=WFROM==="quiz"?"Zurück zur Aufgabe":`${Math.min(10,n)} Aufgaben üben`;
-  $("wBack").textContent=WFROM==="quiz"?"← Zurück zur Aufgabe":"← Grammatik";
+  $("wBack").textContent=WFROM==="quiz"?"← Zurück zur Aufgabe":WFROM==="cae"?"← Caesar":"← Grammatik";
+  markTab(WFROM==="cae"?"cae":"gra");
   show("wiki");
 }
 function wikiPool(p){let pool=GRAM.filter(g=>g.w===p.id||(!g.w&&g.t===p.quiz&&!p.forms)).map(normG);
   if(p.quiz==="Partizipien")pool=pool.concat(partQuestions());return pool}
-function wikiBack(){if(WFROM==="quiz"&&QZ){show("quiz");document.body.classList.add("focus")}else tab("gra")}
+function wikiBack(){if(WFROM==="quiz"&&QZ){show("quiz");document.body.classList.add("focus")}else tab(WFROM==="cae"?"cae":"gra")}
 $("wBack").onclick=wikiBack;
 $("wPractice").onclick=()=>{if(WFROM==="quiz"&&QZ){wikiBack();return}
-  const p=WCUR;startQuiz(shuffle(wikiPool(p)).slice(0,10),"gram",()=>openWiki(p.id,"gra"))};
+  const p=WCUR,from=WFROM;startQuiz(shuffle(wikiPool(p)).slice(0,10),"gram",()=>openWiki(p.id,from))};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-wiki]");if(b)openWiki(b.dataset.wiki,"gra")});
 
 /* ---------- quiz engine ---------- */
 let QZ=null;
 function ctxHtml(c){const f=FAB[c.f];let line=esc(f.v[c.v][0]);
   c.h.split(" … ").forEach(p=>{const e=esc(p);line=line.replace(e,`<mark class="hl">${e}</mark>`)});
-  return `<div class="qctx">${line}</div><div class="qref">${esc(f.la)}, V. ${c.v+1}</div>`}
+  return `<div class="qctx${isC(f)?" prose":""}">${line}</div><div class="qref">${esc(isC(f)?srcOf(f):f.la)}, ${UNIT(f)} ${c.v+1}</div>`}
 function startQuiz(items,kind,back){if(!items.length)return;
   QZ={items:items.map(it=>{const idx=shuffle(it.o.map((_,i)=>i));return{...it,oo:idx}}),i:0,right:0,wrong:[],kind,back,answered:false};show("quiz");qRender()}
 function qRender(){const it=QZ.items[QZ.i];QZ.answered=false;
@@ -1079,29 +1303,31 @@ function qAnswer(oi){if(QZ.answered)return;QZ.answered=true;const it=QZ.items[QZ
 function qNext(){QZ.i++;if(QZ.i<QZ.items.length)qRender();else qDone()}
 function qDone(){const n=QZ.items.length;$("qScore").textContent=`${QZ.right}/${n}`;
   if(QZ.kind==="wissen"&&n===WISSEN.length){S.wissen=Math.max(S.wissen||0,QZ.right);save()}
+  if(QZ.kind==="cwissen"&&n===CWISSEN.length){S.cwissen=Math.max(S.cwissen||0,QZ.right);save()}
   const pct=QZ.right/n;$("qTxt").textContent=pct===1?"Alles richtig. Das sitzt.":pct>=.7?"Stark. Schau dir die Fehler unten noch einmal an.":"Die Erklärungen unten zeigen dir, worauf es ankommt. Wiederhole die Fehler direkt.";
   $("qRetry").classList.toggle("hidden",!QZ.wrong.length);
-  $("qWrong").innerHTML=QZ.wrong.length?`<h3 class="h3" style="margin-bottom:8px">Deine Fehler</h3>`+QZ.wrong.map(it=>`<div class="qa">${it.ctx?`<div class="lat" style="font-family:var(--serif);font-size:19px">${esc(FAB[it.ctx.f].v[it.ctx.v][0])}</div>`:""}<div class="q" style="margin-top:4px">${esc(it.q)}</div><div class="a"><b style="color:var(--easy)">${esc(it.o[it.a])}</b><br>${fmtTxt(it.x)}</div></div>`).join(""):"";
+  $("qWrong").innerHTML=QZ.wrong.length?`<h3 class="h3" style="margin-bottom:8px">Deine Fehler</h3>`+QZ.wrong.map(it=>`<div class="qa">${it.ctx?`<div class="lat" style="font-family:var(--serif);font-size:20px;line-height:1.4">${esc(FAB[it.ctx.f].v[it.ctx.v][0])}</div>`:""}<div class="q" style="margin-top:4px">${esc(it.q)}</div><div class="a"><b style="color:var(--easy)">${esc(it.o[it.a])}</b><br>${fmtTxt(it.x)}</div></div>`).join(""):"";
   show("qdone")}
 $("qRetry").onclick=()=>startQuiz(shuffle(QZ.wrong.map(w=>({...w}))),QZ.kind,QZ.back);
 $("qBack").onclick=()=>QZ.back();$("qQuit").onclick=()=>{if(QZ&&QZ.i>0&&QZ.answered){qDone()}else QZ.back()};
 
 /* ---------- exam ---------- */
 let EX=null,exTimer=null;
-function examSetup(){show("exam");clearInterval(exTimer);$("eTimer").textContent="";
-  $("eBody").innerHTML=`<h2 class="h2" style="margin-top:14px">Probeklausur</h2><p class="lead" style="margin:10px 0 24px">Wähle eine Fabel. Die Klausur hat drei Teile: Übersetzung (60 %), Grammatik (20 %), Interpretation (20 %). Am Ende vergleichst du mit dem Erwartungshorizont.</p>
-  <div class="fablist">${FABLES.map(f=>`<button class="fab" data-f="${f.id}"><span class="ref">Buch ${f.ref}</span><span class="la">${esc(f.la)}</span><span class="de">${esc(f.de)}</span></button>`).join("")}</div>
-  <div class="row" style="margin-top:18px"><button class="pill primary" id="eRand">Zufällige Fabel</button></div>`;
+let EXFROM="fab";
+function examSetup(which){which=which||"fab";EXFROM=which;const list=which==="cae"?CAESAR:FABLES;show("exam");markTab(which);clearInterval(exTimer);$("eTimer").textContent="";
+  $("eBody").innerHTML=`<h2 class="h2" style="margin-top:16px">Probeklausur</h2><p class="plead" style="margin:8px 0 24px">Wähle ${which==="cae"?"ein Kapitel":"eine Fabel"}. Die Klausur hat drei Teile: Übersetzung (60 %), Grammatik (20 %), Interpretation (20 %). Am Ende vergleichst du mit dem Erwartungshorizont.</p>
+  <div class="fablist">${list.map(f=>`<button class="fab" data-f="${f.id}"><span class="ref">${isC(f)?"BG "+f.ref+" · "+fwords(f)+" Wörter":"Buch "+f.ref}</span><span class="la">${esc(f.la)}</span><span class="de">${esc(f.de)}</span></button>`).join("")}</div>
+  <div class="row" style="margin-top:16px"><button class="pill primary" id="eRand">${which==="cae"?"Zufälliges Kapitel":"Zufällige Fabel"}</button></div>`;
   $("eBody").querySelectorAll(".fab").forEach(b=>b.onclick=()=>startExam(b.dataset.f));
-  $("eRand").onclick=()=>startExam(FABLES[Math.floor(Math.random()*FABLES.length)].id)}
-function startExam(fid){const f=FAB[fid];
+  $("eRand").onclick=()=>startExam(list[Math.floor(Math.random()*list.length)].id)}
+function startExam(fid){const f=FAB[fid];EXFROM=isC(f)?"cae":"fab";markTab(EXFROM);
   const gq=shuffle(GRAM.filter(g=>g.f===fid&&g.t!=="Stilmittel")).slice(0,4).map(g=>{const n=normG(g);return{...n,oo:shuffle(n.o.map((_,i)=>i)),sel:null}});
   const iq=f.fragen.slice(0,2);
   EX={fid,gq,iq,start:Date.now(),end:Date.now()+45*MIN};
   show("exam");
   const lines=f.v.map((v,i)=>`<li><span class="n">${i+1}</span><div class="lat">${tokenize(v[0],fid)}</div></li>`).join("");
-  $("eBody").innerHTML=`<div class="rhead" style="padding-top:8px"><div class="ref">Probeklausur · Phaedrus ${f.ref}</div><div class="la">${esc(f.la)}</div><div class="de muted">Vokabelhilfen: auf unterstrichene Wörter tippen.</div></div>
-  <ol class="verses">${lines}</ol>
+  $("eBody").innerHTML=`<div class="rhead" style="padding-top:8px"><div class="ref">Probeklausur · ${esc(srcOf(f))}</div><div class="la">${esc(f.la)}</div><div class="de muted">Vokabelhilfen: auf unterstrichene Wörter tippen</div></div>
+  <ol class="verses${isC(f)?" prose":""}">${lines}</ol>
   <div class="task"><h3>1 · Übersetzung</h3><div class="pts">60 % · Übersetze den Text vollständig ins Deutsche.</div><textarea id="eTr" placeholder="Deine Übersetzung …"></textarea></div>
   <div class="task"><h3>2 · Grammatik</h3><div class="pts">20 % · ${gq.length} Aufgaben</div>
     ${gq.map((q,qi)=>`<div class="panel" style="margin-top:12px">${ctxHtml(q.ctx)}<div class="qq" style="margin:14px 0 12px">${esc(q.q)}</div><div class="opts" data-q="${qi}">${q.oo.map((oi,k)=>`<button data-oi="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("")}</div></div>`).join("")}</div>
@@ -1122,7 +1348,7 @@ function gradeExam(){clearInterval(exTimer);const f=FAB[EX.fid];
   const mins=Math.round((Date.now()-EX.start)/MIN);
   $("eBody").innerHTML=`<h2 class="h2" style="margin-top:14px">Erwartungshorizont</h2><p class="lead" style="margin:10px 0 0">Hake ab, was du richtig hast. Die Note rechnet sich live mit.</p>
   <div class="panel center" style="margin-top:22px"><div class="note"><span class="big" id="eNote">–</span><span class="muted" id="ePct"></span></div></div>
-  <div class="task"><h3>1 · Übersetzung</h3><div class="pts">Pro Vers: Hake ab, wenn deine Übersetzung sinngemäß stimmt.</div>
+  <div class="task"><h3>1 · Übersetzung</h3><div class="pts">Pro ${isC(f)?"Satz":"Vers"}: Hake ab, wenn deine Übersetzung sinngemäß stimmt</div>
     <div class="cmp"><div><div class="t">Deine Übersetzung</div>${esc(tr)||'<span class="muted">(leer)</span>'}</div><div><div class="t">Musterübersetzung</div>${f.v.map((v,i)=>`${i+1} ${esc(v[1])}`).join("\n")}</div></div>
     <div style="margin-top:10px">${f.v.map((v,i)=>`<label class="chk"><input type="checkbox" data-k="t"><span><span class="lat">${esc(v[0])}</span><br><span class="muted">${esc(v[1])}</span></span></label>`).join("")}</div></div>
   <div class="task"><h3>2 · Grammatik</h3><div class="pts">${gRight} von ${EX.gq.length} richtig (automatisch)</div>
@@ -1130,24 +1356,30 @@ function gradeExam(){clearInterval(exTimer);const f=FAB[EX.fid];
   <div class="task"><h3>3 · Interpretation</h3><div class="pts">Vergleiche mit der Musterlösung und bewerte dich ehrlich.</div>
     ${EX.iq.map((q,i)=>`<div class="qa"><div class="q">${String.fromCharCode(97+i)}) ${esc(q[0])}</div><div class="cmp"><div><div class="t">Deine Antwort</div>${esc(ans[i])||'<span class="muted">(leer)</span>'}</div><div><div class="t">Musterlösung</div>${esc(q[1])}</div></div>
       <div class="seg" data-ip="${i}" style="margin:12px 0 0"><button data-v="0">nicht getroffen</button><button data-v="0.5">teilweise</button><button data-v="1">vollständig</button></div></div>`).join("")}</div>
-  <div class="row" style="margin:28px 0"><button class="pill primary" id="eSave">Ergebnis speichern</button><button class="pill secondary" id="eGram">Grammatik dieser Fabel üben</button></div>`;
+  <div class="row" style="margin:28px 0"><button class="pill primary" id="eSave">Ergebnis speichern</button><button class="pill secondary" id="eGram">Grammatik zu diesem Text üben</button></div>`;
   const ip=EX.iq.map(()=>0);
   const calc=()=>{const boxes=[...$("eBody").querySelectorAll('input[data-k="t"]')];const t=boxes.filter(b=>b.checked).length/boxes.length;const g=gRight/EX.gq.length;const i=ip.reduce((a,b)=>a+b,0)/ip.length;
     const p=t*.6+g*.2+i*.2;EX.pct=p;EX.note=noteOf(p);$("eNote").textContent=EX.note;$("ePct").textContent=`${Math.round(p*100)} % · Übersetzung ${Math.round(t*100)} % · Grammatik ${Math.round(g*100)} % · Interpretation ${Math.round(i*100)} %`};
   $("eBody").querySelectorAll('input[data-k="t"]').forEach(b=>b.onchange=calc);
   $("eBody").querySelectorAll("[data-ip]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{ip[+sg.dataset.ip]=+b.dataset.v;sg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));calc()}));
   calc();
-  $("eSave").onclick=()=>{S.exams.push({fid:EX.fid,date:today(),note:EX.note,pct:Math.round(EX.pct*100),mins});save();tab("fab")};
-  $("eGram").onclick=()=>startQuiz(shuffle(GRAM.filter(g=>g.f===EX.fid)).map(normG),"gram",()=>tab("fab"));
+  $("eSave").onclick=()=>{S.exams.push({fid:EX.fid,date:today(),note:EX.note,pct:Math.round(EX.pct*100),mins});save();tab(EXFROM)};
+  $("eGram").onclick=()=>{const back=EXFROM;startQuiz(shuffle(GRAM.filter(g=>g.f===EX.fid)).map(normG),"gram",()=>tab(back))};
   save();window.scrollTo(0,0)}
-$("eQuit").onclick=()=>{clearInterval(exTimer);tab("fab")};
+$("eQuit").onclick=()=>{clearInterval(exTimer);tab(EXFROM)};
 
 /* ---------- today / streak / plan ---------- */
 function dayKey(d){return d.toISOString().slice(0,10)}
 function streak(){let n=0;const d=new Date();if(!(S.log[dayKey(d)]>0))d.setDate(d.getDate()-1);while(S.log[dayKey(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
 function sod(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
 function examInfo(){const e=S.profile.exam;if(!e||!e.date)return null;const d=Math.round((new Date(e.date+"T00:00:00").getTime()-sod())/DAY);if(d<0)return null;return{...e,days:d}}
-function renderToday(){
+// Caesar-Plan: zuerst ungelesene Kapitel der Reihe nach, danach die mit den meisten Grammatikfehlern
+function caeToday(){const un=CAESAR.find(c=>!S.read[c.id]);if(un)return un;const ex=examInfo();return CAESAR[(ex?ex.days:0)%CAESAR.length]}
+function renderSideExam(){const ex=examInfo(),b=$("sideExam");if(!ex){b.classList.add("hidden");return}
+  const what={cae:"Caesar",fab:"Phaedrus",vok:"Vokabeln"}[ex.what]||"Vokabeln";
+  b.classList.remove("hidden");b.innerHTML=`<small>Klassenarbeit · ${what}</small><span><b>${ex.days===0?"heute":ex.days===1?"morgen":ex.days}</b>${ex.days>1?" Tage":""}</span>`;
+  b.onclick=()=>tab(ex.what==="cae"?"cae":ex.what==="fab"?"fab":"vok")}
+function renderToday(){renderSideExam();
   const done=S.log[today()]||0,goal=S.profile.goal,p=Math.min(1,done/goal),C=2*Math.PI*30;
   const due=Object.values(S.cards).filter(c=>c.due<=eod()).length,st=streak();
   let h=`<div class="today"><div class="tc"><div class="goal"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="30" fill="none" stroke="var(--line-2)" stroke-width="6"/><circle cx="37" cy="37" r="30" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg><div class="t"><div class="n">${done}<span class="muted" style="font-size:.55em">/${goal}</span></div><div class="k">${done>=goal?"Tagesziel geschafft":"Tagesziel heute"}</div></div></div></div>
@@ -1155,12 +1387,13 @@ function renderToday(){
   <div class="tc"><div class="n">${due}</div><div class="k">heute fällig</div></div></div>`;
   const ex=examInfo();
   if(ex){const when=ex.days===0?"heute":ex.days===1?"morgen":`in ${ex.days} Tagen`;
-    if(ex.what==="fab"){const f=FABLES[ex.days%FABLES.length];h+=`<div class="examb"><div class="l"><b>Klassenarbeit ${when}</b>Phaedrus · Heute dran: ${esc(f.la)} lesen und die Grammatik dazu üben.</div><button class="pill primary" id="exGo" data-f="${f.id}">Los</button></div>`}
+    if(ex.what==="cae"){const f=caeToday();h+=`<div class="examb"><div class="l"><b>Klassenarbeit ${when}</b>Caesar · Heute dran: BG ${esc(f.ref)}, ${esc(f.de)}. Lesen, übersetzen, Grammatik üben.</div><button class="pill primary" id="exGo" data-f="${f.id}">Los</button></div>`}
+    else if(ex.what==="fab"){const f=FABLES[ex.days%FABLES.length];h+=`<div class="examb"><div class="l"><b>Klassenarbeit ${when}</b>Phaedrus · Heute dran: ${esc(f.la)} lesen und die Grammatik dazu üben.</div><button class="pill primary" id="exGo" data-f="${f.id}">Los</button></div>`}
     else{const unseen=selected().filter(w=>!S.cards[w.id]).length,per=Math.min(80,Math.max(5,Math.ceil(unseen/Math.max(1,ex.days))));
       h+=`<div class="examb"><div class="l"><b>Klassenarbeit ${when}</b>${unseen?`Noch ${unseen} neue Wörter in deiner Auswahl – ${per} pro Tag, dann hast du alles vorher gesehen.`:"Alle Wörter deiner Auswahl hast du schon gesehen. Jetzt nur noch Wiederholungen."}</div>${unseen?`<button class="pill primary" id="exPlan" data-n="${per}">Plan übernehmen</button>`:""}</div>`}}
   else h+=`<div class="examb ghostb"><div class="l">Trag deine nächste Klassenarbeit ein – dann bekommst du einen Tagesplan.</div><button class="pill secondary" id="exSet">Eintragen</button></div>`;
   $("todayBox").innerHTML=h;
-  const g=$("exGo");if(g)g.onclick=()=>{tab("fab");openFable(g.dataset.f)};
+  const g=$("exGo");if(g)g.onclick=()=>openFable(g.dataset.f);
   const pl=$("exPlan");if(pl)pl.onclick=()=>{S.settings.newPer=+pl.dataset.n;save();renderVok();$("pick").scrollIntoView({behavior:"smooth"})};
   const es=$("exSet");if(es)es.onclick=()=>{tab("pro");setTimeout(()=>$("exDate").focus(),50)};
   $("blitzBest").textContent=S.blitzBest?`Rekord: ${S.blitzBest} Punkte`:"Noch kein Rekord";
@@ -1238,9 +1471,9 @@ function renderPro(){
   const L=leeches();$("plist").innerHTML=L.length?L.slice(0,12).map(id=>`<li><span><span class="l">${esc(byId[id].la)}</span> <span class="d">${esc(short(byId[id].de))}</span></span><span class="x">${cards[id].lapses||0}× vergessen</span></li>`).join(""):`<li class="muted">Noch keine. Wörter landen hier, wenn du sie mindestens zweimal vergisst.</li>`;
   $("pLeech").disabled=!L.length;
   // exams + grammar
-  const ex=S.exams.slice(-5).reverse().map(e=>`<li><span>${esc(FAB[e.fid].la)} <span class="muted">· ${e.date.split("-").reverse().join(".")}</span></span><span><b>Note ${e.note}</b> <span class="muted">${e.pct} %</span></span></li>`).join("");
+  const ex=S.exams.slice(-5).reverse().filter(e=>FAB[e.fid]).map(e=>`<li><span>${esc(isC(FAB[e.fid])?"BG "+FAB[e.fid].ref:FAB[e.fid].la)} <span class="muted">· ${e.date.split("-").reverse().join(".")}</span></span><span><b>Note ${e.note}</b> <span class="muted">${e.pct} %</span></span></li>`).join("");
   const gr=GTOPICS.filter(t=>S.gram[t]&&S.gram[t].n).map(t=>`<li><span>${esc(t)}</span><span>${Math.round(S.gram[t].c/S.gram[t].n*100)} % <span class="muted">von ${S.gram[t].n}</span></span></li>`).join("");
-  $("elist").innerHTML=(ex||"")+(gr||"")||`<li class="muted">Noch keine Probeklausur und keine Grammatikaufgaben. Beides findest du unter Fabeln und Grammatik.</li>`;
+  $("elist").innerHTML=(ex||"")+(gr||"")||`<li class="muted">Noch keine Probeklausur und keine Grammatikaufgaben. Beides findest du unter Caesar, Phaedrus und Grammatik.</li>`;
   // settings
   document.querySelectorAll("#goalSeg button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.g===S.profile.goal));
   document.querySelectorAll("#ansSeg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.a===S.settings.answer));
@@ -1248,18 +1481,18 @@ function renderPro(){
 }
 document.querySelectorAll("#goalSeg button").forEach(b=>b.onclick=()=>{S.profile.goal=+b.dataset.g;save();renderPro()});
 document.querySelectorAll("#ansSeg button").forEach(b=>b.onclick=()=>{S.settings.answer=b.dataset.a;save();renderPro()});
-$("exDate").onchange=()=>{const v=$("exDate").value;S.profile.exam=v?{date:v,what:(S.profile.exam&&S.profile.exam.what)||"vok"}:null;save();renderPro()};
-document.querySelectorAll("#exWhat button").forEach(b=>b.onclick=()=>{S.profile.exam={date:(S.profile.exam&&S.profile.exam.date)||"",what:b.dataset.w};if(!S.profile.exam.date)$("exDate").focus();save();renderPro()});
+$("exDate").onchange=()=>{const v=$("exDate").value;S.profile.exam=v?{date:v,what:(S.profile.exam&&S.profile.exam.what)||"cae"}:null;save();renderPro();renderSideExam()};
+document.querySelectorAll("#exWhat button").forEach(b=>b.onclick=()=>{S.profile.exam={date:(S.profile.exam&&S.profile.exam.date)||"",what:b.dataset.w};if(!S.profile.exam.date)$("exDate").focus();save();renderPro();renderSideExam()});
 $("btnReset3").onclick=()=>$("dlg").showModal();
 $("reOb").onclick=()=>onboard();
 
 /* ---------- onboarding ---------- */
-function onboard(){const d=$("ob");let step=0;const P={lesson:S.profile.lesson||3,goal:S.profile.goal||20,answer:S.settings.answer||"flip",date:(S.profile.exam&&S.profile.exam.date)||"",what:(S.profile.exam&&S.profile.exam.what)||"vok"};
+function onboard(){const d=$("ob");let step=0;const P={lesson:S.profile.lesson||3,goal:S.profile.goal||20,answer:S.settings.answer||"flip",date:(S.profile.exam&&S.profile.exam.date)||"",what:(S.profile.exam&&S.profile.exam.what)||"cae"};
   const R=()=>{let h="";
     if(step===0)h=`<div class="step">1 von 3</div><h2 class="h2">In welcher Lektion seid ihr gerade?</h2><p class="muted" style="margin:0">Ich wähle diese und die zwei davor für dich aus. Ändern kannst du das jederzeit.</p><div class="stepper"><button id="obM" aria-label="weniger">−</button><div class="v" id="obV">${P.lesson}</div><button id="obP" aria-label="mehr">+</button></div>`;
     if(step===1)h=`<div class="step">2 von 3</div><h2 class="h2">Wie viel pro Tag?</h2><div class="bigopts">${[[10,"Locker","ca. 3 Minuten"],[20,"Normal","ca. 6 Minuten"],[40,"Ehrgeizig","ca. 12 Minuten"],[80,"Klausur-Modus","ca. 25 Minuten"]].map(o=>`<button data-g="${o[0]}" aria-pressed="${P.goal===o[0]}"><b>${o[1]} · ${o[0]} Karten</b><span>${o[2]}</span></button>`).join("")}</div>
       <div class="set" style="border:0;padding:4px 0 0"><span>Antworten</span><div class="seg" id="obA"><button data-a="flip" aria-selected="${P.answer==="flip"}">Aufdecken</button><button data-a="type" aria-selected="${P.answer==="type"}">Eintippen</button></div></div>`;
-    if(step===2)h=`<div class="step">3 von 3</div><h2 class="h2">Steht eine Klassenarbeit an?</h2><p class="muted" style="margin:0 0 16px">Dann rechne ich dir aus, wie viel du pro Tag schaffen musst.</p><div class="set" style="border:0"><input type="date" id="obD" value="${P.date}"><div class="seg" id="obW"><button data-w="vok" aria-selected="${P.what==="vok"}">Vokabeln</button><button data-w="fab" aria-selected="${P.what==="fab"}">Phaedrus</button></div></div>`;
+    if(step===2)h=`<div class="step">3 von 3</div><h2 class="h2">Steht eine Klassenarbeit an?</h2><p class="muted" style="margin:0 0 16px">Dann rechne ich dir aus, wie viel du pro Tag schaffen musst.</p><div class="set" style="border:0"><input type="date" id="obD" value="${P.date}"><div class="seg" id="obW"><button data-w="cae" aria-selected="${P.what==="cae"}">Caesar</button><button data-w="vok" aria-selected="${P.what==="vok"}">Vokabeln</button><button data-w="fab" aria-selected="${P.what==="fab"}">Phaedrus</button></div></div>`;
     h+=`<div class="row" style="justify-content:space-between;margin-top:22px">${step?`<button class="ghost" id="obB">Zurück</button>`:`<button class="ghost" id="obS">Überspringen</button>`}<button class="pill primary" id="obN">${step<2?"Weiter":P.date?"Los geht’s":"Ohne Klassenarbeit starten"}</button></div>`;
     d.innerHTML=h;
     const m=$("obM");if(m){m.onclick=()=>{P.lesson=Math.max(1,P.lesson-1);$("obV").textContent=P.lesson};$("obP").onclick=()=>{P.lesson=Math.min(36,P.lesson+1);$("obV").textContent=P.lesson}}
@@ -1288,7 +1521,7 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="Enter"&&QZ.answered){e.preventDefault();qNext()}}
   if(e.key==="Escape")hideSheet();
 });
-tab("vok");
+tab(S.profile.exam&&S.profile.exam.what==="cae"?"cae":"vok");
 if(!S.profile.onboarded)setTimeout(onboard,400);
 </script>
 </body>
