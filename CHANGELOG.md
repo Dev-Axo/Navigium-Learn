@@ -1,5 +1,21 @@
 # Änderungen
 
+## 1.4.0
+
+**Caesar-Lernplan**
+- Caesar ist jetzt ein geführter Lernmodus mit fünf Ordnern: Start, Buch 1, Buch 4, Buch 6, Wiederholen und Klausur
+- Jedes Kapitel hat dieselben Schritte: Vokabeln, Übersetzen, Grammatik, Partizipien, Interpretation, optional eine Probeklausur
+- Fortschritt wird automatisch abgehakt, „Weiterlernen“ springt immer zum nächsten offenen Schritt
+- Mit dem Datum der Klassenarbeit verteilt der Plan die offenen Schritte auf die verbleibenden Tage
+
+**Gestaltung**
+- Ruhiger WebGPU-Hintergrund und Caesars roter Feldherrnmantel im Kopf des Lernplans (Shaders, MIT)
+- Ohne WebGPU bleibt die bisherige Darstellung
+
+## 1.3.0
+
+**Caesar, De bello Gallico** und neues Layout mit Seitenleiste
+
 ## 1.2.1
 
 **Mobile Optimierungen**

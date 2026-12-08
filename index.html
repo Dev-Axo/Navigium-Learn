@@ -36,7 +36,10 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0;height:100%;max-width:100%;overflow-x:hidden}
 body{font-variant-numeric:lining-nums tabular-nums;background:var(--void);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;font-weight:400}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .8s var(--ease)}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
+body.fx #bgfx{opacity:1}
+body.fx #sky{opacity:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
@@ -512,26 +515,12 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 .trow b{display:block;font-weight:500;font-size:14px}
 .trow small{display:block;font-size:12px;color:var(--ink-3);margin-top:2px}
 .chev{color:var(--ink-3);font-size:18px;line-height:1;flex:none}
-.cside details.facts{margin-top:0;padding:16px 20px}
-.cside details.facts summary{font-size:22px}
 .factgrid.one{grid-template-columns:1fr;gap:12px}
 .bookh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 12px}
 .bookh:first-child{margin-top:8px}
 .bookh .h2{font-size:clamp(28px,3vw,34px)}
 .bookh .muted{font-size:14px}
-.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-.ctext{border:0;text-align:left;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;gap:4px;transition:background-color .15s var(--ease),box-shadow .15s var(--ease)}
-.ctext:hover{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2)}
-.ctext.now{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 55%,transparent)}
-.ctext .cref{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.ctext .star{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--ink-3)}
-.ctext .star.on{background:var(--ink-3);box-shadow:none}
-.ctext .star.full{background:var(--gold)}
-.ctext .la{font-family:var(--serif);font-size:24px;line-height:1.1;font-weight:500}
-.ctext .de{font-size:14px;color:var(--ink-2)}
-.ctext .meta{font-size:12px;color:var(--ink-3);margin-top:8px;font-variant-numeric:tabular-nums}
-#caeExamBox .examb{margin:0 0 16px}
-@media (max-width:1180px){.cgrid{grid-template-columns:1fr}.cside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}.cside details.facts{grid-column:1/-1}}
+@media (max-width:1180px){.cgrid{grid-template-columns:1fr}.cside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}}
 @media (max-width:640px){.cside{grid-template-columns:1fr}}
 
 /* ---------- Reader: Caesar als Prosa ---------- */
@@ -598,12 +587,115 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   .ptitle{font-size:40px}
   .plead{font-size:14px}
   .galaxy-p{padding:16px}
-  .clist{grid-template-columns:1fr}
-  .bookh{margin-top:24px}
+    .bookh{margin-top:24px}
   .rnav{flex-direction:column}
   .rn,.rn.nx{max-width:none;text-align:left;margin-left:0}
   .view{padding-bottom:104px}
   .focus .view{padding-bottom:32px}
+}
+
+/* ---------- Caesar-Lernplan ---------- */
+.chero{position:relative;overflow:hidden;border-radius:20px;margin:24px 0 8px;background:#2A0B10;color:#F3EEE4;min-height:360px;display:flex;align-items:stretch}
+.cloth{position:absolute;inset:0}
+#caeCloth{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease)}
+#caeCloth.on{opacity:1}
+.chero-in{position:relative;z-index:1;padding:40px;max-width:660px;display:flex;flex-direction:column;justify-content:center}
+.chero .eyebrow{color:rgba(243,238,228,.68)}
+.chero .ptitle{color:#F3EEE4}
+.chero .plead{color:rgba(243,238,228,.8)}
+.cprog{display:flex;align-items:center;gap:12px;margin-top:20px;font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.chero .cprog{color:rgba(243,238,228,.7)}
+.cbar{flex:1;max-width:280px;height:4px;border-radius:2px;background:var(--line-2);overflow:hidden}
+.chero .cbar{background:rgba(243,238,228,.18)}
+.cbar i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px;transition:width .4s var(--ease)}
+.chero .cbar i{background:#E6BE6A}
+.cnext{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 16px 16px 20px;border-radius:14px;background:rgba(11,13,18,.58);box-shadow:inset 0 0 0 1px rgba(243,238,228,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.cn-l{min-width:0}
+.cn-l small{display:block;font-size:12px;color:rgba(243,238,228,.6)}
+.cn-l b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.1;color:#F3EEE4;margin-top:2px}
+.cn-l span{display:block;font-size:13px;color:rgba(243,238,228,.72);margin-top:4px}
+.chero .pill.primary{background:#F3EEE4;color:#16100F}
+.pill.ghostp{background:none;color:#F3EEE4;box-shadow:inset 0 0 0 1px rgba(243,238,228,.28)}
+.pill.ghostp:hover{background:rgba(243,238,228,.08)}
+
+.fold{border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);margin-bottom:8px}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:16px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover{background:var(--surface)}
+.fnum{width:32px;height:32px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-2);font-variant-numeric:tabular-nums}
+.ft{flex:1;min-width:0}
+.ft b{display:block;font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.15}
+.ft small{display:block;font-size:13px;color:var(--ink-3);margin-top:2px}
+.fprog{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fchev{width:8px;height:8px;flex:none;margin:0 4px 4px;border-right:1.5px solid var(--ink-3);border-bottom:1.5px solid var(--ink-3);transform:rotate(45deg);transition:transform .2s var(--ease)}
+.fold[open] .fchev{transform:rotate(-135deg);margin:4px 4px 0}
+.frows{padding:0 8px 8px;display:flex;flex-direction:column;gap:2px}
+.crow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:12px;color:var(--ink);transition:background-color .15s var(--ease)}
+.crow:hover{background:var(--surface-2)}
+.crow.cur{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.cst{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line-2);color:var(--ink-3);font-size:11px}
+.cst em{font-style:normal;font-variant-numeric:tabular-nums}
+.cst svg,.cnum svg{width:14px;height:14px}
+.crow.done .cst{background:var(--gold);color:var(--void);box-shadow:none}
+.crow.cur .cst{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
+.cmain{flex:1;min-width:0}
+.cmain .cref{display:block;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cmain b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.15}
+.crow:not([data-c]) .cmain b{font-family:var(--sans);font-size:15px;font-weight:500}
+.cmain small{display:block;font-size:13px;color:var(--ink-2);margin-top:2px}
+.cdots{display:flex;gap:4px;flex:none}
+.cdots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
+.cdots i.on{background:var(--gold)}
+
+.ctoday{padding:20px}
+.ctoday>small{display:block;font-size:12px}
+.cday{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px}
+.cday b{font-family:var(--serif);font-weight:500;font-size:52px;line-height:1;font-variant-numeric:tabular-nums}
+.cday span{font-size:14px;color:var(--ink-2)}
+.ctoday p{margin:0;font-size:14px;line-height:1.5}
+.ctoday .cask{font-family:var(--serif);font-size:24px;line-height:1.15;color:var(--ink);margin:4px 0 8px}
+.clabel{font-size:12px;color:var(--ink-3);margin:16px 0 4px}
+.cq{list-style:none;margin:0;padding:0}
+.cq button{width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-align:left;background:none;border:0;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-size:14px}
+.cq button:hover span{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.cq small{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.cchange{margin-top:8px;padding-left:0;font-size:13px}
+.cdate{margin-top:12px;width:100%;padding:10px 12px;border-radius:10px;border:0;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink);font:inherit;min-height:44px}
+
+.wrap.cwrap{max-width:880px}
+.chint{margin:16px 0 0;padding:12px 16px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;color:var(--ink-2)}
+.csteps{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cstep{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.cstep.cur{background:var(--surface-2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent)}
+.cstep.opt{background:none}
+.cnum{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--line-2);font-variant-numeric:tabular-nums;flex:none}
+.cstep.done .cnum,.rplan.done .cnum{background:var(--gold);color:var(--void);box-shadow:none}
+.cstep.cur .cnum,.rplan:not(.done) .cnum{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold)}
+.cbody b{display:block;font-weight:500;font-size:16px}
+.cbody p{margin:2px 0 0;font-size:14px;color:var(--ink-2)}
+.cbody small{display:block;margin-top:6px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.cstep .pill{padding:10px 18px;font-size:14px}
+.rplan{display:flex;align-items:center;gap:16px;margin-top:32px;padding:16px 20px;border-radius:16px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.rplan>div{flex:1;min-width:0}
+.rplan b{display:block;font-weight:500}
+.rplan small{display:block;font-size:13px;color:var(--ink-2)}
+
+@media (max-width:760px){
+  .chero{flex-direction:column;min-height:0;border-radius:16px;margin-top:16px}
+  .cloth{position:relative;inset:auto;height:120px;flex:none}
+  .chero-in{padding:20px 20px 20px;max-width:none}
+  .chero .ptitle{font-size:40px}
+  .cnext{padding:16px}
+  .cnext .row{width:100%}
+  .cnext .pill{flex:1}
+  .fold summary{padding:14px 16px;gap:12px}
+  .ft b{font-size:21px}
+  .cdots{display:none}
+  .crow{padding:12px 8px}
+  .cstep{grid-template-columns:32px minmax(0,1fr);padding:16px}
+  .cstep .pill{grid-column:2;justify-self:start}
+  .rplan{flex-wrap:wrap}
+  .rplan .pill{width:100%}
 }
 </style>
 </head>
@@ -689,7 +781,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 <main id="v-done" class="view hidden"><div class="wrap center" style="padding-top:12vh">
   <h2 class="h-hero" id="doneTitle" style="font-size:clamp(48px,10vw,88px)">Runde geschafft.</h2>
   <p class="lead" id="doneTxt" style="margin:18px auto 28px"></p>
-  <div class="row c"><button class="pill primary" data-tab="vok">Zur Übersicht</button><button class="pill secondary" id="again">Weiterlernen</button></div>
+  <div class="row c"><button class="pill primary" data-tab="vok">Zur Übersicht</button><button class="pill secondary" id="again">Weiterlernen</button><button class="pill primary hidden" id="dPlan">Zurück zum Kapitel</button></div>
 </div></main>
 
 <!-- LIST -->
@@ -703,28 +795,36 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 
 <!-- CAESAR -->
 <main id="v-cae" class="view hidden"><div class="wrap">
-  <header class="phead">
-    <div><div class="eyebrow">Gaius Iulius Caesar</div><h1 class="ptitle">De bello Gallico</h1><p class="plead" id="caeLead"></p></div>
-    <div class="row"><button class="pill primary" id="caeNext">Weiterlesen</button><button class="pill secondary" id="caeExam">Probeklausur</button></div>
-  </header>
-  <div id="caeExamBox"></div>
+  <section class="chero" aria-labelledby="caeT">
+    <div class="cloth" aria-hidden="true"><canvas id="caeCloth"></canvas></div>
+    <div class="chero-in">
+      <div class="eyebrow">Caesar-Lernplan</div>
+      <h1 class="ptitle" id="caeT">De bello Gallico</h1>
+      <p class="plead" id="caeLead"></p>
+      <div class="cprog"><div class="cbar"><i id="caeBar"></i></div><span id="caeProgT"></span></div>
+      <div class="cnext" id="caeNextBox"></div>
+    </div>
+  </section>
   <div class="cgrid">
-    <section class="csec" id="caeTexts"></section>
+    <section class="csec" aria-labelledby="pathT">
+      <div class="bookh"><h2 class="h2" id="pathT">Lernpfad</h2><span class="muted">Fünf Ordner, von oben nach unten. Jedes Kapitel hat dieselben Schritte</span></div>
+      <div id="caePath"></div>
+    </section>
     <aside class="cside">
-      <div class="panel ctools">
-        <h2 class="h3">Üben</h2>
-        <button class="trow" id="caeGram"><span><b>Grammatik an den Texten</b><small id="caeGramN"></small></span><span class="chev" aria-hidden="true">›</span></button>
-        <button class="trow" id="caeParts"><span><b>Partizip-Training</b><small id="caePartsN"></small></span><span class="chev" aria-hidden="true">›</span></button>
-        <button class="trow" id="caeVoc"><span><b>Caesar-Vokabeln</b><small id="caeVocN"></small></span><span class="chev" aria-hidden="true">›</span></button>
-        <button class="trow" id="caeQuiz"><span><b>Wissens-Check</b><small id="caeQuizN"></small></span><span class="chev" aria-hidden="true">›</span></button>
-      </div>
-      <div class="panel ctools">
-        <h2 class="h3">Tipps &amp; Erklärungen</h2>
-        <div id="caeWiki"></div>
-      </div>
-      <details class="panel facts" id="caeFactsBox"><summary>Grundwissen Caesar</summary><div class="factgrid one" id="caeFacts"></div></details>
+      <div class="panel ctoday" id="caeToday"></div>
+      <div class="panel ctools"><h2 class="h3">Nachschlagen</h2><div id="caeWiki"></div></div>
     </aside>
   </div>
+</div></main>
+
+<!-- CAESAR-KAPITEL -->
+<main id="v-cch" class="view hidden"><div class="wrap cwrap">
+  <div class="back-link"><button class="ghost" id="cchBack">← Lernplan</button></div>
+  <header class="phead"><div><div class="eyebrow" id="cchEye"></div><h1 class="ptitle" id="cchTitle"></h1><p class="plead" id="cchLead"></p></div></header>
+  <div class="cprog"><div class="cbar"><i id="cchBar"></i></div><span id="cchProgT"></span></div>
+  <p class="chint hidden" id="cchHint"></p>
+  <ol class="csteps" id="cchSteps"></ol>
+  <div class="rnav" id="cchNav"></div>
 </div></main>
 
 <!-- FABELN -->
@@ -763,6 +863,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   <div class="seg rtabs" id="rTabs"><button data-r="text">Text</button><button data-r="aufbau">Aufbau</button><button data-r="stil">Stilmittel</button><button data-r="fragen">Fragen</button><button data-r="voc">Vokabeln</button></div>
   <div id="rBody"></div>
   <div class="row" style="margin-top:32px"><button class="pill primary" id="rGram">Grammatik zu diesem Text</button><button class="pill secondary" id="rVoc">Vokabeln lernen</button><button class="pill secondary" id="rExam">Als Probeklausur</button></div>
+  <div id="rPlan"></div>
   <div class="rnav" id="rNav"></div>
 </div></main>
 
@@ -5161,7 +5262,7 @@ const CURSUS={};WORDS.forEach(w=>w.la.split("/").forEach(x=>{const k=strip(x.rep
 let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],caesar:["c1"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:TEXTS.map(f=>f.id),caesarAdded:true},wissen:null,cwissen:null,read:{},exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
 try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S={...S,...p,settings:{...S.settings,...p.settings},sel:{...S.sel,...p.sel},gsel:{...S.gsel,...(p.gsel||{})},profile:{...S.profile,...(p.profile||{})}}}}catch(e){}
 if(!S.settings.answer)S.settings.answer="flip";
-if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.read)S.read={};
+if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.read)S.read={};if(!S.cplan)S.cplan={};if(!S.cvisit)S.cvisit={};
 // neue Caesar-Texte und -Themen einmalig in die Grammatik-Auswahl übernehmen
 if(!S.gsel.caesarAdded){S.gsel.f=[...new Set([...S.gsel.f,...CAESAR.map(c=>c.id)])];["Oratio obliqua","Gerundium & Gerundiv"].forEach(x=>{if(!S.gsel.t.includes(x))S.gsel.t.push(x)});S.gsel.caesarAdded=true}
 (function migrate(){const OLD="Nebensätze & Konjunktiv";
@@ -5329,6 +5430,7 @@ function counts(){$("cNew").textContent=Q.queue.filter(id=>!S.cards[id]).length;
 function finish(){const n=Q.counts[1]+Q.counts[2]+Q.counts[3]+Q.counts[4],mins=Math.max(1,Math.round((Date.now()-Q.start)/MIN)),ok=n?Math.round((Q.counts[3]+Q.counts[4])/n*100):0;
   $("doneTitle").textContent=Q.goalHit?"Tagesziel geschafft.":n?"Runde geschafft.":"Nichts fällig.";
   if(Q.goalHit)setTimeout(confetti,250);
+  const pl=Q.plan;$("dPlan").classList.toggle("hidden",!pl);if(pl)$("dPlan").onclick=()=>openChapter(pl.cid);
   $("doneTxt").textContent=n?`${n} Antworten in ${mins} Min, ${ok} % davon mit Gut oder Einfach. ${Q.done} Karten warten jetzt bis zur nächsten Wiederholung.`:"Wähle mehr aus oder erhöhe die Zahl neuer Karten.";if(n)$("doneTxt").textContent+=` Serie: ${streak()} ${streak()===1?"Tag":"Tage"}.`;Q=null;show("done")}
 function quit(){if(Q&&Q.done+Q.counts[1]>0)finish();else{Q=null;tab("vok")}}
 $("heroStart").onclick=$("dockStart").onclick=$("again").onclick=()=>{startSession();if(!Q)tab("vok")};
@@ -5399,13 +5501,13 @@ function renderFab(){
 let RF=null,RT="text";
 function openFable(id){RF=FAB[id];RT="text";show("read");const c=isC(RF);markTab(c?"cae":"fab");
   $("rRef").textContent=c?`Caesar, De bello Gallico ${RF.ref} · ${RF.type}`:`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;
-  $("rBack").textContent=c?"← Alle Caesar-Texte":"← Alle Fabeln";
+  $("rBack").textContent=c?`← BG ${RF.ref} im Lernplan`:"← Alle Fabeln";
   if(c){S.read[RF.id]=S.read[RF.id]||today();save()}
   const list=c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
   $("rNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Zurück</small><span>${esc(c?pv.ref+" · "+pv.de:pv.la)}</span></button>`:"<span></span>"}${nx?`<button class="rn nx" data-f="${nx.id}"><small>Weiter</small><span>${esc(c?nx.ref+" · "+nx.de:nx.la)}</span></button>`:""}`;
   $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
   renderReader()}
-$("rBack").onclick=()=>tab(isC(RF)?"cae":"fab");
+$("rBack").onclick=()=>isC(RF)?openChapter(RF.id):tab("fab");
 function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.r===RT));let h="";
   const c=isC(f),un=c?"Satz":"Vers";
   if(RT==="text"){h=`<div class="toolbar"><span>Tippe auf ein Wort für die Vokabelhilfe, auf die ${un}nummer für die Übersetzung</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}
@@ -5417,44 +5519,133 @@ function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").fo
   $("rBody").querySelectorAll(".n").forEach(b=>b.onclick=()=>b.parentElement.classList.toggle("open"));
   const ta=$("trAll");if(ta)ta.onclick=()=>{const v=$("vs");v.classList.toggle("all");ta.textContent=v.classList.contains("all")?"Übersetzung ausblenden":"Übersetzung einblenden"};
   $("rBody").querySelectorAll("[data-qa]").forEach(b=>b.onclick=()=>{$("qa"+b.dataset.qa).classList.remove("hidden");b.remove()});
+  renderPlanBar();
 }
 document.querySelectorAll("#rTabs button").forEach(b=>b.onclick=()=>{RT=b.dataset.r;renderReader()});
-$("rGram").onclick=()=>{const fid=RF.id;startQuiz(shuffle(GRAM.filter(g=>g.f===fid)).map(normG),"gram",()=>openFable(fid))};
+$("rGram").onclick=()=>{const fid=RF.id;if(isC(RF))PLAN={cid:fid,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===fid)).map(normG),"gram",()=>openFable(fid))};
 $("rVoc").onclick=()=>{const c=isC(RF);S.sel.mode=c?"caesar":"fables";S.sel[S.sel.mode]=[RF.id];save();tab("vok");startSession()};
 $("rExam").onclick=()=>startExam(RF.id);
 $("goExam").onclick=()=>examSetup("fab");
-/* ---------- Caesar ---------- */
-const BOOKS=[[1,"Buch 1","Gallien und die Helvetier"],[4,"Buch 4","Landung in Britannien"],[6,"Buch 6","Gallier und Germanen"]];
+/* ---------- Caesar-Lernplan ---------- */
+const BOOKS=[[1,"Buch 1","Die Helvetier","Gallien, Orgetorix und seine Verschwörung"],[4,"Buch 4","Britannien","Die schwierige Landung und der Adlerträger"],[6,"Buch 6","Gallier und Germanen","Druiden, Ritter, Götter und die Germanen"]];
+const CSTEPS=[
+  {k:"voc",t:"Vokabeln lernen",d:"Die Wörter des Kapitels mit Karteikarten. Geschafft, wenn 60 % sitzen"},
+  {k:"read",t:"Text übersetzen",d:"Satz für Satz selbst übersetzen, unbekannte Wörter antippen, dann mit der Übersetzung vergleichen"},
+  {k:"gram",t:"Grammatik am Text",d:"Aufgaben direkt an den Sätzen, jede mit Erklärung. Geschafft ab 70 %"},
+  {k:"parts",t:"Partizipien bestimmen",d:"Form, Bezugswort und passende Übersetzung. Geschafft ab 70 %"},
+  {k:"inter",t:"Inhalt und Interpretation",d:"Aufbau, Stilmittel und Klausurfragen mit Musterlösung"},
+  {k:"exam",t:"Probeklausur",d:"Optional: das Kapitel wie in der Klassenarbeit, mit Zeit und Note",opt:true}];
+const CBASICS=[
+  {k:"leben",t:"Caesar und der Gallische Krieg",d:"Wer Caesar war, warum er den Krieg führte und was die Commentarii sind",w:"caesar-leben"},
+  {k:"tipps",t:"So übersetzt du Caesar",d:"Methode für lange Sätze, Signalwörter und feste Wendungen",w:"caesar-tipps"},
+  {k:"check",t:"Wissens-Check",d:"20 Fragen zu Caesar und dem Gallischen Krieg. Geschafft ab 14 richtigen"}];
+const CTOOLS=["ablabs","pc","aci","oo","gerund","caesar-stil"];
+const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+if(CAESAR_FACTS.length&&!GWISSEN.some(p=>p.id==="caesar-leben"))GWISSEN.push({id:"caesar-leben",t:"Caesar und der Gallische Krieg",sub:"Leben · Laufbahn · Commentarii",quiz:"Caesar",
+  kurz:"Was du über Caesar wissen musst, bevor du seine Texte liest: wer er war, warum er in Gallien Krieg führte und warum er selbst darüber schrieb.",
+  s:[{h:"Die wichtigsten Fakten",tips:CAESAR_FACTS.map(f=>`**${f[0]}:** ${f[1]}`)},{h:"Warum das für die Klassenarbeit zählt",p:["Caesar schreibt über sich selbst in der dritten Person und wirkt dadurch sachlich. In Interpretationsfragen geht es fast immer darum, wie er sich und die Römer darstellt und wie die Gegner. Mehr dazu auf der Seite über Caesars Stil."]}]});
+let PLAN=null,CCH=null;
+function cp(id){S.cplan=S.cplan||{};return S.cplan[id]||(S.cplan[id]={})}
 function cMastery(id){const ws=CWORDS.filter(w=>w.fab===id);return ws.length?ws.filter(w=>S.cards[w.id]&&S.cards[w.id].ivl>0).length/ws.length:0}
-function cGram(id){const qs=GRAM.filter(g=>g.f===id).length;return qs}
+function cSteps(id){return CSTEPS.filter(s=>s.k!=="parts"||(PARTS[id]||[]).length)}
+function cCore(id){return cSteps(id).filter(s=>!s.opt)}
+function bestExam(id){const l=S.exams.filter(e=>e.fid===id);return l.length?l.reduce((a,e)=>e.pct>a.pct?e:a):null}
+function stepDone(id,k){const p=cp(id);
+  if(k==="voc")return cMastery(id)>=.6;
+  if(k==="gram"||k==="parts")return (p[k]||0)>=70;
+  if(k==="exam")return !!bestExam(id);
+  return !!p[k]}
+function cDone(id){return cCore(id).filter(s=>stepDone(id,s.k)).length}
+function basicDone(k){return k==="check"?(S.cwissen||0)>=14:!!(S.cvisit||{})[k]}
+function planQueue(){const q=[];CBASICS.forEach(b=>{if(!basicDone(b.k))q.push({b})});CAESAR.forEach(c=>cCore(c.id).forEach(s=>{if(!stepDone(c.id,s.k))q.push({c,s})}));return q}
+function nextStep(){return planQueue()[0]||null}
+function planTotals(){let done=0,all=CBASICS.length;CBASICS.forEach(b=>{if(basicDone(b.k))done++});CAESAR.forEach(c=>{all+=cCore(c.id).length;done+=cDone(c.id)});return{done,all}}
+function caeToday(){const n=nextStep();return n&&n.c?n.c:CAESAR[0]}
+function stepLabel(n){if(!n)return"";if(n.b)return n.b.t;const i=cSteps(n.c.id).indexOf(n.s);return `BG ${n.c.ref} · ${n.s.t}`}
+function stepMeta(id,k){const f=FAB[id],p=cp(id);
+  if(k==="voc"){const n=CWORDS.filter(w=>w.fab===id).length;return `${n} Wörter · ${Math.round(cMastery(id)*100)} % sitzen`}
+  if(k==="read")return `${f.v.length} Sätze · ${fwords(f)} Wörter`;
+  if(k==="gram")return `${GRAM.filter(g=>g.f===id).length} Aufgaben${p.gram!=null?` · Bestes Ergebnis ${p.gram} %`:""}`;
+  if(k==="parts")return `${(PARTS[id]||[]).length} Partizipien${p.parts!=null?` · Bestes Ergebnis ${p.parts} %`:""}`;
+  if(k==="inter")return `${f.aufbau.length} Abschnitte · ${f.stil.length} Stilmittel · ${f.fragen.length} Fragen`;
+  if(k==="exam"){const e=bestExam(id);return e?`Beste Note ${e.note} · ${e.pct} %`:"Etwa 30 Minuten"}}
+function runStep(cid,k){
+  if(k==="voc"){S.sel.mode="caesar";S.sel.caesar=[cid];save();startSession();if(Q){Q.plan={cid,k}}else openChapter(cid,"Gerade ist nichts fällig. Die nächsten Karten kommen morgen wieder, dann geht es weiter.");return}
+  if(k==="read"||k==="inter"){openFable(cid);if(k==="inter"){RT="aufbau";renderReader()}return}
+  PLAN={cid,k};
+  if(k==="gram")startQuiz(shuffle(GRAM.filter(g=>g.f===cid)).map(normG),"gram",()=>openChapter(cid));
+  if(k==="parts")startQuiz(shuffle(partQuestions([cid])),"gram",()=>openChapter(cid));
+  if(k==="exam"){PLAN=null;startExam(cid)}}
+function runBasic(k){const b=CBASICS.find(x=>x.k===k);
+  if(b.w){(S.cvisit=S.cvisit||{})[k]=1;save();openWiki(b.w,"cae");return}
+  startQuiz(shuffle(CWISSEN.map(w=>({q:w[0],o:w[1],a:w[2],x:w[3]}))),"cwissen",()=>tab("cae"))}
+function runNext(n){if(!n)return;if(n.b)runBasic(n.b.k);else runStep(n.c.id,n.s.k)}
+function dots(id){return cCore(id).map(s=>`<i class="${stepDone(id,s.k)?"on":""}"></i>`).join("")}
 function renderCae(){
-  const nw=CAESAR.reduce((a,f)=>a+fwords(f),0),nq=GRAM.filter(g=>isC(FAB[g.f])).length;
-  $("caeLead").textContent=CAESAR.length?`${CAESAR.length} Kapitel aus Buch 1, 4 und 6 · ${nw.toLocaleString("de-DE")} Wörter Originaltext mit Übersetzung, Vokabelhilfe, ${nq} Grammatikaufgaben und Interpretation`:"Die Caesar-Texte werden gerade vorbereitet.";
-  const next=caeToday();$("caeNext").textContent=next&&S.read[next.id]?"Wiederholen":"Weiterlesen";$("caeNext").disabled=!next;
-  $("caeNext").onclick=()=>next&&openFable(next.id);$("caeExam").onclick=()=>examSetup("cae");$("caeExam").disabled=!CAESAR.length;
-  const ex=examInfo();
-  $("caeExamBox").innerHTML=ex&&ex.what==="cae"?`<div class="examb"><div class="l"><b>Klassenarbeit ${ex.days===0?"heute":ex.days===1?"morgen":`in ${ex.days} Tagen`}</b>${CAESAR.filter(c=>S.read[c.id]).length} von ${CAESAR.length} Kapiteln gelesen. Heute dran: BG ${esc(next.ref)}, ${esc(next.de)}.</div><button class="pill primary" id="caeGo">Los</button></div>`
-    :ex?"":`<div class="examb ghostb"><div class="l">Trag das Datum der Caesar-Klassenarbeit ein, dann bekommst du jeden Tag ein Kapitel.</div><button class="pill secondary" id="caeSet">Eintragen</button></div>`;
-  const go=$("caeGo");if(go)go.onclick=()=>openFable(next.id);
-  const st=$("caeSet");if(st)st.onclick=()=>{S.profile.exam={date:"",what:"cae"};save();tab("pro");setTimeout(()=>$("exDate").focus(),50)};
-  $("caeTexts").innerHTML=BOOKS.map(([b,t,sub])=>{const list=CAESAR.filter(c=>+c.ref.split(",")[0]===b);if(!list.length)return"";
-    return `<div class="bookh"><h2 class="h2">${t}</h2><span class="muted">${sub}</span></div><div class="clist">${list.map(f=>{const m=cMastery(f.id),rd=!!S.read[f.id];
-      return `<button class="ctext${next&&next.id===f.id?" now":""}" data-f="${f.id}"><span class="cref"><span class="star${rd?" on":""}${m>=.6?" full":""}" aria-hidden="true"></span>BG ${f.ref}</span><span class="la">${esc(f.la)}</span><span class="de">${esc(f.de)}</span><span class="meta">${fwords(f)} Wörter · ${f.v.length} Sätze · ${cGram(f.id)} Aufgaben${rd?" · gelesen":""}</span></button>`}).join("")}</div>`}).join("")||`<p class="muted">Noch keine Texte.</p>`;
-  $("caeTexts").querySelectorAll(".ctext").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
-  const cp=partQuestions(CAESAR.map(c=>c.id));
-  $("caeGramN").textContent=`${nq} Aufgaben direkt am Text`;$("caePartsN").textContent=`${cp.length} Aufgaben zu ${Object.entries(PARTS).filter(([k])=>k[0]==="c").reduce((a,[,l])=>a+l.length,0)} Partizipstellen`;
-  $("caeVocN").textContent=`${CWORDS.length} Wörter, nach Kapiteln`;$("caeQuizN").textContent=S.cwissen!=null?`Bestes Ergebnis: ${S.cwissen} von ${CWISSEN.length}`:`${CWISSEN.length} Fragen zu Caesar und dem Gallischen Krieg`;
-  $("caeGram").disabled=!nq;$("caeParts").disabled=!cp.length;$("caeVoc").disabled=!CWORDS.length;$("caeQuiz").disabled=!CWISSEN.length;
-  const pages=["caesar-tipps","oo","gerund","caesar-stil","ablabs","pc","aci"].map(id=>GWISSEN.find(p=>p.id===id)).filter(Boolean);
+  window.__fx&&window.__fx.cloth();
+  const tot=planTotals(),n=nextStep(),pct=tot.all?Math.round(tot.done/tot.all*100):0;
+  $("caeLead").textContent=`${CAESAR.length} Kapitel aus Buch 1, 4 und 6. Der Plan führt dich durch jedes Kapitel: erst die Vokabeln, dann übersetzen, Grammatik, Partizipien und Interpretation.`;
+  $("caeBar").style.width=pct+"%";$("caeProgT").textContent=`${tot.done} von ${tot.all} Schritten · ${pct} %`;
+  $("caeNextBox").innerHTML=n?`<div class="cn-l"><small>Als Nächstes</small><b>${esc(n.b?n.b.t:n.s.t)}</b><span>${esc(n.b?"Start · "+n.b.d:"BG "+n.c.ref+" · "+n.c.de)}</span></div><div class="row"><button class="pill primary" id="caeGo">Weiterlernen</button>${n.c?`<button class="pill ghostp" id="caeOpen">Kapitel ansehen</button>`:""}</div>`
+    :`<div class="cn-l"><small>Alles geschafft</small><b>Jetzt wiederholen</b><span>Probeklausuren und gemischte Übungen findest du im letzten Ordner</span></div><div class="row"><button class="pill primary" id="caeGo">Probeklausur</button></div>`;
+  $("caeGo").onclick=()=>n?runNext(n):examSetup("cae");const co=$("caeOpen");if(co)co.onclick=()=>openChapter(n.c.id);
+  // Ordner
+  const nk=n?(n.b?"start":"b"+n.c.ref.split(",")[0]):"rep";S.cfold=S.cfold||{};
+  const isOpen=k=>S.cfold[k]!=null?S.cfold[k]:k===nk;
+  const row=(cls,attrs,st,main,right)=>`<button class="crow ${cls}" ${attrs}><span class="cst">${st}</span><span class="cmain">${main}</span>${right}<span class="chev" aria-hidden="true">›</span></button>`;
+  const fold=(k,num,title,sub,prog,body)=>`<details class="fold" data-k="${k}"${isOpen(k)?" open":""}><summary><span class="fnum">${num}</span><span class="ft"><b>${title}</b><small>${sub}</small></span><span class="fprog">${prog}</span><span class="fchev" aria-hidden="true"></span></summary><div class="frows">${body}</div></details>`;
+  const bdone=CBASICS.filter(b=>basicDone(b.k)).length;
+  let h=fold("start","0","Start: Caesar kennenlernen","Erst verstehen, wer schreibt und wie man ihn übersetzt",`${bdone}/${CBASICS.length}`,
+    CBASICS.map(b=>{const d=basicDone(b.k),cur=n&&n.b===b;return row((d?"done":"")+(cur?" cur":""),`data-b="${b.k}"`,d?CHECK:"",`<b>${esc(b.t)}</b><small>${esc(b.k==="check"&&S.cwissen!=null?`Bestes Ergebnis ${S.cwissen} von ${CWISSEN.length}`:b.d)}</small>`,"")}).join(""));
+  BOOKS.forEach(([bn,bt,bsub,bd],i)=>{const list=CAESAR.filter(c=>+c.ref.split(",")[0]===bn);if(!list.length)return;
+    const all=list.reduce((a,c)=>a+cCore(c.id).length,0),dn=list.reduce((a,c)=>a+cDone(c.id),0);
+    h+=fold("b"+bn,i+1,`${bt} · ${bsub}`,`${list.length} Kapitel · ${bd}`,`${dn}/${all}`,list.map(c=>{const d=cDone(c.id),all=cCore(c.id).length,cur=n&&n.c===c;
+      return row((d===all?"done":"")+(cur?" cur":""),`data-c="${c.id}"`,d===all?CHECK:`<em>${d}/${all}</em>`,`<span class="cref">BG ${c.ref}</span><b>${esc(c.la)}</b><small>${esc(c.de)}</small>`,`<span class="cdots" aria-label="${d} von ${all} Schritten">${dots(c.id)}</span>`)}).join(""))});
+  h+=fold("rep",BOOKS.length+1,"Wiederholen und Klausur","Gemischt über alle Kapitel, am besten in den Tagen vor der Arbeit",S.exams.filter(e=>isC(FAB[e.fid]||{id:""})).length+" Klausuren",
+    [["revVoc","Alle Caesar-Vokabeln",`${CWORDS.length} Wörter, fällige zuerst`],["revGram","Grammatik gemischt","10 Aufgaben aus allen Kapiteln"],["revParts","Partizipien gemischt","15 Aufgaben aus allen Kapiteln"],["revStil","Caesars Stil und Absicht","Für die Interpretationsaufgaben"],["revExam","Probeklausur","Ein Kapitel deiner Wahl, mit Zeit und Note"]]
+      .map(([id,ti,sub])=>row("",`data-r="${id}"`,"",`<b>${ti}</b><small>${sub}</small>`,"")).join(""));
+  $("caePath").innerHTML=h;
+  $("caePath").querySelectorAll("details.fold").forEach(d=>d.addEventListener("toggle",()=>{S.cfold[d.dataset.k]=d.open;save()}));
+  $("caePath").querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>runBasic(x.dataset.b));
+  $("caePath").querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>openChapter(x.dataset.c));
+  const ids=CAESAR.map(c=>c.id),R={
+    revVoc:()=>{S.sel.mode="caesar";S.sel.caesar=ids;save();startSession();if(!Q)tab("vok")},
+    revGram:()=>startQuiz(shuffle(GRAM.filter(g=>ids.includes(g.f))).slice(0,10).map(normG),"gram",()=>tab("cae")),
+    revParts:()=>startQuiz(shuffle(partQuestions(ids)).slice(0,15),"gram",()=>tab("cae")),
+    revStil:()=>openWiki("caesar-stil","cae"),revExam:()=>examSetup("cae")};
+  $("caePath").querySelectorAll("[data-r]").forEach(x=>x.onclick=()=>R[x.dataset.r]());
+  renderCaeToday(n,tot);
+  const pages=CTOOLS.map(id=>GWISSEN.find(p=>p.id===id)).filter(Boolean);
   $("caeWiki").innerHTML=pages.map(p=>`<button class="trow" data-w="${p.id}"><span><b>${esc(p.t)}</b><small>${esc(p.sub)}</small></span><span class="chev" aria-hidden="true">›</span></button>`).join("");
   $("caeWiki").querySelectorAll(".trow").forEach(b=>b.onclick=()=>openWiki(b.dataset.w,"cae"));
-  $("caeFacts").innerHTML=CAESAR_FACTS.map(f=>`<div><b>${esc(f[0])}</b>${fmtTxt(f[1])}</div>`).join("");$("caeFactsBox").classList.toggle("hidden",!CAESAR_FACTS.length);
 }
-$("caeGram").onclick=()=>{const ids=CAESAR.map(c=>c.id);startQuiz(shuffle(GRAM.filter(g=>ids.includes(g.f))).slice(0,10).map(normG),"gram",()=>tab("cae"))};
-$("caeParts").onclick=()=>startQuiz(shuffle(partQuestions(CAESAR.map(c=>c.id))).slice(0,15),"gram",()=>tab("cae"));
-$("caeVoc").onclick=()=>{S.sel.mode="caesar";if(!S.sel.caesar.length)S.sel.caesar=[caeToday().id];save();tab("vok");$("pick").scrollIntoView({block:"start"})};
-$("caeQuiz").onclick=()=>startQuiz(shuffle(CWISSEN.map(w=>({q:w[0],o:w[1],a:w[2],x:w[3]}))),"cwissen",()=>tab("cae"));
-
+function renderCaeToday(n,tot){const ex=examInfo(),left=tot.all-tot.done,box=$("caeToday");
+  if(ex&&ex.what==="cae"){const days=Math.max(1,ex.days),per=Math.max(1,Math.ceil(left/days)),q=planQueue().slice(0,per);
+    box.innerHTML=`<small class="muted">Klassenarbeit</small><div class="cday"><b>${ex.days===0?"Heute":ex.days===1?"Morgen":ex.days}</b>${ex.days>1?"<span>Tage</span>":""}</div>
+      <p class="muted">${left?`Noch ${left} Schritte. Mach heute etwa ${per}, dann bist du rechtzeitig durch.`:"Du hast alle Schritte geschafft. Jetzt nur noch wiederholen."}</p>
+      ${q.length?`<div class="clabel">Heute dran</div><ol class="cq">${q.map((x,i)=>`<li><button data-i="${i}"><span>${esc(x.b?x.b.t:x.s.t)}</span><small>${esc(x.b?"Start":"BG "+x.c.ref)}</small></button></li>`).join("")}</ol>`:""}
+      <button class="ghost cchange" id="caeDateChange">Datum ändern</button>`;
+    box.querySelectorAll(".cq button").forEach(b=>b.onclick=()=>runNext(q[+b.dataset.i]));
+    $("caeDateChange").onclick=()=>{tab("pro");setTimeout(()=>$("exDate").focus(),50)}}
+  else{box.innerHTML=`<small class="muted">Klassenarbeit</small><p class="cask">Wann schreibst du die Caesar-Arbeit?</p><p class="muted">Dann verteilt der Plan die ${left} offenen Schritte auf die Tage bis dahin.</p><input type="date" id="caeDate" class="cdate" min="${new Date().toISOString().slice(0,10)}" aria-label="Datum der Klassenarbeit">`;
+    $("caeDate").onchange=e=>{if(!e.target.value)return;S.profile.exam={date:e.target.value,what:"cae"};save();renderCae();renderSideExam()}}}
+function openChapter(id,hint){const f=FAB[id];if(!f)return;CCH=id;show("cch");markTab("cae");
+  const b=BOOKS.find(x=>x[0]===+f.ref.split(",")[0])||BOOKS[0],core=cCore(id),dn=cDone(id);
+  $("cchEye").textContent=`${b[1]} · ${b[2]} · BG ${f.ref}`;$("cchTitle").textContent=f.la;$("cchLead").textContent=f.de;
+  $("cchBar").style.width=Math.round(dn/core.length*100)+"%";$("cchProgT").textContent=dn===core.length?`Kapitel geschafft · alle ${core.length} Schritte`:`${dn} von ${core.length} Schritten`;
+  $("cchHint").textContent=hint||"";$("cchHint").classList.toggle("hidden",!hint);
+  const nx=core.find(s=>!stepDone(id,s.k));
+  $("cchSteps").innerHTML=cSteps(id).map((s,i)=>{const d=stepDone(id,s.k),cur=nx===s;
+    return `<li class="cstep${d?" done":""}${cur?" cur":""}${s.opt?" opt":""}"><span class="cnum">${d?CHECK:i+1}</span><div class="cbody"><b>${s.t}</b><p>${s.d}</p><small>${stepMeta(id,s.k)}</small></div><button class="pill ${cur?"primary":"secondary"}" data-k="${s.k}">${d?"Wiederholen":cur?"Starten":"Öffnen"}</button></li>`}).join("");
+  $("cchSteps").querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>runStep(id,x.dataset.k));
+  const i=CAESAR.indexOf(f),pv=CAESAR[i-1],nxc=CAESAR[i+1];
+  $("cchNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Voriges Kapitel</small><span>BG ${esc(pv.ref)} · ${esc(pv.de)}</span></button>`:"<span></span>"}${nxc?`<button class="rn nx" data-f="${nxc.id}"><small>Nächstes Kapitel</small><span>BG ${esc(nxc.ref)} · ${esc(nxc.de)}</span></button>`:""}`;
+  $("cchNav").querySelectorAll(".rn").forEach(x=>x.onclick=()=>openChapter(x.dataset.f))}
+$("cchBack").onclick=()=>tab("cae");
+function renderPlanBar(){const box=$("rPlan");if(!box)return;if(!isC(RF)||RT==="voc"){box.innerHTML="";return}
+  const id=RF.id,k=RT==="text"?"read":"inter",s=CSTEPS.find(x=>x.k===k),d=stepDone(id,k);
+  box.innerHTML=`<div class="rplan${d?" done":""}"><span class="cnum">${d?CHECK:cSteps(id).indexOf(s)+1}</span><div><b>${d?"Erledigt: ":"Lernplan: "}${s.t}</b><small>${d?"Weiter geht es im Kapitel mit dem nächsten Schritt":k==="read"?"Fertig übersetzt und mit der Übersetzung verglichen? Dann abhaken":"Aufbau, Stilmittel und Fragen durchgegangen? Dann abhaken"}</small></div><button class="pill ${d?"secondary":"primary"}" id="rPlanBtn">${d?"Zum Kapitel":"Abhaken"}</button></div>`;
+  $("rPlanBtn").onclick=()=>{if(!d){cp(id)[k]=1;save()}openChapter(id)}}
 /* ---------- Partizip-Training ---------- */
 const PTYP=["PPP","PPA","PFA","Gerundivum"];
 const PROLLE=[["PC","Participium coniunctum (bezogen auf ein Satzglied)"],
@@ -5551,7 +5742,7 @@ function openWiki(id,from){const p=GWISSEN.find(x=>x.id===id);if(!p)return;WCUR=
   markTab(WFROM==="cae"?"cae":"gra");
   show("wiki");
 }
-function wikiPool(p){let pool=GRAM.filter(g=>g.w===p.id||(!g.w&&g.t===p.quiz&&!p.forms)).map(normG);
+function wikiPool(p){if(p.id==="caesar-leben")return CWISSEN.map(w=>({q:w[0],o:w[1],a:w[2],x:w[3]}));let pool=GRAM.filter(g=>g.w===p.id||(!g.w&&g.t===p.quiz&&!p.forms)).map(normG);
   if(p.quiz==="Partizipien")pool=pool.concat(partQuestions());return pool}
 function wikiBack(){if(WFROM==="quiz"&&QZ){show("quiz");document.body.classList.add("focus")}else tab(WFROM==="cae"?"cae":"gra")}
 $("wBack").onclick=wikiBack;
@@ -5565,7 +5756,7 @@ function ctxHtml(c){const f=FAB[c.f];let line=esc(f.v[c.v][0]);
   c.h.split(" … ").forEach(p=>{const e=esc(p);line=line.replace(e,`<mark class="hl">${e}</mark>`)});
   return `<div class="qctx${isC(f)?" prose":""}">${line}</div><div class="qref">${esc(isC(f)?srcOf(f):f.la)}, ${UNIT(f)} ${c.v+1}</div>`}
 function startQuiz(items,kind,back){if(!items.length)return;
-  QZ={items:items.map(it=>{const idx=shuffle(it.o.map((_,i)=>i));return{...it,oo:idx}}),i:0,right:0,wrong:[],kind,back,answered:false};show("quiz");qRender()}
+  QZ={items:items.map(it=>{const idx=shuffle(it.o.map((_,i)=>i));return{...it,oo:idx}}),i:0,right:0,wrong:[],kind,back,answered:false,plan:PLAN};PLAN=null;show("quiz");qRender()}
 function qRender(){const it=QZ.items[QZ.i];QZ.answered=false;
   $("qCount").textContent=`${QZ.i+1} / ${QZ.items.length}`;$("qBar").style.width=Math.round(QZ.i/QZ.items.length*100)+"%";
   $("qBody").innerHTML=`${it.ctx?ctxHtml(it.ctx):""}<div class="qq">${esc(it.q)}</div><div class="opts">${it.oo.map((oi,k)=>`<button data-oi="${oi}"><span class="k">${"ABCD"[k]}</span><span>${esc(it.o[oi])}</span></button>`).join("")}</div><div id="qFb"></div>`;
@@ -5583,6 +5774,8 @@ function qDone(){const n=QZ.items.length;$("qScore").textContent=`${QZ.right}/${
   if(QZ.kind==="wissen"&&n===WISSEN.length){S.wissen=Math.max(S.wissen||0,QZ.right);save()}
   if(QZ.kind==="cwissen"&&n===CWISSEN.length){S.cwissen=Math.max(S.cwissen||0,QZ.right);save()}
   const pct=QZ.right/n;$("qTxt").textContent=pct===1?"Alles richtig. Das sitzt.":pct>=.7?"Stark. Schau dir die Fehler unten noch einmal an.":"Die Erklärungen unten zeigen dir, worauf es ankommt. Wiederhole die Fehler direkt.";
+  if(QZ.plan&&QZ.plan.cid){const pl=cp(QZ.plan.cid),k=QZ.plan.k,v=Math.round(pct*100),was=stepDone(QZ.plan.cid,k);pl[k]=Math.max(pl[k]||0,v);save();
+    $("qTxt").textContent+=v>=70?(was?" Der Schritt bleibt abgehakt.":" Schritt im Lernplan abgehakt."):" Ab 70 % ist der Schritt im Lernplan geschafft. Versuch es gleich noch einmal."}
   $("qRetry").classList.toggle("hidden",!QZ.wrong.length);
   $("qWrong").innerHTML=QZ.wrong.length?`<h3 class="h3" style="margin-bottom:8px">Deine Fehler</h3>`+QZ.wrong.map(it=>`<div class="qa">${it.ctx?`<div class="lat" style="font-family:var(--serif);font-size:20px;line-height:1.4">${esc(FAB[it.ctx.f].v[it.ctx.v][0])}</div>`:""}<div class="q" style="margin-top:4px">${esc(it.q)}</div><div class="a"><b style="color:var(--easy)">${esc(it.o[it.a])}</b><br>${fmtTxt(it.x)}</div></div>`).join(""):"";
   show("qdone")}
@@ -5641,7 +5834,7 @@ function gradeExam(){clearInterval(exTimer);const f=FAB[EX.fid];
   $("eBody").querySelectorAll('input[data-k="t"]').forEach(b=>b.onchange=calc);
   $("eBody").querySelectorAll("[data-ip]").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{ip[+sg.dataset.ip]=+b.dataset.v;sg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-selected",x===b));calc()}));
   calc();
-  $("eSave").onclick=()=>{S.exams.push({fid:EX.fid,date:today(),note:EX.note,pct:Math.round(EX.pct*100),mins});save();tab(EXFROM)};
+  $("eSave").onclick=()=>{S.exams.push({fid:EX.fid,date:today(),note:EX.note,pct:Math.round(EX.pct*100),mins});save();isC(FAB[EX.fid])?openChapter(EX.fid):tab(EXFROM)};
   $("eGram").onclick=()=>{const back=EXFROM;startQuiz(shuffle(GRAM.filter(g=>g.f===EX.fid)).map(normG),"gram",()=>tab(back))};
   save();window.scrollTo(0,0)}
 $("eQuit").onclick=()=>{clearInterval(exTimer);tab(EXFROM)};
@@ -5652,7 +5845,6 @@ function streak(){let n=0;const d=new Date();if(!(S.log[dayKey(d)]>0))d.setDate(
 function sod(){const d=new Date();d.setHours(0,0,0,0);return d.getTime()}
 function examInfo(){const e=S.profile.exam;if(!e||!e.date)return null;const d=Math.round((new Date(e.date+"T00:00:00").getTime()-sod())/DAY);if(d<0)return null;return{...e,days:d}}
 // Caesar-Plan: zuerst ungelesene Kapitel der Reihe nach, danach die mit den meisten Grammatikfehlern
-function caeToday(){const un=CAESAR.find(c=>!S.read[c.id]);if(un)return un;const ex=examInfo();return CAESAR[(ex?ex.days:0)%CAESAR.length]}
 function renderSideExam(){const ex=examInfo(),b=$("sideExam");if(!ex){b.classList.add("hidden");return}
   const what={cae:"Caesar",fab:"Phaedrus",vok:"Vokabeln"}[ex.what]||"Vokabeln";
   b.classList.remove("hidden");b.innerHTML=`<small>Klassenarbeit · ${what}</small><span><b>${ex.days===0?"heute":ex.days===1?"morgen":ex.days}</b>${ex.days>1?" Tage":""}</span>`;
@@ -5671,7 +5863,7 @@ function renderToday(){renderSideExam();
       h+=`<div class="examb"><div class="l"><b>Klassenarbeit ${when}</b>${unseen?`Noch ${unseen} neue Wörter in deiner Auswahl – ${per} pro Tag, dann hast du alles vorher gesehen.`:"Alle Wörter deiner Auswahl hast du schon gesehen. Jetzt nur noch Wiederholungen."}</div>${unseen?`<button class="pill primary" id="exPlan" data-n="${per}">Plan übernehmen</button>`:""}</div>`}}
   else h+=`<div class="examb ghostb"><div class="l">Trag deine nächste Klassenarbeit ein – dann bekommst du einen Tagesplan.</div><button class="pill secondary" id="exSet">Eintragen</button></div>`;
   $("todayBox").innerHTML=h;
-  const g=$("exGo");if(g)g.onclick=()=>openFable(g.dataset.f);
+  const g=$("exGo");if(g)g.onclick=()=>isC(FAB[g.dataset.f])?tab("cae"):openFable(g.dataset.f);
   const pl=$("exPlan");if(pl)pl.onclick=()=>{S.settings.newPer=+pl.dataset.n;save();renderVok();$("pick").scrollIntoView({behavior:"smooth"})};
   const es=$("exSet");if(es)es.onclick=()=>{tab("pro");setTimeout(()=>$("exDate").focus(),50)};
   $("blitzBest").textContent=S.blitzBest?`Rekord: ${S.blitzBest} Punkte`:"Noch kein Rekord";
@@ -5801,6 +5993,43 @@ document.addEventListener("keydown",e=>{
 });
 tab(S.profile.exam&&S.profile.exam.what==="cae"?"cae":"vok");
 if(!S.profile.onboarded)setTimeout(onboard,400);
+</script>
+<script type="module">
+/* Shader-Effekte (WebGPU, shaders.com, MIT): ruhiger Hintergrund und Caesars roter Feldherrnmantel.
+   Ohne WebGPU bleibt alles wie vorher: Sternenhimmel und dunkelroter Kopfbereich. */
+if("gpu" in navigator){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small=matchMedia("(max-width:760px)");
+  const sp=v=>reduce?0:v;
+  const light=()=>document.documentElement.dataset.theme==="light";
+  let libP=null,cloth=null,clothStarting=false;
+  const load=()=>libP||(libP=import("./vendor/shaders.min.js"));
+  const opts=onError=>({disableTelemetry:true,onError});
+  function bgPreset(){const L=light();return{components:[
+    {type:"MeshGradient",id:"mesh",props:{stops:L?[{color:"#F4F3EF",position:0},{color:"#ECE6DA",position:.5},{color:"#E5E8EE",position:1}]:[{color:"#0B0D12",position:0},{color:"#111726",position:.55},{color:"#18140F",position:1}],colorSpace:"oklab",count:4,smoothness:2.6,variation:.2,swirl:.15,drift:.35,speed:sp(.16),seed:11}},
+    {type:"FloatingParticles",id:"dust",props:{count:small.matches?160:340,speed:sp(.03),angle:80,speedVariance:.5,angleVariance:40,randomness:.3,twinkle:reduce?0:.5,particleSize:small.matches?.2:.32,softness:.5,particleColor:L?"#8A5B0F":"#ECEDF0",opacity:L?.22:.35}},
+    {type:"FilmGrain",props:{strength:L?.04:.06,bias:2}}]}}
+  async function startBg(){const wrap=document.createElement("div");wrap.id="bgfx";wrap.setAttribute("aria-hidden","true");
+    const c=document.createElement("canvas");c.style.width="100%";c.style.height="100%";wrap.appendChild(c);document.body.prepend(wrap);
+    const fail=()=>{wrap.remove();document.body.classList.remove("fx")};
+    try{const {createShader}=await load();const inst=await createShader(c,bgPreset(),opts(fail));if(inst.getFailureReason())return fail();
+      requestAnimationFrame(()=>document.body.classList.add("fx"));
+      new MutationObserver(()=>bgPreset().components.forEach(x=>x.id&&inst.update(x.id,x.props))).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}
+    catch(e){fail()}}
+  const vig=()=>small.matches?{color:"#14070A",center:{x:.5,y:.5},radius:.55,falloff:.7,intensity:.3}:{color:"#14070A",center:{x:.84,y:.42},radius:.16,falloff:.78,intensity:.96};
+  async function startCloth(){const c=document.getElementById("caeCloth");if(cloth||clothStarting||!c||!c.offsetParent)return;clothStarting=true;
+    c.style.width="100%";c.style.height="100%";
+    try{const {createShader}=await load();cloth=await createShader(c,{components:[
+      {type:"Satin",id:"satin",props:{color:"#5E0F18",highlightColor:"#E0A65A",foldCount:6,foldDirection:96,foldDepth:.62,foldWidth:.16,pinning:.55,seed:4,speed:sp(.45),breeze:.35,gloss:.28,anisotropy:.75,bloom:.4,sheen:.55,weave:.18,fiberAngle:96,lightAngle:215,fill:.3}},
+      {type:"Vignette",id:"vig",props:vig()},
+      {type:"FilmGrain",props:{strength:.07,bias:2}}]},opts(()=>{}));
+      if(!cloth.getFailureReason())requestAnimationFrame(()=>c.classList.add("on"));
+      small.addEventListener("change",()=>cloth.update("vig",vig()))}
+    catch(e){clothStarting=false}}
+  window.__fx={cloth:()=>setTimeout(startCloth,0)};
+  const go=()=>{startBg();startCloth()};
+  if(document.readyState==="complete")setTimeout(go,150);else addEventListener("load",()=>setTimeout(go,150));
+}
 </script>
 </body>
 </html>
