@@ -6,40 +6,48 @@
 <title>Navigium Learn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Literata:opsz,wght@7..72,400;7..72,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FAF8F3">
 <style>
 :root{
-  /* night sky over ink: near-neutral ink-blue ramp, one star-gold accent */
-  --void:#0B0D12; --void-2:#13161D; --ink:#ECEDF0; --ink-2:#A8ADB8; --ink-3:#757B87;
-  --line:rgba(236,237,240,.08); --line-2:rgba(236,237,240,.16);
-  --surface:rgba(236,237,240,.035); --surface-2:rgba(236,237,240,.07);
-  --gold:#E6BE6A;
-  --again:#E48592; --hard:#D9A56C; --good:#93A9D3; --easy:#82C2A6;
-  --star:236,237,240; --btn:#ECEDF0; --btn-ink:#0B0D12;
+  /* Schulheft: Karopapier, Königsblau (Füller), Rotstift, Textmarker */
+  --void:#FAF8F3; --void-2:#F3F0E8; --sheet:#FFFFFF; --card:#FFFFFF; --ink:#1B1D24; --ink-2:#4A4E59; --ink-3:#6E7380;
+  --line:rgba(27,29,36,.08); --line-2:rgba(27,29,36,.16);
+  --surface:rgba(27,29,36,.03); --surface-2:rgba(27,29,36,.055);
+  --gold:#2846A5; --red:#D23A2E; --hl:rgba(255,226,77,.78); --hl-solid:#F2CF2C; --hl-b:rgba(146,224,170,.7); --hl-c:rgba(255,170,195,.62);
+  --grid:rgba(40,70,165,.075); --rule:rgba(40,70,165,.13); --margin:rgba(210,58,46,.42);
+  --again:#C2412F; --hard:#A8630F; --good:#2846A5; --easy:#23794F;
+  --star:27,29,36; --btn:#2846A5; --btn-ink:#FFFFFF;
   --ease:cubic-bezier(.2,.7,.2,1);
-  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
-  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Literata","Iowan Old Style",Georgia,serif;
+  --sans:"Bricolage Grotesque",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Bradley Hand","Segoe Print",cursive;
+  color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
-:root[data-theme="dark"]{color-scheme:dark}
-:root[data-theme="light"]{
-  --void:#F4F3EF; --void-2:#EBE9E3; --ink:#17191E; --ink-2:#4A4F5A; --ink-3:#6F7480;
-  --line:rgba(23,25,30,.10); --line-2:rgba(23,25,30,.20);
-  --surface:rgba(255,255,255,.55); --surface-2:rgba(255,255,255,.9);
-  --gold:#8A5B0F;
-  --again:#B23A4C; --hard:#965A14; --good:#3A5AA6; --easy:#1E7656;
-  --star:40,44,56; --btn:#17191E; --btn-ink:#F4F3EF; color-scheme:light;
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --void:#15171D; --void-2:#1B1E25; --sheet:#1E2129; --card:#20232B; --ink:#ECE9E2; --ink-2:#B4B1A9; --ink-3:#8A877F;
+  --line:rgba(236,233,226,.08); --line-2:rgba(236,233,226,.16);
+  --surface:rgba(236,233,226,.04); --surface-2:rgba(236,233,226,.08);
+  --gold:#9FB4FF; --red:#FF7C6E; --hl:rgba(232,206,74,.38); --hl-solid:#C9B140; --hl-b:rgba(120,205,150,.28); --hl-c:rgba(255,140,170,.26);
+  --grid:rgba(159,180,255,.055); --rule:rgba(159,180,255,.10); --margin:rgba(255,124,110,.32);
+  --again:#FF8A7A; --hard:#E2A45C; --good:#9FB4FF; --easy:#7FCFA0;
+  --star:236,233,226; --btn:#9FB4FF; --btn-ink:#11141B; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --void:#15171D; --void-2:#1B1E25; --sheet:#1E2129; --card:#20232B; --ink:#ECE9E2; --ink-2:#B4B1A9; --ink-3:#8A877F;
+  --line:rgba(236,233,226,.08); --line-2:rgba(236,233,226,.16);
+  --surface:rgba(236,233,226,.04); --surface-2:rgba(236,233,226,.08);
+  --gold:#9FB4FF; --red:#FF7C6E; --hl:rgba(232,206,74,.38); --hl-solid:#C9B140; --hl-b:rgba(120,205,150,.28); --hl-c:rgba(255,140,170,.26);
+  --grid:rgba(159,180,255,.055); --rule:rgba(159,180,255,.10); --margin:rgba(255,124,110,.32);
+  --again:#FF8A7A; --hard:#E2A45C; --good:#9FB4FF; --easy:#7FCFA0;
+  --star:236,233,226; --btn:#9FB4FF; --btn-ink:#11141B; color-scheme:dark;
 }
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html,body{margin:0;height:100%;max-width:100%;overflow-x:hidden}
 body{font-variant-numeric:lining-nums tabular-nums;background:var(--void);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;font-weight:400}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;transition:opacity .8s var(--ease)}
-#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s var(--ease)}
-body.fx #bgfx{opacity:1}
-body.fx #sky{opacity:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
@@ -103,17 +111,7 @@ b,strong{font-weight:500}
 .hero{padding:48px 0 12px;text-align:center}
 .hero .lead{margin:20px auto 0}
 .hero .row{margin-top:24px}
-.galaxy{position:relative;margin:24px auto 0;max-width:620px}
-.galaxy svg{width:100%;height:auto;display:block;overflow:visible}
-.galaxy .cap{font-size:12px;color:var(--ink-3);text-align:center;margin-top:4px}
-.st{cursor:pointer}
-.st .glow{transition:r .3s,opacity .3s}
-.st text{font-family:var(--sans);font-size:15px;fill:var(--ink-3);font-weight:400}
-.st.sel text{fill:var(--ink)}
-.st .ring{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:0}
-.st.sel .ring{opacity:1}
-.st:focus-visible{outline:none}.st:focus-visible .ring{opacity:1;stroke:var(--gold)}
-
+.st:focus-visible{outline:none}
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 0;border:1px solid var(--line);border-radius:16px;background:var(--surface);backdrop-filter:blur(6px)}
 .stat{padding:20px 8px;text-align:center}
@@ -492,10 +490,8 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 
 /* ---------- Vokabeln: Sterne + Heute ---------- */
 .vtop{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:16px;align-items:start}
-.galaxy-p{padding:20px 24px 16px}
 .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
 .ptop .h3{font-size:26px}
-.galaxy-p .galaxy{margin:8px auto 0;max-width:600px}
 .vside{display:flex;flex-direction:column;gap:12px;min-width:0}
 .vside .today{margin-top:0;grid-template-columns:1fr 1fr}
 .vside .today .tc:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
@@ -586,8 +582,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   .phead .row{width:100%}
   .ptitle{font-size:40px}
   .plead{font-size:14px}
-  .galaxy-p{padding:16px}
-    .bookh{margin-top:24px}
+      .bookh{margin-top:24px}
   .rnav{flex-direction:column}
   .rn,.rn.nx{max-width:none;text-align:left;margin-left:0}
   .view{padding-bottom:104px}
@@ -596,9 +591,6 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 
 /* ---------- Caesar-Lernplan ---------- */
 .chero{position:relative;overflow:hidden;border-radius:20px;margin:24px 0 8px;background:#2A0B10;color:#F3EEE4;min-height:360px;display:flex;align-items:stretch}
-.cloth{position:absolute;inset:0}
-#caeCloth{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s var(--ease)}
-#caeCloth.on{opacity:1}
 .chero-in{position:relative;z-index:1;padding:40px;max-width:660px;display:flex;flex-direction:column;justify-content:center}
 .chero .eyebrow{color:rgba(243,238,228,.68)}
 .chero .ptitle{color:#F3EEE4}
@@ -682,8 +674,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 
 @media (max-width:760px){
   .chero{flex-direction:column;min-height:0;border-radius:16px;margin-top:16px}
-  .cloth{position:relative;inset:auto;height:120px;flex:none}
-  .chero-in{padding:20px 20px 20px;max-width:none}
+    .chero-in{padding:20px 20px 20px;max-width:none}
   .chero .ptitle{font-size:40px}
   .cnext{padding:16px}
   .cnext .row{width:100%}
@@ -697,15 +688,178 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   .rplan{flex-wrap:wrap}
   .rplan .pill{width:100%}
 }
+
+/* =========================================================
+   Identität „Heft“: Karopapier, Königsblau, Rotstift, Textmarker
+   ========================================================= */
+body{background-color:var(--void);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px}
+body.fx{background-image:none}
+#bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s var(--ease)}
+#bgfx canvas{display:block}
+#bgfx::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;background-position:-1px -1px}
+body.fx #bgfx{opacity:1}
+/* roter Heftrand */
+#app::before{content:"";position:fixed;top:0;bottom:0;left:12px;width:2px;background:var(--margin);z-index:0;pointer-events:none}
+@media (min-width:761px) and (max-width:1023px){#app::before{left:16px}}
+@media (min-width:1024px){#app::before{left:272px}}
+.focus #app::before{display:none}
+
+/* Schrift */
+.h-hero,.h2,.h3,.ptitle,.stat .n,.chip .num,details.facts summary,.moral,.score,.task h3,.note .big,.tc .n,.examb .l b,.bl-score,.kpis .n,.stepper .v,.wcard .t,.whead h1,.wsec>h3,.side-exam b,.cn-l b,.ft b,.cday b,.ctoday .cask{font-family:var(--display)}
+.h-hero{font-weight:600;letter-spacing:-.035em}
+.h2{font-weight:600;letter-spacing:-.025em}
+.h3{font-weight:600;letter-spacing:-.015em}
+.ptitle{font-weight:600;letter-spacing:-.035em}
+.chip .num,.tc .n,.stat .n,.kpis .n,.score,.bl-score,.cday b{font-weight:600;letter-spacing:-.02em}
+.moral{font-style:normal;font-weight:500;letter-spacing:-.01em}
+.hand{font-family:var(--hand);font-weight:600;color:var(--red);font-size:22px;line-height:1}
+
+/* Logo */
+.brand{gap:10px}
+.brand svg{width:30px;height:30px}
+.brand-t{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.03em}
+.brand-t i{font-style:normal;font-family:var(--hand);font-weight:600;font-size:21px;letter-spacing:0;color:var(--red)}
+
+/* Seitenleiste wie ein Register */
+@media (min-width:1024px){
+  .top{background:var(--void-2);border-right:1px solid var(--line-2)}
+  .tabs button{font-size:15px;color:var(--ink-2)}
+  .tabs button:hover{background:none;color:var(--ink)}
+  .tabs button[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink);font-weight:500}
+  .tabs button[aria-selected="true"] span{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 3px;margin:0 -3px}
+  .tabs button[aria-selected="true"] svg{color:var(--gold)}
+  .side-exam{background:var(--surface-2)}
+}
+@media (max-width:760px){
+  .tabs{background:var(--void-2);box-shadow:0 0 0 1px var(--line-2),0 12px 32px -12px rgba(27,29,36,.25);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tabs button[aria-selected="true"]{background:none;box-shadow:none;color:var(--ink)}
+  .tabs button[aria-selected="true"] span{background:linear-gradient(transparent 50%,var(--hl) 50%,var(--hl) 92%,transparent 92%);padding:0 2px}
+  .tabs button[aria-selected="true"] svg{color:var(--gold)}
+  .top{background:var(--void-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media (min-width:761px) and (max-width:1023px){
+  .top{background:var(--void-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .tabs{background:none;box-shadow:none}
+  .tabs button[aria-selected="true"]{background:none;box-shadow:none}
+  .tabs button[aria-selected="true"] span{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);padding:0 3px}
+}
+
+/* Flächen: Blätter auf dem Papier */
+.panel,.fold,.cstep,.chip,.fab,.ctext,.quick .panel,.feature .panel,.today,.examb,.rplan,.cnext,.wcard,.opts button,.grades button,.qa{border-radius:10px}
+.panel,.fold,.cstep,.chip,.fab,.today,.examb:not(.ghostb),.rplan{background:var(--sheet);box-shadow:0 0 0 1px var(--line-2),0 1px 0 var(--line)}
+.examb.ghostb{background:var(--sheet);box-shadow:0 0 0 1px var(--line-2)}
+.chip:hover,.fab:hover,.quick .panel:hover,.feature .panel:hover{background:var(--sheet);box-shadow:0 0 0 1px var(--ink-3),0 1px 0 var(--line)}
+.chip[aria-pressed="true"]{background:var(--sheet);box-shadow:0 0 0 2px var(--gold)}
+.chip .bar{height:6px;border-radius:1px;background:var(--line)}
+.chip .bar i,.chip[aria-pressed="true"] .bar i{background:var(--hl-solid)}
+.cstep.cur,.crow.cur{background:var(--sheet);box-shadow:0 0 0 2px var(--gold)}
+.fold summary:hover{background:none}
+.crow:hover{background:var(--surface-2)}
+
+/* Knöpfe */
+.pill{border-radius:8px;font-weight:500}
+.pill.primary{background:var(--btn);color:var(--btn-ink);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.pill.primary:hover{filter:brightness(1.08)}
+.pill.secondary{background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
+.pill.secondary:hover{box-shadow:0 0 0 1px var(--ink-3)}
+.seg{background:var(--sheet);box-shadow:0 0 0 1px var(--line-2);border-radius:10px}
+.seg button{border-radius:7px}
+.seg button[aria-selected="true"]{background:var(--gold);color:var(--btn-ink);box-shadow:none}
+.show{background:var(--btn);color:var(--btn-ink);border-radius:10px;box-shadow:none}
+
+/* Haken in Rotstift */
+.crow.done .cst,.cstep.done .cnum,.rplan.done .cnum{background:none;box-shadow:none;color:var(--red)}
+.crow.done .cst svg,.cstep.done .cnum svg,.rplan.done .cnum svg{width:24px;height:24px}
+.cst svg path,.cnum svg path{stroke-width:2.6}
+.crow.cur .cst,.cstep.cur .cnum,.rplan:not(.done) .cnum{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.cdots i.on,.cbar i{background:var(--gold)}
+.cdots i{border-radius:1px}
+
+/* Lektionen als Karokästchen */
+.lgrid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:16px;max-width:640px}
+@media (max-width:560px){.lgrid{grid-template-columns:repeat(6,1fr)}}
+.lc{position:relative;aspect-ratio:1;border:0;border-radius:6px;background:var(--sheet);box-shadow:0 0 0 1px var(--line-2);overflow:visible;display:grid;place-items:center;padding:0;color:var(--ink);transition:box-shadow .15s var(--ease)}
+.lc:hover{box-shadow:0 0 0 1px var(--ink-3)}
+.lc i{position:absolute;left:3px;right:3px;bottom:3px;background:var(--hl);border-radius:2px;transition:height .4s var(--ease)}
+.lc b{position:relative;font-family:var(--display);font-weight:600;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lc .ring{position:absolute;inset:-7px;width:calc(100% + 14px);height:calc(100% + 14px);pointer-events:none;overflow:visible}
+.lc .ring path{stroke:var(--red);stroke-width:2.4;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.lc.on{box-shadow:0 0 0 1px var(--line-2)}
+.lc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lkey{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--ink-3)}
+.lkey span{display:inline-flex;align-items:center;gap:6px}
+.lkey i{display:inline-block;width:14px;height:14px;border-radius:3px;box-shadow:0 0 0 1px var(--line-2);background:var(--sheet);position:relative;overflow:hidden}
+.lkey i.h1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:var(--hl)}
+.lkey i.h2::after{content:"";position:absolute;inset:0;background:var(--hl)}
+.lkey i.r{background:none;box-shadow:inset 0 0 0 1.5px var(--red);border-radius:50%}
+.galaxy-p .cap{display:none}
+
+/* Karteikarte */
+.card{background:var(--card);border-radius:8px;padding:20px 32px 40px;text-align:left;box-shadow:0 0 0 1px var(--line-2),0 18px 40px -24px rgba(27,29,36,.45);
+  background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--rule) 35px,var(--rule) 36px);
+  background-size:100% 2px,100% 100%;background-position:0 52px,0 54px;background-repeat:no-repeat}
+.card .meta{margin-bottom:36px;height:20px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card .front{color:var(--ink)}
+.card .back .ans{color:var(--gold)}
+.stage{padding:32px 0}
+
+/* Lesen: Wörter mit Textmarker */
+.w:hover,.w.on{background:var(--hl)}
+.verses .n{color:var(--red)}
+.verses li{border-bottom:1px solid var(--rule)}
+.moral{border-left:2px solid var(--red)}
+
+/* Quiz */
+.opts button{background:var(--sheet);box-shadow:0 0 0 1px var(--line-2)}
+.opts button:hover:not(:disabled){box-shadow:0 0 0 1px var(--ink-3)}
+
+/* Caesar-Kopf: Skizze von Gallien */
+.chero{background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 1px 0 var(--line);border-radius:12px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);min-height:0;align-items:center}
+.chero .eyebrow{color:var(--ink-3)}
+.chero .ptitle{color:var(--ink)}
+.chero .plead{color:var(--ink-2)}
+.chero .cprog{color:var(--ink-3)}
+.chero .cbar{background:var(--line)}
+.chero .cbar i{background:var(--gold)}
+.chero-in{padding:36px 8px 36px 40px;max-width:none}
+.cnext{background:var(--void);box-shadow:0 0 0 1px var(--line-2);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cn-l small{color:var(--ink-3)}
+.cn-l b{color:var(--ink);font-weight:600;letter-spacing:-.015em}
+.cn-l span{color:var(--ink-2)}
+.chero .pill.primary{background:var(--btn);color:var(--btn-ink)}
+.pill.ghostp{color:var(--ink);box-shadow:0 0 0 1px var(--line-2)}
+.pill.ghostp:hover{background:var(--surface-2)}
+.cmap{position:relative;padding:24px 28px 20px 8px;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.cmap svg{width:100%;height:auto;max-height:340px;display:block}
+.cmap .cap{font-family:var(--hand);font-size:22px;line-height:1.1;color:var(--ink-2);text-align:center;margin-top:4px}
+.cmap .reg{stroke:none}
+.cmap .r-belgae{fill:var(--hl-c)}
+.cmap .r-celtae{fill:var(--hl)}
+.cmap .r-aquitani{fill:var(--hl-b)}
+.cmap .coast{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.cmap .river{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round}
+.cmap .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);font-weight:600}
+.cmap .rlbl{font-family:var(--hand);font-size:15px;fill:var(--gold)}
+.cmap .sea{font-family:var(--hand);font-size:15px;fill:var(--ink-3)}
+@media (max-width:1100px){.chero{grid-template-columns:1fr}.cmap{padding:0 24px 24px;max-width:440px;margin:0 auto;width:100%}.chero-in{padding:28px 24px 16px}}
+@media (max-width:760px){.chero{display:flex;flex-direction:column}.cmap{padding:0 16px 16px}.cmap svg{max-height:200px}.cmap .cap{font-size:19px}.chero-in{padding:20px 20px 12px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmap .reg{opacity:.75}}
+:root[data-theme="dark"] .cmap .reg{opacity:.75}
+
+/* Sonstiges */
+.flame{color:var(--red)}
+.side-exam b{color:var(--red)}
+.eyebrow{font-family:var(--hand);font-size:20px;font-weight:600;color:var(--red);letter-spacing:0}
+.chero .eyebrow{color:var(--red)}
+::selection{background:var(--hl)}
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
 <div id="app">
 <header class="top"><div class="wrap">
   <button class="brand" data-tab="vok" aria-label="Navigium Learn">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="var(--gold)"/><ellipse cx="12" cy="12" rx="10" ry="4" stroke="var(--ink-3)" stroke-width="1.4" transform="rotate(-24 12 12)"/><circle cx="20.4" cy="8.3" r="1.3" fill="var(--ink-2)"/></svg>
-    <span class="brand-t">Navigium Learn</span>
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M3.5 17.5h25l-4.6 6.5H8.1z" fill="var(--gold)" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 4.5l7 13H9z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 4.5v13" stroke="var(--ink)" stroke-width="1.1"/><path d="M4 28c2.6-1.4 4.6 1.4 7.2 0s4.6 1.4 7.2 0 4.6 1.4 7.2 0" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="brand-t">Navigium <i>Learn</i></span>
   </button>
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button role="tab" data-tab="vok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg><span>Vokabeln</span></button>
@@ -727,10 +881,10 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
     <div class="row"><button class="pill primary" id="heroStart">Lernen starten</button><button class="pill secondary" id="heroPick">Auswahl ändern</button></div>
   </header>
   <div class="vtop">
-    <section class="panel galaxy-p" aria-labelledby="galT">
-      <div class="ptop"><h2 class="h3" id="galT">Lektionen</h2><span class="muted small">Je heller der Stern, desto sicherer die Lektion</span></div>
-      <div class="galaxy"><svg id="gal" viewBox="0 0 640 640" role="group" aria-label="Lektionen 1 bis 36 als Sterne"></svg></div>
-      <div class="cap">Tippe auf einen Stern, um die Lektion auszuwählen</div>
+    <section class="panel galaxy-p lpanel" aria-labelledby="galT">
+      <div class="ptop"><h2 class="h3" id="galT">Lektionen</h2><span class="hand">tippen zum Auswählen</span></div>
+      <div class="lgrid" id="gal" role="group" aria-label="Lektionen 1 bis 36"></div>
+      <div class="lkey"><span><i></i>neu</span><span><i class="h1"></i>angefangen</span><span><i class="h2"></i>sitzt</span><span><i class="r"></i>ausgewählt</span></div>
     </section>
     <div class="vside">
       <div id="todayBox"></div>
@@ -796,7 +950,6 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
 <!-- CAESAR -->
 <main id="v-cae" class="view hidden"><div class="wrap">
   <section class="chero" aria-labelledby="caeT">
-    <div class="cloth" aria-hidden="true"><canvas id="caeCloth"></canvas></div>
     <div class="chero-in">
       <div class="eyebrow">Caesar-Lernplan</div>
       <h1 class="ptitle" id="caeT">De bello Gallico</h1>
@@ -804,6 +957,32 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
       <div class="cprog"><div class="cbar"><i id="caeBar"></i></div><span id="caeProgT"></span></div>
       <div class="cnext" id="caeNextBox"></div>
     </div>
+    <div class="cmap" aria-hidden="true"><svg viewBox="0 0 400 380">
+        <defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+          <clipPath id="gallia"><path id="gOut" d="M28 168L60 150 92 156 118 138 140 128 176 112 214 84 236 58 262 52 300 62 326 74 338 108 352 150 356 196 344 226 354 262 346 300 332 322 296 330 262 318 236 330 222 352 190 360 150 352 116 344 118 300 112 262 96 232 84 206 56 194Z"/></clipPath></defs>
+        <g clip-path="url(#gallia)" filter="url(#rough)">
+          <rect class="reg r-celtae" x="0" y="0" width="400" height="380"/>
+          <path class="reg r-belgae" d="M150 0H400V160L352 152 304 152 262 146 214 132 176 112 140 96Z"/>
+          <path class="reg r-aquitani" d="M60 262L112 262 150 288 178 318 192 360 192 380 60 380Z"/>
+        </g>
+        <g filter="url(#rough)">
+          <use href="#gOut" class="coast"/>
+          <path class="river" d="M176 112C196 120 206 128 214 132S240 142 262 146 300 152 352 152"/>
+          <path class="river" d="M214 132C226 150 236 162 246 176S258 198 266 206"/>
+          <path class="river" d="M112 262C128 272 142 280 152 290S172 312 180 326 188 348 190 356"/>
+          <path class="river" d="M330 80C336 96 340 112 346 132S352 176 350 196 344 216 342 226"/>
+        </g>
+        <text class="lbl" x="246" y="108">Belgae</text>
+        <text class="lbl" x="176" y="232">Celtae</text>
+        <text class="rlbl" x="186" y="252">„nostra lingua Galli“</text>
+        <text class="lbl" x="124" y="330">Aquitani</text>
+        <text class="rlbl" x="250" y="140" transform="rotate(8 250 140)">Matrona</text>
+        <text class="rlbl" x="222" y="178" transform="rotate(52 222 178)">Sequana</text>
+        <text class="rlbl" x="130" y="268" transform="rotate(36 130 268)">Garumna</text>
+        <text class="rlbl" x="356" y="118" transform="rotate(78 356 118)">Rhenus</text>
+        <text class="sea" x="22" y="250">Oceanus</text>
+        <text class="sea" x="250" y="362">Mare nostrum</text>
+      </svg><div class="cap">Gallia est omnis divisa in partes tres</div></div>
   </section>
   <div class="cgrid">
     <section class="csec" aria-labelledby="pathT">
@@ -889,6 +1068,7 @@ ul.errs li::after{content:"";position:absolute;left:4px;top:18px;width:12px;heig
   </div>
   <div class="panel" style="margin-top:12px"><h3 class="h3">Einstellungen</h3>
     <div class="set"><span>Tagesziel (Karten)</span><div class="seg" id="goalSeg"><button data-g="10">10</button><button data-g="20">20</button><button data-g="40">40</button><button data-g="80">80</button></div></div>
+    <div class="set"><span>Darstellung</span><div class="seg" id="themeSeg"><button data-t="auto">Automatisch</button><button data-t="light">Papier</button><button data-t="dark">Tinte</button></div></div>
     <div class="set"><span>Antworten</span><div class="seg" id="ansSeg"><button data-a="flip">Aufdecken</button><button data-a="type">Eintippen</button></div></div>
     <div class="set"><span>Nächste Klassenarbeit</span><span class="row"><input type="date" id="exDate"><div class="seg" id="exWhat"><button data-w="cae">Caesar</button><button data-w="vok">Vokabeln</button><button data-w="fab">Phaedrus</button></div></span></div>
     <div class="set"><span>Einrichtung</span><span class="row"><button class="ghost" id="reOb">Neu einrichten</button><button class="ghost" id="btnReset3">Vokabel-Fortschritt zurücksetzen</button></span></div>
@@ -5262,6 +5442,12 @@ const CURSUS={};WORDS.forEach(w=>w.la.split("/").forEach(x=>{const k=strip(x.rep
 let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],caesar:["c1"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:TEXTS.map(f=>f.id),caesarAdded:true},wissen:null,cwissen:null,read:{},exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
 try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S={...S,...p,settings:{...S.settings,...p.settings},sel:{...S.sel,...p.sel},gsel:{...S.gsel,...(p.gsel||{})},profile:{...S.profile,...(p.profile||{})}}}}catch(e){}
 if(!S.settings.answer)S.settings.answer="flip";
+if(!S.settings.theme)S.settings.theme="auto";
+function applyTheme(){const th=S.settings.theme,r=document.documentElement;if(th==="auto")delete r.dataset.theme;else r.dataset.theme=th;
+  const dark=th==="dark"||(th==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);const mc=document.querySelector('meta[name="theme-color"]');if(mc)mc.content=dark?"#15171D":"#FAF8F3";
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===th))}
+applyTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.t;save();applyTheme()});
 if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.read)S.read={};if(!S.cplan)S.cplan={};if(!S.cvisit)S.cvisit={};
 // neue Caesar-Texte und -Themen einmalig in die Grammatik-Auswahl übernehmen
 if(!S.gsel.caesarAdded){S.gsel.f=[...new Set([...S.gsel.f,...CAESAR.map(c=>c.id)])];["Oratio obliqua","Gerundium & Gerundiv"].forEach(x=>{if(!S.gsel.t.includes(x))S.gsel.t.push(x)});S.gsel.caesarAdded=true}
@@ -5296,16 +5482,6 @@ async function pushRemote(){if(!dbDoc)return;if(saving){pending=true;return}savi
 }catch(e){}})();
 
 /* ---------- starfield ---------- */
-(function sky(){
-  const c=$("sky"),x=c.getContext("2d");let W,H,stars=[],dpr=Math.min(2,window.devicePixelRatio||1);
-  const reduce=true; // the sky holds still, only the lesson stars carry light
-  function init(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
-    const n=Math.round(innerWidth*innerHeight/5200);stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()**3*1.4+.3)*dpr,a:Math.random()*.7+.15,s:Math.random()*2+.4,p:Math.random()*6.28}))}
-  function draw(t){const col=getComputedStyle(document.documentElement).getPropertyValue("--star").trim()||"255,255,255";x.clearRect(0,0,W,H);
-    for(const s of stars){const a=reduce?s.a:s.a*(.65+.35*Math.sin(t/1000*s.s+s.p));x.fillStyle=`rgba(${col},${a*.55})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
-    if(!reduce)requestAnimationFrame(draw)}
-  init();addEventListener("resize",()=>{init();if(reduce)draw(0)});draw(0);
-})();
 
 /* ---------- scheduling ---------- */
 function sched(c,g,now){
@@ -5343,19 +5519,11 @@ const selArr=()=>S.sel[S.sel.mode];
 function mastery(words){if(!words.length)return 0;let s=0;for(const w of words){const c=S.cards[w.id];if(c)s+=c.ivl>=21?1:c.ivl>0?.6:.2}return s/words.length}
 
 function renderGalaxy(){
-  const svg=$("gal");const cx=320,cy=320;let h="";
-  const defs=`<defs><radialGradient id="core"><stop offset="0" stop-color="var(--gold)" stop-opacity=".55"/><stop offset=".35" stop-color="var(--gold)" stop-opacity=".12"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient><radialGradient id="sg"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="var(--gold)" stop-opacity=".9"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient></defs>`;
-  const pts=[];for(let i=0;i<36;i++){const k=i>>1,t=k/17,arm=(i%2)*Math.PI,th=t*2.5*Math.PI+arm+0.4,r=42+t*248;pts.push([cx+Math.cos(th)*r,cy+Math.sin(th)*r*0.9])}
-  // spiral arms path
-  let arms="";[0,1].forEach(a=>{const p=pts.filter((_,i)=>i%2===a);arms+=`<path d="M${cx} ${cy} ${p.map(q=>"L"+q[0].toFixed(1)+" "+q[1].toFixed(1)).join(" ")}" fill="none" stroke="var(--ink-3)" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 6"/>`});
-  h=defs+`<circle cx="${cx}" cy="${cy}" r="170" fill="url(#core)"/>`+arms;
-  const sel=S.sel.mode==="lessons"?S.sel.lessons:[];
-  pts.forEach((p,i)=>{const L=i+1,ws=WORDS.filter(w=>w.l===L),m=mastery(ws);const r=2.4+m*5.5;const gr=10+m*22;const on=sel.includes(L);
-    const lx=p[0]+(p[0]>=cx?12:-12),anchor=p[0]>=cx?"start":"end";
-    h+=`<g class="st${on?" sel":""}" data-l="${L}" tabindex="0" role="button" aria-pressed="${on}" aria-label="Lektion ${L}, ${Math.round(m*100)} Prozent gelernt"><circle cx="${p[0]}" cy="${p[1]}" r="24" fill="transparent"/><circle class="glow" cx="${p[0]}" cy="${p[1]}" r="${gr}" fill="url(#sg)" opacity="${.25+m*.75}"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="${m>0?"#fff":"var(--ink-3)"}"/><circle class="ring" cx="${p[0]}" cy="${p[1]}" r="${r+6}"/><text x="${lx}" y="${p[1]+5}" text-anchor="${anchor}">${L}</text></g>`});
-  svg.innerHTML=h;
-  svg.querySelectorAll(".st").forEach(g=>{const f=()=>{const L=+g.dataset.l;if(S.sel.mode!=="lessons"){S.sel.mode="lessons"}const a=S.sel.lessons,i=a.indexOf(L);i>=0?a.splice(i,1):a.push(L);save();renderVok()};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
-}
+  const box=$("gal"),sel=S.sel.mode==="lessons"?S.sel.lessons:[];let h="";
+  for(let L=1;L<=36;L++){const m=mastery(WORDS.filter(w=>w.l===L)),on=sel.includes(L);
+    h+=`<button class="lc${on?" on":""}" data-l="${L}" aria-pressed="${on}" aria-label="Lektion ${L}, ${Math.round(m*100)} Prozent gelernt"><i style="height:${m?Math.max(8,Math.round(m*100)):0}%"></i><b>${L}</b>${on?`<svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M55 5C82 4 97 22 96 49C95 78 76 96 49 95C21 94 4 77 5 50C6 23 24 6 61 8"/></svg>`:""}</button>`}
+  box.innerHTML=h;
+  box.querySelectorAll(".lc").forEach(b=>b.onclick=()=>{const L=+b.dataset.l;if(S.sel.mode!=="lessons")S.sel.mode="lessons";const a=S.sel.lessons,i=a.indexOf(L);i>=0?a.splice(i,1):a.push(L);save();renderVok()})}
 function renderVok(){
   $("vokLead").textContent=`${WORDS.length.toLocaleString("de-DE")} Wörter aus Cursus, ${CWORDS.length.toLocaleString("de-DE")} aus Caesar und ${FWORDS.length} aus den Phaedrus-Fabeln`;
 
@@ -5582,7 +5750,6 @@ function runBasic(k){const b=CBASICS.find(x=>x.k===k);
 function runNext(n){if(!n)return;if(n.b)runBasic(n.b.k);else runStep(n.c.id,n.s.k)}
 function dots(id){return cCore(id).map(s=>`<i class="${stepDone(id,s.k)?"on":""}"></i>`).join("")}
 function renderCae(){
-  window.__fx&&window.__fx.cloth();
   const tot=planTotals(),n=nextStep(),pct=tot.all?Math.round(tot.done/tot.all*100):0;
   $("caeLead").textContent=`${CAESAR.length} Kapitel aus Buch 1, 4 und 6. Der Plan führt dich durch jedes Kapitel: erst die Vokabeln, dann übersetzen, Grammatik, Partizipien und Interpretation.`;
   $("caeBar").style.width=pct+"%";$("caeProgT").textContent=`${tot.done} von ${tot.all} Schritten · ${pct} %`;
@@ -5995,40 +6162,23 @@ tab(S.profile.exam&&S.profile.exam.what==="cae"?"cae":"vok");
 if(!S.profile.onboarded)setTimeout(onboard,400);
 </script>
 <script type="module">
-/* Shader-Effekte (WebGPU, shaders.com, MIT): ruhiger Hintergrund und Caesars roter Feldherrnmantel.
-   Ohne WebGPU bleibt alles wie vorher: Sternenhimmel und dunkelroter Kopfbereich. */
+/* Papierstruktur mit Shaders (WebGPU, shaders.com, MIT). Wird einmal gezeichnet und dann angehalten,
+   kostet also keine Rechenleistung. Ohne WebGPU bleibt das Karopapier aus CSS. */
 if("gpu" in navigator){
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const small=matchMedia("(max-width:760px)");
-  const sp=v=>reduce?0:v;
-  const light=()=>document.documentElement.dataset.theme==="light";
-  let libP=null,cloth=null,clothStarting=false;
-  const load=()=>libP||(libP=import("./vendor/shaders.min.js"));
-  const opts=onError=>({disableTelemetry:true,onError});
-  function bgPreset(){const L=light();return{components:[
-    {type:"MeshGradient",id:"mesh",props:{stops:L?[{color:"#F4F3EF",position:0},{color:"#ECE6DA",position:.5},{color:"#E5E8EE",position:1}]:[{color:"#0B0D12",position:0},{color:"#111726",position:.55},{color:"#18140F",position:1}],colorSpace:"oklab",count:4,smoothness:2.6,variation:.2,swirl:.15,drift:.35,speed:sp(.16),seed:11}},
-    {type:"FloatingParticles",id:"dust",props:{count:small.matches?160:340,speed:sp(.03),angle:80,speedVariance:.5,angleVariance:40,randomness:.3,twinkle:reduce?0:.5,particleSize:small.matches?.2:.32,softness:.5,particleColor:L?"#8A5B0F":"#ECEDF0",opacity:L?.22:.35}},
-    {type:"FilmGrain",props:{strength:L?.04:.06,bias:2}}]}}
-  async function startBg(){const wrap=document.createElement("div");wrap.id="bgfx";wrap.setAttribute("aria-hidden","true");
+  const isDark=()=>{const t=document.documentElement.dataset.theme;return t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)};
+  const preset=()=>({components:[{type:"SolidColor",id:"base",props:{color:isDark()?"#15171D":"#FAF8F3"}},{type:"Paper",id:"paper",props:{roughness:isDark()?.22:.34,grainScale:1.4,displacement:0,seed:7}}]});
+  async function start(){const wrap=document.createElement("div");wrap.id="bgfx";wrap.setAttribute("aria-hidden","true");
     const c=document.createElement("canvas");c.style.width="100%";c.style.height="100%";wrap.appendChild(c);document.body.prepend(wrap);
     const fail=()=>{wrap.remove();document.body.classList.remove("fx")};
-    try{const {createShader}=await load();const inst=await createShader(c,bgPreset(),opts(fail));if(inst.getFailureReason())return fail();
-      requestAnimationFrame(()=>document.body.classList.add("fx"));
-      new MutationObserver(()=>bgPreset().components.forEach(x=>x.id&&inst.update(x.id,x.props))).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}
+    try{const {createShader}=await import("./vendor/shaders.min.js");
+      const inst=await createShader(c,preset(),{disableTelemetry:true,onError:fail});if(inst.getFailureReason())return fail();
+      let still;const settle=()=>{inst.resume();clearTimeout(still);still=setTimeout(()=>inst.pause(),400)};settle();
+      setTimeout(()=>document.body.classList.add("fx"),120);
+      const sync=()=>{preset().components.forEach(x=>inst.update(x.id,x.props));settle()};
+      new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+      matchMedia("(prefers-color-scheme: dark)").addEventListener("change",sync);addEventListener("resize",settle)}
     catch(e){fail()}}
-  const vig=()=>small.matches?{color:"#14070A",center:{x:.5,y:.5},radius:.55,falloff:.7,intensity:.3}:{color:"#14070A",center:{x:.84,y:.42},radius:.16,falloff:.78,intensity:.96};
-  async function startCloth(){const c=document.getElementById("caeCloth");if(cloth||clothStarting||!c||!c.offsetParent)return;clothStarting=true;
-    c.style.width="100%";c.style.height="100%";
-    try{const {createShader}=await load();cloth=await createShader(c,{components:[
-      {type:"Satin",id:"satin",props:{color:"#5E0F18",highlightColor:"#E0A65A",foldCount:6,foldDirection:96,foldDepth:.62,foldWidth:.16,pinning:.55,seed:4,speed:sp(.45),breeze:.35,gloss:.28,anisotropy:.75,bloom:.4,sheen:.55,weave:.18,fiberAngle:96,lightAngle:215,fill:.3}},
-      {type:"Vignette",id:"vig",props:vig()},
-      {type:"FilmGrain",props:{strength:.07,bias:2}}]},opts(()=>{}));
-      if(!cloth.getFailureReason())requestAnimationFrame(()=>c.classList.add("on"));
-      small.addEventListener("change",()=>cloth.update("vig",vig()))}
-    catch(e){clothStarting=false}}
-  window.__fx={cloth:()=>setTimeout(startCloth,0)};
-  const go=()=>{startBg();startCloth()};
-  if(document.readyState==="complete")setTimeout(go,150);else addEventListener("load",()=>setTimeout(go,150));
+  if(document.readyState==="complete")setTimeout(start,100);else addEventListener("load",()=>setTimeout(start,100));
 }
 </script>
 </body>

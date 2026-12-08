@@ -1,7 +1,7 @@
 // Baut vendor/shaders.min.js: shaders/js mit nur den Effekten, die die App nutzt.
 // Aufruf: npm install && npm run vendor
 import * as esbuild from 'esbuild';
-const USED = ['MeshGradient', 'FloatingParticles', 'FilmGrain', 'Satin', 'Vignette'];
+const USED = ['SolidColor', 'Paper'];
 const registry = USED.map((n, i) => `import {componentDefinition as d${i}} from 'shaders/core/${n}';`).join('\n') + `
 const registry={};[${USED.map((_, i) => 'd' + i).join(',')}].forEach(def=>{registry[def.name]={name:def.name,fileName:def.name,category:def.category||"Uncategorized",definition:def,propsMetadata:{}}});
 function getAllShaders(){return Object.values(registry)}

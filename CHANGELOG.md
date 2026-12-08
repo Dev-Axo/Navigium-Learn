@@ -1,5 +1,17 @@
 # Änderungen
 
+## 1.5.0
+
+**Neues Aussehen: das Heft**
+- Karopapier mit rotem Rand, Königsblau wie Füllertinte, Rotstift und Textmarker statt Sternenhimmel
+- Neues Logo: ein Papierschiff (navigium heißt Schiff)
+- Lektionen sind ein Raster aus Kästchen: Der Textmarker füllt sie, je besser die Wörter sitzen, ausgewählte Lektionen kreist der Rotstift ein
+- Karteikarten sehen aus wie echte Karteikarten mit Linien
+- Caesar-Lernplan mit einer gezeichneten Karte der drei Teile Galliens aus 1,1
+- Schriften: Bricolage Grotesque für die Oberfläche, Literata für Latein, Caveat für Handschrift
+- Hell als Standard, dunkler Modus „Tinte“; umschaltbar unter Fortschritt → Darstellung
+- Papierstruktur per WebGPU (Shaders, MIT), wird einmal gezeichnet und kostet danach keine Leistung
+
 ## 1.4.0
 
 **Caesar-Lernplan**
