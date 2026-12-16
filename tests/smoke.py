@@ -70,6 +70,13 @@ for(const id of ['amo','moneo','lego','capio','audio']){
  if(!pg||pg.s.filter(s=>s.h.startsWith('Indikativ')||s.h.startsWith('Konjunktiv')).length!==10)bad.push('unvollstaendige Konjugation '+id);
  if(G.filter(q=>q.w===pg?.id).length<4)bad.push('Uebungen fehlen '+id);
 }
+// Caesar-Grundwortschatz: jede Zeile vollständig, jedes Wort (= Karten-ID) nur einmal
+const K=new Function(fs.readFileSync('src/data/caesar-basis.js','utf8')+';return CBASIS')();
+const seen=new Set();
+for(const k of K)for(const l of k.w.trim().split('\n')){const c=l.split('|');
+  if(c.length!==4||!c[0]||!c[2])bad.push('Grundwortschatz '+k.id+': Zeile "'+l+'"');
+  if(seen.has(c[0]))bad.push('Grundwortschatz doppelt: '+c[0]);seen.add(c[0])}
+if(new Set(K.map(k=>k.id)).size!==K.length)bad.push('doppelte Paket-ID');
 let ex=0;
 for(const pg of W){
   if(!T.includes(pg.quiz))bad.push('Wissensseite '+pg.id+': Thema '+pg.quiz+' fehlt');
@@ -80,12 +87,12 @@ for(const pg of W){
       for(const part of h.split(' … '))if(!fab.v[v][0].includes(part))bad.push(pg.id+': "'+part+'" nicht in '+fid+' V'+v)}
   }
 }
-console.log(JSON.stringify({fables:F.length,gram:G.length,wissen:W.length,ex,bad}));
+console.log(JSON.stringify({fables:F.length,gram:G.length,wissen:W.length,basis:seen.size,ex,bad}));
 """], cwd=ROOT, capture_output=True, text=True)
 if node.returncode: fail(node.stderr.strip())
 res = json.loads(node.stdout)
 if res["bad"]: fail("; ".join(res["bad"][:5]))
-print(f"Daten ok: {len(words)} Cursus-Wörter, {res['fables']} Fabeln, {res['gram']} Grammatikaufgaben, {res['wissen']} Erklärseiten mit {res['ex']} Fabel-Beispielen")
+print(f"Daten ok: {len(words)} Cursus-Wörter, {res['fables']} Fabeln, {res['gram']} Grammatikaufgaben, {res['basis']} Wörter Caesar-Grundwortschatz, {res['wissen']} Erklärseiten mit {res['ex']} Fabel-Beispielen")
 
 # --- Browser-Durchlauf (optional, wenn playwright installiert ist) ---
 try:
@@ -107,6 +114,14 @@ with sync_playwright() as p:
     for wid in pg.eval_on_selector_all("#wGrid .wcard", "es=>es.map(e=>e.dataset.w)"):
         pg.evaluate(f"openWiki('{wid}','gra')"); pg.wait_for_timeout(80)
         if pg.eval_on_selector_all("#wBody .wsec", "e=>e.length") == 0: fail(f"Erklärseite {wid} leer")
+    # Caesar-Bereich und Lernmodus
+    pg.click('.tabs button[data-tab=cae]')
+    for sub, sel in [("texte", "#ctList .ctx"), ("vok", "#cvList .chip"), ("gram", "#cgList .chip"), ("plan", "#caePath .fold")]:
+        pg.click(f'.cseg button[data-csub={sub}]'); pg.wait_for_timeout(150)
+        if pg.eval_on_selector_all(sel, "e=>e.length") == 0: fail(f"Caesar {sub}: {sel} leer")
+    pg.evaluate("startLern('heer')")
+    if not pg.inner_text("#lmBody .front").strip(): fail("Lernmodus ohne Inhalt")
+    pg.click("#lmQuit"); pg.wait_for_timeout(150)
     # eine Lernrunde
     pg.click('.tabs button[data-tab=vok]'); pg.wait_for_timeout(300)
     pg.eval_on_selector("#heroStart", "e=>e.click()"); pg.wait_for_timeout(400)

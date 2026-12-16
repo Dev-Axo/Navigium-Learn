@@ -17,6 +17,7 @@ const parts = {
   __WISSEN__: 'wissen.js',
   __MORPHOLOGY__: 'morphology.js',
   __CAESAR__: 'caesar.js',
+  __CBASIS__: 'caesar-basis.js',
 };
 
 let html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');

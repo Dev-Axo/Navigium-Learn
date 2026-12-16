@@ -846,6 +846,83 @@ body.fx #bgfx{opacity:1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cmap .reg{opacity:.75}}
 :root[data-theme="dark"] .cmap .reg{opacity:.75}
 
+/* Caesar-Bereich: Texte, Vokabeln, Grammatik, Lernplan */
+.subnav{display:none}
+.cseg{margin:20px 0 0}
+.cseg~div>.phead{padding-top:28px}
+#ctList section+section .bookh{margin-top:32px}
+.ctx{display:flex;align-items:center;gap:16px;background:var(--sheet);box-shadow:0 0 0 1px var(--line-2),0 1px 0 var(--line);border-radius:10px;margin-bottom:8px;padding-right:12px}
+.ctx:hover{box-shadow:0 0 0 1px var(--ink-3),0 1px 0 var(--line)}
+.ctx-m{flex:1;min-width:0;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;align-items:baseline;text-align:left;background:none;border:0;padding:16px 0 16px 20px;border-radius:10px}
+.ctx-m .cref{font-weight:600;font-size:15px;color:var(--gold)}
+.ctx-m b{font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.25}
+.ctx-m small{grid-column:2;font-size:14px;color:var(--ink-2)}
+.ctx-m small em{font-style:normal;color:var(--ink-3)}
+.ctx-a{flex:none;display:flex;gap:8px}
+.ctx-a .pill{padding:8px 14px;font-size:13px}
+.ctx-a .pill span{color:var(--ink-3);margin-left:4px}
+.cvtop{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.cvtop>div:first-child{flex:1 1 320px}
+.cvnum b{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:-.02em;line-height:1}
+.cvnum span{color:var(--ink-2);margin-left:8px}
+.cvtop .mbar{margin:12px 0 0}
+.cvtools{display:flex;align-items:center;gap:12px;margin:28px 0 16px;flex-wrap:wrap}
+.cvtools .seg{margin:0}
+.cvtools .search{flex:1 1 240px;width:auto;margin:0;background:var(--sheet);box-shadow:0 0 0 1px var(--line-2)}
+.cvp{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cvp .chip{padding:16px;display:flex;flex-direction:column}
+.cvp .chip .num{font-family:var(--sans);font-size:17px;line-height:1.25}
+.cvp .chip .sub{margin-top:4px;font-size:13px}
+.cvp .chip .bar{margin-top:auto}
+.cvp .chip .cnt{font-size:12px;color:var(--ink-3);margin:12px 0 6px;display:flex;justify-content:space-between}
+.umodes{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+.umodes .panel{border:0;text-align:left;padding:20px;display:flex;flex-direction:column;gap:4px}
+.umodes .panel:hover:not(:disabled){box-shadow:0 0 0 1px var(--ink-3),0 1px 0 var(--line)}
+.umodes .panel:disabled{opacity:.5;cursor:default}
+.umodes b{font-weight:600;font-size:18px}
+.umodes p{margin:0;font-size:13px;color:var(--ink-2)}
+.umodes .main{background:var(--btn);color:var(--btn-ink);box-shadow:none}
+.umodes .main p{color:inherit;opacity:.85}
+.umodes .main:hover{filter:brightness(1.08)}
+.ul .h{color:var(--ink-3);font-size:13px;margin-top:2px}
+.ul.hide .d,.ul.hide .h{visibility:hidden}
+.ul.hide li{cursor:pointer}
+.ul.hide li.open .d,.ul.hide li.open .h{visibility:visible}
+.lmk{font-size:13px;color:var(--ink-3);text-align:center;margin:20px 0 16px}
+.lmw{text-align:center;margin:8px 0 28px}
+.lmw b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(36px,8vw,60px);line-height:1.1;overflow-wrap:anywhere}
+.lmw span{color:var(--ink-3);font-size:15px}
+.lmsee{margin:0 auto 20px}
+.lmsee .front{font-size:clamp(36px,8vw,60px)}
+.lmsee .ans{margin-top:24px;font-size:22px;line-height:1.35;color:var(--gold)}
+.lmsee .extra{margin-top:8px;color:var(--ink-2);font-size:15px}
+.lmres{list-style:none;padding:0;margin:28px 0 0}
+.lmres li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lmres .l{font-family:var(--serif);font-size:18px}
+.lmres .d{display:block;color:var(--ink-2);font-size:14px}
+.lmres .x{flex:none;font-size:13px;color:var(--ink-3)}
+.lmres .x.ok{color:var(--easy)}
+@media (min-width:1024px){
+  .cseg{display:none}
+  .cseg~div>.phead{padding-top:40px}
+  .tabs .subnav{display:flex;flex-direction:column;gap:1px;margin:0 0 6px 17px;padding-left:12px;border-left:1px solid var(--line-2)}
+  .tabs .subnav button{height:30px;font-size:13px}
+  .tabs .subnav button[aria-current="true"]{color:var(--gold);font-weight:600;background:none;box-shadow:none}
+}
+@media (max-width:760px){
+  .cseg{display:flex;width:100%}
+  .cseg button{flex:1;padding:10px 4px}
+  .ctx{flex-direction:column;align-items:stretch;gap:0;padding:0}
+  .ctx-m{grid-template-columns:minmax(0,1fr);padding:16px 16px 8px}
+  .ctx-m small{grid-column:1}
+  .ctx-a{padding:4px 16px 16px}
+  .ctx-a .pill{flex:1;min-height:44px}
+  .umodes{grid-template-columns:1fr 1fr}
+  .umodes .main{grid-column:1/-1}
+  .cvtop .row,.cvtools .seg{width:100%}
+  .cvtop .row .pill,.cvtools .seg button{flex:1}
+}
+
 /* Sonstiges */
 .flame{color:var(--red)}
 .side-exam b{color:var(--red)}
@@ -864,6 +941,7 @@ body.fx #bgfx{opacity:1}
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button role="tab" data-tab="vok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 10h8M8 14h5"/></svg><span>Vokabeln</span></button>
     <button role="tab" data-tab="cae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v8M9 11h6"/></svg><span>Caesar</span></button>
+    <div class="subnav" role="group" aria-label="Caesar"><button data-csub="texte">Texte</button><button data-csub="vok">Vokabeln</button><button data-csub="gram">Grammatik</button><button data-csub="plan">Lernplan</button></div>
     <button role="tab" data-tab="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5c3-1 5 0 7 1.5 2-1.5 4-2.5 7-1.5v13c-3-1-5 0-7 1.5-2-1.5-4-2.5-7-1.5z"/><path d="M12 7v13"/></svg><span>Phaedrus</span></button>
     <button role="tab" data-tab="gra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16l-5.2 3 1.4-5.9-4.6-4 6-.5z"/></svg><span>Grammatik</span></button>
     <button role="tab" data-tab="pro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19V11M12 19V5M19 19v-6"/></svg><span>Fortschritt</span></button>
@@ -898,7 +976,7 @@ body.fx #bgfx{opacity:1}
     <h2 class="h2">Was möchtest du lernen?</h2>
     <p class="plead">Lektionen, Caesar- und Fabel-Wortschatz, Themen oder Wortarten</p>
     <div class="seg" role="tablist" id="modeSeg">
-      <button data-mode="lessons">Lektionen</button><button data-mode="caesar">Caesar</button><button data-mode="fables">Fabeln</button><button data-mode="themes">Themen</button><button data-mode="pos">Wortarten</button>
+      <button data-mode="lessons">Lektionen</button><button data-mode="cbasis">Caesar-Grundwortschatz</button><button data-mode="caesar">Caesar-Kapitel</button><button data-mode="fables">Fabeln</button><button data-mode="themes">Themen</button><button data-mode="pos">Wortarten</button>
     </div>
     <div class="tools"><span id="selInfo"></span><span><button class="ghost" id="selAll">Alle</button><button class="ghost" id="selNone">Keine</button></span></div>
     <div class="grid" id="chips"></div>
@@ -935,7 +1013,7 @@ body.fx #bgfx{opacity:1}
 <main id="v-done" class="view hidden"><div class="wrap center" style="padding-top:12vh">
   <h2 class="h-hero" id="doneTitle" style="font-size:clamp(48px,10vw,88px)">Runde geschafft.</h2>
   <p class="lead" id="doneTxt" style="margin:18px auto 28px"></p>
-  <div class="row c"><button class="pill primary" data-tab="vok">Zur Übersicht</button><button class="pill secondary" id="again">Weiterlernen</button><button class="pill primary hidden" id="dPlan">Zurück zum Kapitel</button></div>
+  <div class="row c"><button class="pill primary" id="doneHome">Zur Übersicht</button><button class="pill secondary" id="again">Weiterlernen</button><button class="pill primary hidden" id="dPlan">Zurück zum Kapitel</button></div>
 </div></main>
 
 <!-- LIST -->
@@ -949,6 +1027,30 @@ body.fx #bgfx{opacity:1}
 
 <!-- CAESAR -->
 <main id="v-cae" class="view hidden"><div class="wrap">
+  <div class="seg cseg" role="group" aria-label="Caesar-Bereiche"><button data-csub="texte">Texte</button><button data-csub="vok">Vokabeln</button><button data-csub="gram">Grammatik</button><button data-csub="plan">Lernplan</button></div>
+
+  <div id="cs-texte">
+    <header class="phead"><div><h1 class="ptitle">Caesar-Texte</h1><p class="plead" id="ctLead"></p></div><div class="row"><button class="pill primary" id="ctGo"></button></div></header>
+    <div id="ctList"></div>
+  </div>
+
+  <div id="cs-vok">
+    <header class="phead"><div><h1 class="ptitle">Caesar-Vokabeln</h1><p class="plead" id="cvLead"></p></div></header>
+    <section class="panel cvtop" aria-label="Lernstand">
+      <div><div class="cvnum"><b id="cvN"></b><span id="cvOf"></span></div><div class="mbar" id="cvBar"></div></div>
+      <div class="row"><button class="pill primary" id="cvGo"></button><button class="pill secondary" id="cvDue"></button></div>
+    </section>
+    <div class="cvtools"><div class="seg" id="cvSeg"><button data-s="basis">Grundwortschatz</button><button data-s="kap">Nach Kapitel</button></div>
+      <input class="search" id="cvSearch" type="search" placeholder="Latein oder Deutsch suchen" aria-label="Caesar-Vokabeln durchsuchen"></div>
+    <div id="cvList"></div>
+  </div>
+
+  <div id="cs-gram">
+    <header class="phead"><div><h1 class="ptitle">Caesar-Grammatik</h1><p class="plead" id="cgLead"></p></div><div class="row"><button class="pill primary" id="cgMix">10 Aufgaben gemischt</button><button class="pill secondary" id="cgParts">Partizipien üben</button></div></header>
+    <div id="cgList"></div>
+  </div>
+
+  <div id="cs-plan">
   <section class="chero" aria-labelledby="caeT">
     <div class="chero-in">
       <div class="eyebrow">Caesar-Lernplan</div>
@@ -994,6 +1096,24 @@ body.fx #bgfx{opacity:1}
       <div class="panel ctools"><h2 class="h3">Nachschlagen</h2><div id="caeWiki"></div></div>
     </aside>
   </div>
+  </div>
+</div></main>
+
+<!-- CAESAR-VOKABELPAKET -->
+<main id="v-unit" class="view hidden"><div class="wrap cwrap">
+  <div class="back-link"><button class="ghost" id="uBack">← Caesar-Vokabeln</button></div>
+  <header class="phead"><div><h1 class="ptitle" id="uTitle"></h1><p class="plead" id="uLead"></p></div></header>
+  <div class="umodes" id="uModes"></div>
+  <div class="tools" style="margin-top:28px"><span id="uInfo"></span><button class="ghost" id="uHide"></button></div>
+  <ul class="wl ul" id="uList"></ul>
+  <div class="rnav" id="uNav"></div>
+</div></main>
+
+<!-- LERNMODUS -->
+<main id="v-lern" class="view hidden"><div class="wrap">
+  <div class="sbar"><button class="ghost" id="lmQuit">✕ Beenden</button><span class="counts" id="lmCount"></span></div>
+  <div class="prog"><i id="lmBar" style="width:0"></i></div>
+  <div class="qwrap" id="lmBody" aria-live="polite"></div>
 </div></main>
 
 <!-- CAESAR-KAPITEL -->
@@ -1061,7 +1181,8 @@ body.fx #bgfx{opacity:1}
     <div class="panel"><h3 class="h3">Aktivität</h3><p class="muted" style="font-size:13px;margin:4px 0 14px">Wiederholungen pro Tag, letzte 16 Wochen</p><div class="heat" id="heat"></div></div>
     <div class="panel"><h3 class="h3">Die nächsten 7 Tage</h3><p class="muted" style="font-size:13px;margin:4px 0 0">So viele Karten werden fällig</p><div class="fc" id="fc"></div></div>
   </div>
-  <div class="panel" style="margin-top:12px"><h3 class="h3">Cursus-Wortschatz</h3><div class="mbar" id="mbar"></div><div class="legend" id="mleg"></div></div>
+  <div class="panel" style="margin-top:12px"><h3 class="h3">Cursus-Wortschatz</h3><div class="mbar" id="mbar"></div><div class="legend" id="mleg"></div>
+    <h3 class="h3" style="margin-top:28px">Caesar-Grundwortschatz</h3><div class="mbar" id="mbarC"></div><div class="legend" id="mlegC"></div></div>
   <div class="pgrid">
     <div class="panel"><h3 class="h3">Problemwörter</h3><ul class="plist" id="plist"></ul><div class="row" style="margin-top:14px"><button class="pill primary" id="pLeech">Problemwörter üben</button></div></div>
     <div class="panel"><h3 class="h3">Klausuren & Grammatik</h3><ul class="plist" id="elist"></ul></div>
@@ -1135,6 +1256,7 @@ __PARTS__
 __WISSEN__
 __MORPHOLOGY__
 __CAESAR__
+__CBASIS__
 const THEMES=["Familie & Menschen","Körper & Gesundheit","Natur & Orte","Gefühle & Charakter","Sprechen & Denken","Zeit & Zahlen","Krieg & Militär","Staat, Politik & Recht","Götter & Religion"];
 const POS=["Verben","Substantive","Adjektive","Pronomen","Kleine Wörter","Wendungen"];
 const MIN=60e3, DAY=864e5, KEY="navigium-learn-v1";
@@ -1148,20 +1270,25 @@ const FAB=Object.fromEntries(TEXTS.map(f=>[f.id,f]));
 const isC=f=>!!f&&f.id[0]==="c";
 const UNIT=f=>isC(f)?"Satz":"V.";
 const srcOf=f=>isC(f)?`Caesar, BG ${f.ref}`:`Phaedrus ${f.ref}`;
+const wordSrc=w=>w.fab?`${srcOf(FAB[w.fab])} · ${FAB[w.fab].la}`:w.pack?`Caesar-Grundwortschatz · ${CBASIS.find(k=>k.id===w.pack).t}`:`Lektion ${w.l} · ${w.p}`;
 
 /* fable vocab as SRS cards */
 const FWORDS=[];
 FABLES.forEach((f,fi)=>{const seen=new Set();f.voc.forEach((v,i)=>{const k=v[1]+"|"+v[3];if(seen.has(k))return;seen.add(k);FWORDS.push({id:"P"+(fi+1)+"-"+i,fab:f.id,la:v[1],f:v[2],de:v[3],p:"Phaedrus",t:[]})})});
 const CWORDS=[];
 CAESAR.forEach((f,ci)=>{const seen=new Set();f.voc.forEach((v,i)=>{const k=v[1]+"|"+v[3];if(seen.has(k))return;seen.add(k);CWORDS.push({id:"C"+f.id.slice(1)+"-"+i,fab:f.id,la:v[1],f:v[2],de:v[3],p:"Caesar",t:[]})})});
-const ALL=WORDS.concat(FWORDS,CWORDS);
+/* Caesar-Grundwortschatz: Pakete nach Themen, siehe src/data/caesar-basis.js */
+const BWORDS=[];
+CBASIS.forEach(k=>k.w.trim().split("\n").forEach(l=>{const [la,f,de,h]=l.split("|"),noun=/(^| )[mfn]( \(f\))?$/.test(f)&&!f.startsWith("Pl.");
+  BWORDS.push({id:"B-"+la,pack:k.id,la,f,de,h:h||"",p:noun?"Substantive":k.p,t:[]})}));
+const ALL=WORDS.concat(FWORDS,CWORDS,BWORDS);
 const byId=Object.fromEntries(ALL.map(w=>[w.id,w]));
 /* per-fable form lookup */
 const LOOK={};
 TEXTS.forEach(f=>{const m={};f.voc.forEach(v=>v[0].split(" ").forEach(x=>m[strip(x)]=v));LOOK[f.id]=m});
 const CURSUS={};WORDS.forEach(w=>w.la.split("/").forEach(x=>{const k=strip(x.replace(/[!?()]/g,"").trim());if(k&&!k.includes(" ")&&!CURSUS[k])CURSUS[k]=w}));
 
-let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],caesar:["c1"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:TEXTS.map(f=>f.id),caesarAdded:true},wissen:null,cwissen:null,read:{},exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
+let S={cards:{},settings:{newPer:20,dir:"la"},sel:{mode:"lessons",lessons:[1,2,3],fables:["f1"],caesar:["c1"],cbasis:["heer"],themes:[],pos:[]},log:{},gram:{},gsel:{t:[...GTOPICS],f:TEXTS.map(f=>f.id),caesarAdded:true},wissen:null,cwissen:null,read:{},exams:[],profile:{goal:20,lesson:3,exam:null,onboarded:false},blitzBest:0};
 try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);S={...S,...p,settings:{...S.settings,...p.settings},sel:{...S.sel,...p.sel},gsel:{...S.gsel,...(p.gsel||{})},profile:{...S.profile,...(p.profile||{})}}}}catch(e){}
 if(!S.settings.answer)S.settings.answer="flip";
 if(!S.settings.theme)S.settings.theme="auto";
@@ -1170,7 +1297,7 @@ function applyTheme(){const th=S.settings.theme,r=document.documentElement;if(th
   document.querySelectorAll("#themeSeg button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===th))}
 applyTheme();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
 document.querySelectorAll("#themeSeg button").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.t;save();applyTheme()});
-if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.read)S.read={};if(!S.cplan)S.cplan={};if(!S.cvisit)S.cvisit={};
+if(!S.sel.caesar)S.sel.caesar=["c1"];if(!S.sel.cbasis)S.sel.cbasis=["heer"];if(!S.read)S.read={};if(!S.cplan)S.cplan={};if(!S.cvisit)S.cvisit={};
 // neue Caesar-Texte und -Themen einmalig in die Grammatik-Auswahl übernehmen
 if(!S.gsel.caesarAdded){S.gsel.f=[...new Set([...S.gsel.f,...CAESAR.map(c=>c.id)])];["Oratio obliqua","Gerundium & Gerundiv"].forEach(x=>{if(!S.gsel.t.includes(x))S.gsel.t.push(x)});S.gsel.caesarAdded=true}
 (function migrate(){const OLD="Nebensätze & Konjunktiv";
@@ -1217,11 +1344,13 @@ const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return d.getTime()};
 
 /* ---------- navigation ---------- */
 let TAB="vok";
-function show(v){document.body.classList.toggle("focus",["study","quiz","exam","blitz"].includes(v));if(v!=="blitz")stopBlitz();document.querySelectorAll("main.view").forEach(m=>m.classList.toggle("hidden",m.id!=="v-"+v));hideSheet();window.scrollTo(0,0)}
-function tab(t){TAB=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+function show(v){document.body.classList.toggle("focus",["study","quiz","exam","blitz","lern"].includes(v));if(v!=="blitz")stopBlitz();document.querySelectorAll("main.view").forEach(m=>m.classList.toggle("hidden",m.id!=="v-"+v));hideSheet();window.scrollTo(0,0)}
+function tab(t){markTab(t);
   if(t==="vok"){show("vok");renderVok()}if(t==="cae"){show("cae");renderCae()}if(t==="fab"){show("fab");renderFab()}if(t==="gra"){show("gra");renderGra()}if(t==="pro"){show("pro");renderPro()}}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
-function markTab(t){TAB=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t))}
+function markTab(t){TAB=t;document.querySelectorAll(".tabs button[data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));markSub()}
+// Vokabelrunden kehren dorthin zurück, wo sie gestartet wurden
+const home=()=>tab(TAB==="cae"?"cae":"vok");
 function rerender(){if(TAB==="vok"&&!$("v-vok").classList.contains("hidden"))renderVok()}
 
 /* ---------- vocab selection ---------- */
@@ -1229,12 +1358,14 @@ function selected(){const s=S.sel;
   if(s.mode==="lessons")return WORDS.filter(w=>s.lessons.includes(w.l));
   if(s.mode==="fables")return FWORDS.filter(w=>s.fables.includes(w.fab));
   if(s.mode==="caesar")return CWORDS.filter(w=>s.caesar.includes(w.fab));
+  if(s.mode==="cbasis")return BWORDS.filter(w=>s.cbasis.includes(w.pack));
   if(s.mode==="themes")return WORDS.filter(w=>w.t.some(t=>s.themes.includes(t)));
   return WORDS.filter(w=>s.pos.includes(w.p))}
 function groups(){const m=S.sel.mode;
   if(m==="lessons")return Array.from({length:36},(_,i)=>({key:i+1,label:String(i+1),words:WORDS.filter(w=>w.l===i+1)}));
   if(m==="fables")return FABLES.map(f=>({key:f.id,label:f.la,words:FWORDS.filter(w=>w.fab===f.id)}));
   if(m==="caesar")return CAESAR.map(f=>({key:f.id,label:f.ref+" · "+f.de,words:CWORDS.filter(w=>w.fab===f.id)}));
+  if(m==="cbasis")return CBASIS.map(k=>({key:k.id,label:k.t,words:BWORDS.filter(w=>w.pack===k.id)}));
   if(m==="themes")return THEMES.map(t=>({key:t,label:t,words:WORDS.filter(w=>w.t.includes(t))}));
   return POS.map(p=>({key:p,label:p,words:WORDS.filter(w=>w.p===p)}))}
 const selArr=()=>S.sel[S.sel.mode];
@@ -1247,7 +1378,7 @@ function renderGalaxy(){
   box.innerHTML=h;
   box.querySelectorAll(".lc").forEach(b=>b.onclick=()=>{const L=+b.dataset.l;if(S.sel.mode!=="lessons")S.sel.mode="lessons";const a=S.sel.lessons,i=a.indexOf(L);i>=0?a.splice(i,1):a.push(L);save();renderVok()})}
 function renderVok(){
-  $("vokLead").textContent=`${WORDS.length.toLocaleString("de-DE")} Wörter aus Cursus, ${CWORDS.length.toLocaleString("de-DE")} aus Caesar und ${FWORDS.length} aus den Phaedrus-Fabeln`;
+  $("vokLead").textContent=`${WORDS.length.toLocaleString("de-DE")} Wörter aus Cursus, ${(CWORDS.length+BWORDS.length).toLocaleString("de-DE")} zu Caesar und ${FWORDS.length} aus den Phaedrus-Fabeln`;
 
   const now=Date.now(),E=eod(),all=Object.values(S.cards);
   renderToday();
@@ -1262,7 +1393,7 @@ function renderVok(){
     b.innerHTML=`<div class="num">${esc(gr.label)}</div><div class="sub">${gr.words.length}<span class="w-lbl"> Wörter</span>${due?` · ${due} fällig`:""}</div><div class="bar"><i style="width:${Math.round(learned/Math.max(1,gr.words.length)*100)}%"></i></div>`;
     b.onclick=()=>{const a=selArr(),i=a.indexOf(gr.key);i>=0?a.splice(i,1):a.push(gr.key);save();renderVok()};box.appendChild(b)}
   const words=selected(),nNew=words.filter(w=>!S.cards[w.id]).length,nDue=words.filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).length;
-  const U={lessons:["Lektion","Lektionen"],caesar:["Kapitel","Kapitel"],fables:["Fabel","Fabeln"],themes:["Thema","Themen"],pos:["Wortart","Wortarten"]}[S.sel.mode];
+  const U={lessons:["Lektion","Lektionen"],caesar:["Kapitel","Kapitel"],cbasis:["Paket","Pakete"],fables:["Fabel","Fabeln"],themes:["Thema","Themen"],pos:["Wortart","Wortarten"]}[S.sel.mode];
   $("selInfo").textContent=`${sel.length} ${sel.length===1?U[0]:U[1]} · ${words.length} Wörter`;
   const plan=nDue+Math.min(nNew,S.settings.newPer);
   $("dockTxt").innerHTML=words.length?`<b>${plan} Karten</b> in dieser Runde<br>${nDue} fällig · ${Math.min(nNew,S.settings.newPer)} neu`:`Wähle mindestens ein Element aus.`;
@@ -1295,8 +1426,7 @@ function next(){const now=Date.now();Q.lrn.sort((a,b)=>a.due-b.due);let id=null;
   if(!id)return finish();
   Q.cur=id;const w=byId[id];const dir=S.settings.dir==="mix"?(Math.random()<.5?"la":"de"):S.settings.dir;Q.flip=dir==="de";
   const kind=!S.cards[id]?"Neu":S.cards[id].ivl===0?"Lernen":"Wiederholung";
-  const src=w.fab?`${srcOf(FAB[w.fab])} · ${FAB[w.fab].la}`:`Lektion ${w.l} · ${w.p}`;
-  $("cMeta").textContent=`${src} · ${kind}`;
+  $("cMeta").textContent=`${wordSrc(w)} · ${kind}`;
   const f=$("cFront");if(Q.flip){f.textContent=w.de;f.className="front de-f";$("cForms").textContent=""}else{f.textContent=w.la;f.className="front";$("cForms").textContent=w.f}
   $("cBack").classList.add("hidden");$("grades").classList.add("hidden");$("cVerdict").classList.add("hidden");
   document.querySelectorAll("#grades button").forEach(b=>b.classList.remove("sug"));Q.sug=null;
@@ -1307,7 +1437,7 @@ function next(){const now=Date.now();Q.lrn.sort((a,b)=>a.due-b.due);let id=null;
   if(typing){const i=$("typeIn");i.value="";i.placeholder=Q.flip?"Lateinisches Wort eintippen":"Deutsche Bedeutung eintippen";i.focus({preventScroll:true})}else $("showBtn").focus({preventScroll:true})}
 function reveal(){if(!Q||!Q.cur||!$("cBack").classList.contains("hidden"))return;
   const w=byId[Q.cur],now=Date.now(),c=S.cards[Q.cur],a=$("cAns");
-  if(Q.flip){a.textContent=w.la;a.className="ans la-a";$("cExtra").textContent=w.f}else{a.textContent=w.de;a.className="ans";$("cExtra").textContent=w.t.join(" · ")}
+  if(Q.flip){a.textContent=w.la;a.className="ans la-a";$("cExtra").textContent=[w.f,w.h].filter(Boolean).join(" · ")}else{a.textContent=w.de;a.className="ans";$("cExtra").textContent=w.h||w.t.join(" · ")}
   $("cBack").classList.remove("hidden");$("cBack").classList.add("reveal-in");
   for(let g=1;g<=4;g++)$("i"+g).textContent=fmt(sched(c,g,now).due-now);
   $("showBtn").classList.add("hidden");$("typeBox").classList.add("hidden");$("grades").classList.remove("hidden")}
@@ -1322,8 +1452,9 @@ function finish(){const n=Q.counts[1]+Q.counts[2]+Q.counts[3]+Q.counts[4],mins=M
   if(Q.goalHit)setTimeout(confetti,250);
   const pl=Q.plan;$("dPlan").classList.toggle("hidden",!pl);if(pl)$("dPlan").onclick=()=>openChapter(pl.cid);
   $("doneTxt").textContent=n?`${n} Antworten in ${mins} Min, ${ok} % davon mit Gut oder Einfach. ${Q.done} Karten warten jetzt bis zur nächsten Wiederholung.`:"Wähle mehr aus oder erhöhe die Zahl neuer Karten.";if(n)$("doneTxt").textContent+=` Serie: ${streak()} ${streak()===1?"Tag":"Tage"}.`;Q=null;show("done")}
-function quit(){if(Q&&Q.done+Q.counts[1]>0)finish();else{Q=null;tab("vok")}}
-$("heroStart").onclick=$("dockStart").onclick=$("again").onclick=()=>{startSession();if(!Q)tab("vok")};
+function quit(){if(Q&&Q.done+Q.counts[1]>0)finish();else{Q=null;home()}}
+$("heroStart").onclick=$("dockStart").onclick=$("again").onclick=()=>{startSession();if(!Q)home()};
+$("doneHome").onclick=home;
 $("showBtn").onclick=reveal;$("card").onclick=reveal;
 document.querySelectorAll("#grades button").forEach(b=>b.onclick=()=>grade(+b.dataset.g));
 $("quit").onclick=quit;
@@ -1332,7 +1463,7 @@ $("quit").onclick=quit;
 function renderList(){const qs=strip($("search").value.trim());
   const words=selected().filter(w=>!qs||strip(w.la).includes(qs)||strip(w.de).includes(qs));
   $("listCount").textContent=`${words.length} Wörter`;
-  $("wl").innerHTML=words.map(w=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div><div class="f">${w.fab?esc(srcOf(FAB[w.fab])):"Lektion "+w.l+" · "+esc(w.p)}</div></div></li>`).join("")||`<li><span></span><div class="d">Keine Treffer. Prüfe die Schreibweise oder erweitere die Auswahl.</div></li>`}
+  $("wl").innerHTML=words.map(w=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div><div class="f">${esc(w.fab?srcOf(FAB[w.fab]):wordSrc(w))}</div></div></li>`).join("")||`<li><span></span><div class="d">Keine Treffer. Prüfe die Schreibweise oder erweitere die Auswahl.</div></li>`}
 $("search").oninput=renderList;
 
 /* ---------- fables ---------- */
@@ -1388,16 +1519,16 @@ function renderFab(){
   const last=S.exams[S.exams.length-1];$("examLast").textContent=last?`Letzte Note: ${last.note} (${FAB[last.fid].la}) · neu starten`:"45 Minuten · starten";
   $("wissenBest").textContent=S.wissen!=null?`Bestes Ergebnis: ${S.wissen} von ${WISSEN.length} · starten`:"starten";
 }
-let RF=null,RT="text";
-function openFable(id){RF=FAB[id];RT="text";show("read");const c=isC(RF);markTab(c?"cae":"fab");
+let RF=null,RT="text",RFROM="plan";
+function openFable(id,from){RF=FAB[id];RT="text";RFROM=from||"plan";show("read");const c=isC(RF);if(c)S.csub=RFROM;markTab(c?"cae":"fab");
   $("rRef").textContent=c?`Caesar, De bello Gallico ${RF.ref} · ${RF.type}`:`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;
-  $("rBack").textContent=c?`← BG ${RF.ref} im Lernplan`:"← Alle Fabeln";
+  $("rBack").textContent=c?(RFROM==="texte"?"← Alle Caesar-Texte":`← BG ${RF.ref} im Lernplan`):"← Alle Fabeln";
   if(c){S.read[RF.id]=S.read[RF.id]||today();save()}
   const list=c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
   $("rNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Zurück</small><span>${esc(c?pv.ref+" · "+pv.de:pv.la)}</span></button>`:"<span></span>"}${nx?`<button class="rn nx" data-f="${nx.id}"><small>Weiter</small><span>${esc(c?nx.ref+" · "+nx.de:nx.la)}</span></button>`:""}`;
-  $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f));
+  $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f,RFROM));
   renderReader()}
-$("rBack").onclick=()=>isC(RF)?openChapter(RF.id):tab("fab");
+$("rBack").onclick=()=>!isC(RF)?tab("fab"):RFROM==="texte"?caeSub("texte"):openChapter(RF.id);
 function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.r===RT));let h="";
   const c=isC(f),un=c?"Satz":"Vers";
   if(RT==="text"){h=`<div class="toolbar"><span>Tippe auf ein Wort für die Vokabelhilfe, auf die ${un}nummer für die Übersetzung</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}
@@ -1412,8 +1543,8 @@ function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").fo
   renderPlanBar();
 }
 document.querySelectorAll("#rTabs button").forEach(b=>b.onclick=()=>{RT=b.dataset.r;renderReader()});
-$("rGram").onclick=()=>{const fid=RF.id;if(isC(RF))PLAN={cid:fid,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===fid)).map(normG),"gram",()=>openFable(fid))};
-$("rVoc").onclick=()=>{const c=isC(RF);S.sel.mode=c?"caesar":"fables";S.sel[S.sel.mode]=[RF.id];save();tab("vok");startSession()};
+$("rGram").onclick=()=>{const fid=RF.id,from=RFROM;if(isC(RF))PLAN={cid:fid,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===fid)).map(normG),"gram",()=>openFable(fid,from))};
+$("rVoc").onclick=()=>{const c=isC(RF);S.sel.mode=c?"caesar":"fables";S.sel[S.sel.mode]=[RF.id];save();if(c){startSession();if(!Q)openUnit(RF.id)}else{tab("vok");startSession()}};
 $("rExam").onclick=()=>startExam(RF.id);
 $("goExam").onclick=()=>examSetup("fab");
 /* ---------- Caesar-Lernplan ---------- */
@@ -1471,7 +1602,7 @@ function runBasic(k){const b=CBASICS.find(x=>x.k===k);
   startQuiz(shuffle(CWISSEN.map(w=>({q:w[0],o:w[1],a:w[2],x:w[3]}))),"cwissen",()=>tab("cae"))}
 function runNext(n){if(!n)return;if(n.b)runBasic(n.b.k);else runStep(n.c.id,n.s.k)}
 function dots(id){return cCore(id).map(s=>`<i class="${stepDone(id,s.k)?"on":""}"></i>`).join("")}
-function renderCae(){
+function renderCPlan(){
   const tot=planTotals(),n=nextStep(),pct=tot.all?Math.round(tot.done/tot.all*100):0;
   $("caeLead").textContent=`${CAESAR.length} Kapitel aus Buch 1, 4 und 6. Der Plan führt dich durch jedes Kapitel: erst die Vokabeln, dann übersetzen, Grammatik, Partizipien und Interpretation.`;
   $("caeBar").style.width=pct+"%";$("caeProgT").textContent=`${tot.done} von ${tot.all} Schritten · ${pct} %`;
@@ -1498,7 +1629,7 @@ function renderCae(){
   $("caePath").querySelectorAll("[data-b]").forEach(x=>x.onclick=()=>runBasic(x.dataset.b));
   $("caePath").querySelectorAll("[data-c]").forEach(x=>x.onclick=()=>openChapter(x.dataset.c));
   const ids=CAESAR.map(c=>c.id),R={
-    revVoc:()=>{S.sel.mode="caesar";S.sel.caesar=ids;save();startSession();if(!Q)tab("vok")},
+    revVoc:()=>{S.sel.mode="caesar";S.sel.caesar=ids;save();startSession();if(!Q)caeSub("vok")},
     revGram:()=>startQuiz(shuffle(GRAM.filter(g=>ids.includes(g.f))).slice(0,10).map(normG),"gram",()=>tab("cae")),
     revParts:()=>startQuiz(shuffle(partQuestions(ids)).slice(0,15),"gram",()=>tab("cae")),
     revStil:()=>openWiki("caesar-stil","cae"),revExam:()=>examSetup("cae")};
@@ -1517,8 +1648,8 @@ function renderCaeToday(n,tot){const ex=examInfo(),left=tot.all-tot.done,box=$("
     box.querySelectorAll(".cq button").forEach(b=>b.onclick=()=>runNext(q[+b.dataset.i]));
     $("caeDateChange").onclick=()=>{tab("pro");setTimeout(()=>$("exDate").focus(),50)}}
   else{box.innerHTML=`<small class="muted">Klassenarbeit</small><p class="cask">Wann schreibst du die Caesar-Arbeit?</p><p class="muted">Dann verteilt der Plan die ${left} offenen Schritte auf die Tage bis dahin.</p><input type="date" id="caeDate" class="cdate" min="${new Date().toISOString().slice(0,10)}" aria-label="Datum der Klassenarbeit">`;
-    $("caeDate").onchange=e=>{if(!e.target.value)return;S.profile.exam={date:e.target.value,what:"cae"};save();renderCae();renderSideExam()}}}
-function openChapter(id,hint){const f=FAB[id];if(!f)return;CCH=id;show("cch");markTab("cae");
+    $("caeDate").onchange=e=>{if(!e.target.value)return;S.profile.exam={date:e.target.value,what:"cae"};save();renderCPlan();renderSideExam()}}}
+function openChapter(id,hint){const f=FAB[id];if(!f)return;CCH=id;S.csub="plan";show("cch");markTab("cae");
   const b=BOOKS.find(x=>x[0]===+f.ref.split(",")[0])||BOOKS[0],core=cCore(id),dn=cDone(id);
   $("cchEye").textContent=`${b[1]} · ${b[2]} · BG ${f.ref}`;$("cchTitle").textContent=f.la;$("cchLead").textContent=f.de;
   $("cchBar").style.width=Math.round(dn/core.length*100)+"%";$("cchProgT").textContent=dn===core.length?`Kapitel geschafft · alle ${core.length} Schritte`:`${dn} von ${core.length} Schritten`;
@@ -1530,7 +1661,134 @@ function openChapter(id,hint){const f=FAB[id];if(!f)return;CCH=id;show("cch");ma
   const i=CAESAR.indexOf(f),pv=CAESAR[i-1],nxc=CAESAR[i+1];
   $("cchNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Voriges Kapitel</small><span>BG ${esc(pv.ref)} · ${esc(pv.de)}</span></button>`:"<span></span>"}${nxc?`<button class="rn nx" data-f="${nxc.id}"><small>Nächstes Kapitel</small><span>BG ${esc(nxc.ref)} · ${esc(nxc.de)}</span></button>`:""}`;
   $("cchNav").querySelectorAll(".rn").forEach(x=>x.onclick=()=>openChapter(x.dataset.f))}
-$("cchBack").onclick=()=>tab("cae");
+$("cchBack").onclick=()=>caeSub("plan");
+/* ---------- Caesar-Bereich: Texte, Vokabeln, Grammatik ---------- */
+const CSUBS=["texte","vok","gram","plan"];
+const csub=()=>CSUBS.includes(S.csub)?S.csub:"texte";
+function markSub(){document.querySelectorAll("[data-csub]").forEach(b=>{const on=TAB==="cae"&&b.dataset.csub===csub();b.setAttribute("aria-current",on);b.setAttribute("aria-selected",on)})}
+function caeSub(k){S.csub=k;save();tab("cae")}
+document.querySelectorAll("[data-csub]").forEach(b=>b.onclick=()=>caeSub(b.dataset.csub));
+function renderCae(){const k=csub();CSUBS.forEach(x=>$("cs-"+x).classList.toggle("hidden",x!==k));
+  ({texte:renderCTexte,vok:renderCVok,gram:renderCGram,plan:renderCPlan})[k]()}
+
+function chapterQuiz(id,back){PLAN={cid:id,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===id)).map(normG),"gram",back)}
+function renderCTexte(){
+  const nx=CAESAR.find(c=>!S.read[c.id]),n=CAESAR.filter(c=>S.read[c.id]).length;
+  $("ctLead").textContent=`${CAESAR.length} Kapitel aus De bello Gallico mit Übersetzung Satz für Satz, Aufbau, Stilmitteln und Klausurfragen. ${n?`${n} davon hast du schon geöffnet.`:"Tippe beim Lesen auf ein Wort, dann siehst du seine Bedeutung."}`;
+  $("ctGo").textContent=nx?`${n?"Weiterlesen":"Anfangen"}: BG ${nx.ref}`:"Von vorn lesen";$("ctGo").onclick=()=>openFable((nx||CAESAR[0]).id,"texte");
+  $("ctList").innerHTML=BOOKS.map(([bn,bt,bsub])=>{const list=CAESAR.filter(c=>+c.ref.split(",")[0]===bn);
+    return `<section aria-label="${bt}"><div class="bookh"><h2 class="h2">${bt}</h2><span class="muted">${esc(bsub)}</span></div>${list.map(c=>
+      `<div class="ctx"><button class="ctx-m" data-read="${c.id}"><span class="cref">BG ${c.ref}</span><b>${esc(c.la)}</b><small>${esc(c.de)} <em>· ${fwords(c)} Wörter${S.read[c.id]?" · gelesen":""}</em></small></button>
+        <div class="ctx-a"><button class="pill secondary" data-voc="${c.id}">Vokabeln<span>${CWORDS.filter(w=>w.fab===c.id).length}</span></button><button class="pill secondary" data-gram="${c.id}">Grammatik<span>${GRAM.filter(g=>g.f===c.id).length}</span></button></div></div>`).join("")}</section>`}).join("");
+  const on=(a,f)=>$("ctList").querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(b.dataset[a]));
+  on("read",id=>openFable(id,"texte"));on("voc",openUnit);on("gram",id=>chapterQuiz(id,()=>caeSub("texte")))}
+
+/* Lerneinheit = Themenpaket aus dem Grundwortschatz oder Wortschatz eines Kapitels */
+const UNITS=CBASIS.map(k=>({key:k.id,mode:"cbasis",t:k.t,s:k.s,words:BWORDS.filter(w=>w.pack===k.id)}))
+  .concat(CAESAR.map(c=>({key:c.id,mode:"caesar",t:`BG ${c.ref}`,s:c.de,words:CWORDS.filter(w=>w.fab===c.id)})));
+const unit=k=>UNITS.find(u=>u.key===k);
+const known=w=>!!S.cards[w.id]&&S.cards[w.id].ivl>0;
+const nKnown=ws=>ws.filter(known).length;
+function pickWords(u){S.sel.mode=u.mode;S.sel[u.mode]=[u.key];save()}
+const wordLi=(w,src)=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div>${w.h?`<div class="h">${esc(w.h)}</div>`:""}${src?`<div class="f">${esc(wordSrc(w))}</div>`:""}</div></li>`;
+function renderCVok(){
+  const kap=S.cvsrc==="kap",pool=kap?CWORDS:BWORDS,units=UNITS.filter(u=>u.mode===(kap?"caesar":"cbasis")),k=nKnown(pool),now=Date.now();
+  const due=BWORDS.concat(CWORDS).filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).map(w=>w.id);
+  const nx=units.find(u=>nKnown(u.words)&&nKnown(u.words)<u.words.length)||units.find(u=>nKnown(u.words)<u.words.length);
+  $("cvLead").textContent=`${BWORDS.length} Wörter, die im Bellum Gallicum besonders oft vorkommen, nach Themen in ${CBASIS.length} Pakete geordnet. Dazu der Wortschatz zu jedem Kapitel.`;
+  $("cvN").textContent=k;$("cvOf").textContent=`von ${pool.length.toLocaleString("de-DE")} Wörtern ${kap?"aus den Kapiteln":"im Grundwortschatz"} gelernt`;
+  $("cvBar").innerHTML=`<i style="width:${k/pool.length*100}%;background:var(--gold)"></i>`;
+  $("cvGo").textContent=nx?`Lernen: ${nx.t}`:"Alles gelernt";$("cvGo").disabled=!nx;$("cvGo").onclick=()=>startLern(nx.key);
+  $("cvDue").textContent=due.length?`${due.length} fällige wiederholen`:"Nichts fällig";$("cvDue").disabled=!due.length;$("cvDue").onclick=()=>startSession(due);
+  document.querySelectorAll("#cvSeg button").forEach(b=>b.setAttribute("aria-selected",(b.dataset.s==="kap")===kap));
+  const q=strip($("cvSearch").value.trim()),box=$("cvList");
+  if(q){const hit=BWORDS.concat(CWORDS).filter(w=>strip(w.la).includes(q)||strip(w.de).includes(q)),seen=new Set();
+    const l=hit.filter(w=>{const key=strip(w.la)+"|"+w.de;return !seen.has(key)&&seen.add(key)});
+    box.innerHTML=l.length?`<p class="muted">${l.length} Treffer${l.length>80?", die ersten 80 davon":""}</p><ul class="wl ul">${l.slice(0,80).map(w=>wordLi(w,true)).join("")}</ul>`:`<p class="muted">Keine Treffer. Suche nach der Grundform, zum Beispiel „mittere“ statt „misit“.</p>`;return}
+  box.innerHTML=`<div class="cvp">${units.map(u=>{const n=nKnown(u.words);return `<button class="chip" data-u="${u.key}"><span class="num">${esc(u.t)}</span><span class="sub">${esc(u.s)}</span><span class="cnt"><span>${u.words.length} Wörter</span><span>${n?`${n} gelernt`:"neu"}</span></span><span class="bar" style="display:block"><i style="width:${Math.round(n/u.words.length*100)}%"></i></span></button>`}).join("")}</div>`;
+  box.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>openUnit(b.dataset.u))}
+document.querySelectorAll("#cvSeg button").forEach(b=>b.onclick=()=>{S.cvsrc=b.dataset.s;$("cvSearch").value="";save();renderCVok()});
+$("cvSearch").oninput=renderCVok;
+
+let UHIDE=false;
+function openUnit(key){const u=unit(key),n=nKnown(u.words),now=Date.now(),due=u.words.filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).length,fresh=u.words.filter(w=>!S.cards[w.id]).length;
+  S.csub="vok";S.cvsrc=u.mode==="caesar"?"kap":"basis";save();show("unit");markTab("cae");
+  $("uTitle").textContent=u.t;$("uLead").textContent=u.s;$("uInfo").textContent=`${u.words.length} Wörter · ${n} gelernt`;
+  const left=u.words.length-n,cards=due+Math.min(fresh,S.settings.newPer);
+  $("uModes").innerHTML=`<button class="panel main" data-m="lern"><b>Lernmodus</b><p>${left?`Ansehen, erkennen, schreiben. ${Math.min(LMN,left)} neue Wörter pro Runde, noch ${left} offen.`:"Alle Wörter gelernt. Hier kannst du sie noch einmal festigen."}</p></button>
+    <button class="panel" data-m="karten"${cards?"":" disabled"}><b>Karteikarten</b><p>${cards?`${due} fällig, ${Math.min(fresh,S.settings.newPer)} neu`:"Gerade ist nichts fällig"}</p></button>
+    <button class="panel" data-m="blitz"><b>Blitzrunde</b><p>60 Sekunden gegen die Uhr</p></button>`;
+  const M={lern:()=>startLern(key),karten:()=>{pickWords(u);startSession()},blitz:()=>{pickWords(u);startBlitz()}};
+  $("uModes").querySelectorAll("button").forEach(b=>b.onclick=()=>M[b.dataset.m]());
+  const list=$("uList"),hide=()=>{list.classList.toggle("hide",UHIDE);$("uHide").textContent=UHIDE?"Deutsch einblenden":"Deutsch verdecken"};
+  list.innerHTML=u.words.map(w=>wordLi(w)).join("");hide();
+  list.querySelectorAll("li").forEach(li=>li.onclick=()=>{if(UHIDE)li.classList.toggle("open")});
+  $("uHide").onclick=()=>{UHIDE=!UHIDE;list.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));hide()};
+  const same=UNITS.filter(x=>x.mode===u.mode),i=same.indexOf(u),rn=(x,l,c)=>x?`<button class="rn${c}" data-u="${x.key}"><small>${l}</small><span>${esc(x.t)}${x.mode==="caesar"?" · "+esc(x.s):""}</span></button>`:"<span></span>";
+  $("uNav").innerHTML=rn(same[i-1],"Zurück","")+rn(same[i+1],"Weiter"," nx");
+  $("uNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openUnit(b.dataset.u))}
+$("uBack").onclick=()=>caeSub("vok");
+
+/* Lernmodus: sechs Wörter erst ansehen, dann unter vier Antworten erkennen, dann selbst schreiben.
+   Wer ein Wort schafft, findet es ab morgen bei den fälligen Karteikarten wieder. */
+const LMN=6;
+let LM=null;
+function startLern(key){const u=unit(key),open=u.words.filter(w=>!known(w)),due=u.words.filter(w=>known(w)&&S.cards[w.id].due<=eod());
+  const words=open.length?open.slice(0,LMN):shuffle([...(due.length?due:u.words)]).slice(0,LMN),t=k=>words.map(w=>({w,k}));
+  LM={u,words,q:[...(open.length?t("see"):[]),...shuffle(t("pick")),...shuffle(t("write"))],done:0,err:{},skip:new Set()};
+  show("lern");markTab("cae");lmNext()}
+function lmNext(){if(!LM)return;const it=LM.q[0];if(!it)return lmEnd();
+  const w=it.w,box=$("lmBody"),head=`<div class="lmw"><b>${esc(w.la)}</b><span>${esc(w.f)}</span></div>`;
+  $("lmCount").textContent=LM.u.t;$("lmBar").style.width=Math.round(LM.done/(LM.done+LM.q.length)*100)+"%";
+  if(it.k==="see"){
+    box.innerHTML=`<p class="lmk">Neues Wort: einprägen</p><div class="card lmsee"><div class="meta">${esc(wordSrc(w))}</div><div class="front">${esc(w.la)}</div><div class="forms">${esc(w.f)}</div><div class="ans">${esc(w.de)}</div>${w.h?`<div class="extra">${esc(w.h)}</div>`:""}</div>
+      <div class="row c"><button class="pill secondary" id="lmKnow">Kenne ich schon</button><button class="pill primary" id="lmGo">Weiter</button></div>`;
+    $("lmGo").onclick=()=>lmStep(true);$("lmGo").focus({preventScroll:true});
+    $("lmKnow").onclick=()=>{LM.skip.add(w.id);S.cards[w.id]=sched(S.cards[w.id],4,Date.now());lmLog();LM.q=LM.q.filter(x=>x.w!==w);lmNext()}}
+  else if(it.k==="pick"){
+    const own=new Set(wordCands(w)),fits=x=>x.id!==w.id&&!wordCands(x).some(c=>own.has(c)),opts=[w];
+    for(const pool of [LM.u.words.filter(x=>x.p===w.p),LM.u.words,BWORDS.filter(x=>x.p===w.p),BWORDS])for(const x of shuffle(pool.filter(fits)))if(opts.length<4&&!opts.some(o=>o.id===x.id||o.de===x.de))opts.push(x);
+    shuffle(opts);
+    box.innerHTML=`<p class="lmk">Was heißt das?</p>${head}<div class="opts">${opts.map((o,i)=>`<button data-id="${esc(o.id)}"><span class="k">${i+1}</span><span>${esc(o.de)}</span></button>`).join("")}</div><div id="lmFb"></div>`;
+    box.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{const ok=b.dataset.id===w.id;
+      box.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.dataset.id===w.id)x.classList.add("right")});
+      if(ok)setTimeout(()=>{if(LM&&LM.q[0]===it)lmStep(true)},550);else{b.classList.add("wrong");lmFb(`<b>Nicht ganz.</b> ${esc(w.la)} heißt: ${esc(w.de)}.${w.h?" "+esc(w.h)+".":""}`,false)}})}
+  else{
+    box.innerHTML=`<p class="lmk">Schreib eine deutsche Bedeutung</p>${head}<form class="typebox" id="lmForm" autocomplete="off"><input id="lmIn" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Deutsche Bedeutung" placeholder="Deutsche Bedeutung"><button class="pill primary" type="submit">Prüfen</button></form><div id="lmFb"></div>`;
+    $("lmIn").focus({preventScroll:true});
+    $("lmForm").onsubmit=e=>{e.preventDefault();if($("lmIn").disabled)return;const raw=$("lmIn").value.trim(),v=judge(w,raw,false);$("lmIn").disabled=true;$("lmForm").querySelector("button").disabled=true;
+      lmFb(v==="no"?`<b>${raw?"Nicht ganz.":"Kein Problem."}</b> ${esc(w.la)} heißt: ${esc(w.de)}.`:`<b>${v==="ok"?"Richtig.":"Richtig, nur ein kleiner Tippfehler."}</b> ${esc(w.de)}`,v!=="no",v==="no"&&!!raw)}}}
+function lmFb(html,ok,appeal){$("lmFb").innerHTML=`<div class="expl">${html}</div><div class="qnext">${appeal?`<button class="ghost" id="lmOk">Meine Antwort passt auch</button>`:""}<button class="pill primary" id="lmGo">Weiter</button></div>`;
+  $("lmGo").onclick=()=>lmStep(ok);$("lmGo").focus({preventScroll:true});const a=$("lmOk");if(a)a.onclick=()=>lmStep(true)}
+function lmLog(){S.log[today()]=(S.log[today()]||0)+1;save()}
+function lmStep(ok){const it=LM.q.shift(),id=it.w.id;
+  if(!ok){LM.err[id]=(LM.err[id]||0)+1;const fw=LM.q.findIndex(x=>x.k==="write"),max=it.k==="pick"&&fw>=0?fw:LM.q.length;LM.q.splice(Math.min(3,max),0,it)}
+  else{LM.done++;if(it.k==="write"){const c=S.cards[id],now=Date.now();
+    if(!c||c.ivl===0){let x=sched(c,3,now);if(x.ivl===0)x=sched(x,3,now);S.cards[id]=x}else if(c.due<=eod())S.cards[id]=sched(c,LM.err[id]?2:3,now);
+    lmLog()}}
+  lmNext()}
+function lmEnd(){const u=LM.u,left=u.words.filter(w=>!known(w)).length,all=!left,e=LM.err,ws=LM.words,skip=LM.skip;LM=null;$("lmBar").style.width="100%";$("lmCount").textContent=u.t;
+  $("lmBody").innerHTML=`<div class="center" style="padding-top:5vh"><h2 class="h2">${all?"Paket geschafft.":"Runde geschafft."}</h2><p class="lead" style="margin:14px auto 24px">${all?`Alle ${u.words.length} Wörter sind gelernt.`:`Noch ${left} ${left===1?"Wort":"Wörter"} in diesem Paket.`} Fällige Wörter wiederholst du mit den Karteikarten.</p>
+    <div class="row c">${all?"":`<button class="pill primary" id="lmMore">Nächste ${Math.min(LMN,left)===1?"Runde":Math.min(LMN,left)+" Wörter"}</button>`}<button class="pill ${all?"primary":"secondary"}" id="lmUnit">Zur Wortliste</button></div></div>
+    <ul class="lmres">${ws.map(w=>`<li><span><span class="l">${esc(w.la)}</span><span class="d">${esc(w.de)}</span></span><span class="x${e[w.id]?"":" ok"}">${skip.has(w.id)?"schon gekonnt":e[w.id]?`${e[w.id]}× falsch`:"sofort richtig"}</span></li>`).join("")}</ul>`;
+  const m=$("lmMore");if(m){m.onclick=()=>startLern(u.key);m.focus({preventScroll:true})}$("lmUnit").onclick=()=>openUnit(u.key);if(all)setTimeout(confetti,250)}
+function lmQuit(){const u=LM&&LM.u;LM=null;if(u)openUnit(u.key);else caeSub("vok")}
+$("lmQuit").onclick=lmQuit;
+
+const CGRAM=[
+  ["Beim Übersetzen","Satzbau, der bei Caesar ständig vorkommt",["caesar-tipps","ablabs","pc","part","aci","oo","gerund"]],
+  ["Nebensätze, Konjunktiv, Kasus","Für die langen Perioden",["neben","konjuse","konjform","kasus"]],
+  ["Interpretation","Was Caesar mit seinem Text erreichen will",["caesar-leben","caesar-stil","stil"]],
+  ["Formentabellen","Zum Nachschlagen",["formen","deklinationen","adjektive","verb-amo","verb-moneo","verb-lego","verb-capio","verb-audio","unregelmaessige"]]];
+function renderCGram(){
+  const ids=CAESAR.map(c=>c.id),pool=GRAM.filter(g=>ids.includes(g.f)),back=()=>caeSub("gram"),quiz=l=>startQuiz(shuffle([...l]).slice(0,10).map(normG),"gram",back);
+  $("cgLead").textContent=`Erklärseiten für Caesar und ${pool.length} Aufgaben direkt an seinen Sätzen.`;
+  $("cgMix").onclick=()=>quiz(pool);$("cgParts").onclick=()=>startQuiz(shuffle(partQuestions(ids)).slice(0,15),"gram",back);
+  const topics=GTOPICS.map(t=>[t,pool.filter(g=>g.t===t)]).filter(x=>x[1].length);
+  $("cgList").innerHTML=`<div class="bookh"><h2 class="h2">Üben</h2><span class="muted">Thema antippen, dann geht es mit bis zu 10 Aufgaben los</span></div><div class="cvp">${topics.map(([t,l])=>`<button class="chip" data-t="${esc(t)}"><span class="num">${esc(t)}</span><span class="sub">${l.length} Aufgaben am Caesar-Text</span></button>`).join("")}</div>`+
+    CGRAM.map(([h,sub,l])=>`<div class="bookh"><h2 class="h2">${h}</h2><span class="muted">${sub}</span></div><div class="cvp">${l.map(id=>GWISSEN.find(p=>p.id===id)).filter(Boolean).map(p=>`<button class="chip" data-w="${p.id}"><span class="num">${esc(p.t)}</span><span class="sub">${esc(p.sub)}</span></button>`).join("")}</div>`).join("");
+  $("cgList").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>quiz(topics.find(x=>x[0]===b.dataset.t)[1]));
+  $("cgList").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>openWiki(b.dataset.w,"cae"))}
 function renderPlanBar(){const box=$("rPlan");if(!box)return;if(!isC(RF)||RT==="voc"){box.innerHTML="";return}
   const id=RF.id,k=RT==="text"?"read":"inter",s=CSTEPS.find(x=>x.k===k),d=stepDone(id,k);
   box.innerHTML=`<div class="rplan${d?" done":""}"><span class="cnum">${d?CHECK:cSteps(id).indexOf(s)+1}</span><div><b>${d?"Erledigt: ":"Lernplan: "}${s.t}</b><small>${d?"Weiter geht es im Kapitel mit dem nächsten Schritt":k==="read"?"Fertig übersetzt und mit der Übersetzung verglichen? Dann abhaken":"Aufbau, Stilmittel und Fragen durchgegangen? Dann abhaken"}</small></div><button class="pill ${d?"secondary":"primary"}" id="rPlanBtn">${d?"Zum Kapitel":"Abhaken"}</button></div>`;
@@ -1767,9 +2025,11 @@ function clean(s){return strip(s).replace(/[!?.„“"'…]/g," ").replace(/^\s*
 function deCands(de){const out=new Set();const body=de.split(";").filter(s=>!/^\s*(pl\.|subst\.|pass\.)/i.test(s.trim())).join(";");
   [body.replace(/\([^)]*\)/g," "),body.replace(/[()]/g,"")].forEach(v=>v.split(/[;,]/).forEach(seg=>{[seg,...seg.split("/")].forEach(y=>{const c=clean(y);if(c.length>1&&!c.endsWith("-")){out.add(c);out.add(c.replace(/-/g,""))}})}));return[...out]}
 function laCands(w){const out=new Set();w.la.split("/").forEach(x=>{const c=clean(x.replace(/[()]/g,""));if(c)out.add(c);const d=clean(x.replace(/\([^)]*\)/g,""));if(d)out.add(d)});return[...out]}
-function checkTyped(){if(!Q||!Q.cur)return;const w=byId[Q.cur],raw=$("typeIn").value.trim();const inp=clean(raw);
-  const cands=Q.flip?laCands(w):deCands(w.de);let v="no";
-  if(inp){for(const c of cands){if(c===inp){v="ok";break}const tol=c.length>=9?2:c.length>=4?1:0;if(tol&&lev(c,inp)<=tol)v="near"}}
+// Beim Grundwortschatz zählen auch Plural- und Nebenbedeutungen („Pl. die Truppen“)
+function wordCands(w){return deCands(w.pack?w.de.replace(/\b(Pl|Subst|Adv)\.\s*/g,"").replace(/-(?=[,;]|$)/g,""):w.de)}
+function judge(w,raw,flip){const inp=clean(raw);let v="no";
+  if(inp){for(const c of flip?laCands(w):wordCands(w)){if(c===inp){v="ok";break}const tol=c.length>=9?2:c.length>=4?1:0;if(tol&&lev(c,inp)<=tol)v="near"}}return v}
+function checkTyped(){if(!Q||!Q.cur)return;const w=byId[Q.cur],raw=$("typeIn").value.trim(),v=judge(w,raw,Q.flip);
   reveal();const el=$("cVerdict");el.classList.remove("hidden");el.className="verdict "+v;
   el.innerHTML=v==="ok"?"Richtig.":v==="near"?`Fast – kleiner Tippfehler.<span>Du: ${esc(raw)}</span>`:raw?`Leider nicht.<span>Du: ${esc(raw)}</span>`:"Keine Eingabe.";
   const isNew=!S.cards[Q.cur]||S.cards[Q.cur].ivl===0;Q.sug=v==="ok"?(isNew?3:3):v==="near"?2:1;
@@ -1804,9 +2064,9 @@ function endBlitz(){if(!BL)return;stopBlitz();const b=BL;BL=null;const rec=b.sco
   <div class="row c"><button class="pill primary" id="blAgain">Nochmal</button>${miss.length?`<button class="pill secondary" id="blLearn">Verpasste als Karten lernen</button>`:""}<button class="pill secondary" data-tab="vok" id="blHome">Zurück</button></div>
   ${miss.length?`<ul class="plist" style="text-align:left;max-width:560px;margin:30px auto 0">${miss.map(id=>`<li><span class="l">${esc(byId[id].la)}</span><span class="d">${esc(short(byId[id].de))}</span></li>`).join("")}</ul>`:""}</div>`;
   $("blTime").textContent="0";$("blBar").style.width="0";
-  $("blAgain").onclick=startBlitz;$("blHome").onclick=()=>tab("vok");const l=$("blLearn");if(l)l.onclick=()=>startSession(miss);
+  $("blAgain").onclick=startBlitz;$("blHome").onclick=home;const l=$("blLearn");if(l)l.onclick=()=>startSession(miss);
   if(rec&&b.score)setTimeout(confetti,200)}
-$("goBlitz").onclick=startBlitz;$("blQuit").onclick=()=>{if(BL)endBlitz();else tab("vok")};
+$("goBlitz").onclick=startBlitz;$("blQuit").onclick=()=>{if(BL)endBlitz();else home()};
 
 /* ---------- progress view ---------- */
 function renderPro(){
@@ -1824,8 +2084,9 @@ function renderPro(){
   $("fc").innerHTML=fc.map((n,i)=>{const d=new Date(s0+i*DAY);return `<div><b>${n}</b><i style="height:${Math.round(n/mx*100)}%"></i>${i===0?"heute":dn[d.getDay()]}</div>`}).join("");
   // mastery bar
   const colors=["var(--surface-2)","var(--ink-3)","var(--ink-2)","var(--gold)"],labels=["neu","in Arbeit","gelernt","sicher"];
-  $("mbar").innerHTML=[3,2,1,0].map(s=>`<i style="width:${cnt[s]/WORDS.length*100}%;background:${colors[s]}"></i>`).join("");
-  $("mleg").innerHTML=[3,2,1,0].map(s=>`<span><i class="dot" style="background:${colors[s]};margin:0"></i>${cnt[s]} ${labels[s]}</span>`).join("");
+  [["mbar","mleg",WORDS],["mbarC","mlegC",BWORDS]].forEach(([bar,leg,ws])=>{const st=ws.map(w=>status(w.id)),n=[0,1,2,3].map(s=>st.filter(x=>x===s).length);
+    $(bar).innerHTML=[3,2,1,0].map(s=>`<i style="width:${n[s]/ws.length*100}%;background:${colors[s]}"></i>`).join("");
+    $(leg).innerHTML=[3,2,1,0].map(s=>`<span><i class="dot" style="background:${colors[s]};margin:0"></i>${n[s]} ${labels[s]}</span>`).join("")});
   // leeches
   const L=leeches();$("plist").innerHTML=L.length?L.slice(0,12).map(id=>`<li><span><span class="l">${esc(byId[id].la)}</span> <span class="d">${esc(short(byId[id].de))}</span></span><span class="x">${cards[id].lapses||0}× vergessen</span></li>`).join(""):`<li class="muted">Noch keine. Wörter landen hier, wenn du sie mindestens zweimal vergisst.</li>`;
   $("pLeech").disabled=!L.length;
@@ -1874,6 +2135,8 @@ document.addEventListener("keydown",e=>{
   if(!$("v-study").classList.contains("hidden")){
     if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!$("cBack").classList.contains("hidden")&&e.key==="Enter")grade(3);else reveal()}
     else if(["1","2","3","4"].includes(e.key))grade(+e.key);else if(e.key==="Escape")quit()}
+  else if(!$("v-lern").classList.contains("hidden")&&LM){const i=["1","2","3","4"].indexOf(e.key);
+    if(i>=0){const b=$("lmBody").querySelectorAll(".opts button")[i];if(b&&!b.disabled)b.click()}else if(e.key==="Escape")lmQuit()}
   else if(!$("v-quiz").classList.contains("hidden")&&QZ){
     const m={"a":0,"b":1,"c":2,"d":3,"1":0,"2":1,"3":2,"4":3}[e.key.toLowerCase()];
     if(m!=null&&!QZ.answered){const b=$("qBody").querySelectorAll(".opts button")[m];if(b)b.click()}

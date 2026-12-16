@@ -19,6 +19,13 @@ keine externen Abhängigkeiten zur Laufzeit.
 - Blitzrunde: 60 Sekunden, Combo-Bonus, Rekordjagd
 - Problemwörter werden automatisch gesammelt
 
+**Caesar**
+- 14 Kapitel aus De bello Gallico mit Übersetzung, Aufbau, Stilmitteln und Klausurfragen
+- Grundwortschatz: 647 häufige Wörter des Bellum Gallicum in 23 Themenpaketen, dazu der Wortschatz jedes Kapitels
+- Lernmodus in Sechserrunden: ansehen, erkennen, schreiben
+- Grammatikseiten und Aufgaben direkt an Caesars Sätzen
+- Lernplan, der die offenen Schritte bis zur Klassenarbeit verteilt
+
 **Phaedrus**
 - 18 Fabeln mit Übersetzung Vers für Vers
 - Vokabelhilfe per Tipp auf jedes Wort im Text
@@ -81,6 +88,8 @@ src/
     words.js          1.032 Cursus-Vokabeln (siehe DATEN.md)
     fables.js         18 Fabeln mit Übersetzung, Analyse, Vokabeln
     gram.js           191 Grammatikaufgaben
+    caesar.js         14 Caesar-Kapitel mit Übersetzung, Analyse, Vokabeln
+    caesar-basis.js   Caesar-Grundwortschatz in Themenpaketen (siehe DATEN.md)
     parts.js          55 von Hand geprüfte Partizipstellen
     wissen.js         10 Grammatik-Erklärseiten
 tools/

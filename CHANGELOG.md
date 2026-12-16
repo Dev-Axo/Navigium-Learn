@@ -1,5 +1,19 @@
 # Änderungen
 
+## 1.6.0
+
+**Caesar-Bereich**
+- Der Caesar-Tab ist jetzt in Texte, Vokabeln, Grammatik und Lernplan geteilt; in der Seitenleiste sind alle vier direkt anklickbar
+- Texte: alle Kapitel nach Büchern, Text, Vokabeln und Grammatikaufgaben jeweils mit einem Klick
+- Grammatik: Erklärseiten und Aufgaben nur zu Caesar, nach Zweck sortiert
+- Der bisherige Lernplan ist unverändert unter „Lernplan“ zu finden
+
+**Caesar-Vokabeln**
+- Neuer Grundwortschatz: 647 häufige Wörter des Bellum Gallicum in 23 Themenpaketen, viele mit Merkhilfe
+- Neuer Lernmodus: sechs Wörter ansehen, erkennen, schreiben; danach kommen sie als Karteikarten wieder
+- Auch für den Wortschatz jedes Kapitels, dazu Suche und Wortlisten mit verdeckbarem Deutsch
+- Vokabelrunden kehren zu dem Bereich zurück, aus dem sie gestartet wurden
+
 ## 1.5.0
 
 **Neues Aussehen: das Heft**

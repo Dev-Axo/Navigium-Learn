@@ -1,6 +1,6 @@
 # Herkunft der Daten
 
-Dieses Projekt enthält Inhalte aus drei Quellen mit unterschiedlichem Rechtsstatus.
+Dieses Projekt enthält Inhalte aus vier Quellen mit unterschiedlichem Rechtsstatus.
 Bitte vor einer Veröffentlichung lesen.
 
 ## 1. Lateinischer Fabeltext — gemeinfrei
@@ -50,3 +50,15 @@ Eine dieser Varianten wählen:
 
 Der Phaedrus-Teil der App — 18 Fabeln, Übersetzungen, Grammatik, Probeklausur —
 ist von dieser Einschränkung nicht betroffen und könnte jederzeit öffentlich stehen.
+
+## 4. Caesar-Grundwortschatz — Auswahl nach Vorlage, Inhalte eigenes Werk
+
+`src/data/caesar-basis.js` enthält 647 Wörter, die im Bellum Gallicum häufig
+vorkommen. Welche Wörter aufgenommen sind, folgt dem „Lernvokabular zu Caesars
+Bellum Gallicum“ (G. Bloch, Ernst Klett Verlag 1976), das die Wörter nach ihrer
+Häufigkeit im Text auswählt.
+
+Die deutschen Bedeutungen, Stammformen und Merkhilfen sowie die Einteilung in
+Themenpakete sind für dieses Projekt neu verfasst, nicht aus dem Heft
+abgeschrieben. Das Heft selbst ist urheberrechtlich geschützt und gehört nicht
+in dieses Repository.
