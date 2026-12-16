@@ -888,6 +888,17 @@ body.fx #bgfx{opacity:1}
 .ul.hide .d,.ul.hide .h{visibility:hidden}
 .ul.hide li{cursor:pointer}
 .ul.hide li.open .d,.ul.hide li.open .h{visibility:visible}
+.ul .ulh{grid-column:1/-1;font-weight:600;font-size:17px;padding-top:24px;cursor:default}
+.cvnot{margin-bottom:12px;box-shadow:0 0 0 2px var(--gold)}
+.nt-h{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
+.nt-h>div:first-child{flex:1 1 320px}
+.nt-h p{margin:6px 0 0;color:var(--ink-2);font-size:15px}
+.nt-s{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.nt-s .chip{padding:14px 16px}
+.nt-s .chip .num{font-family:var(--sans);font-size:17px;line-height:1.25}
+.nt-s .chip .sub{display:block;margin-top:4px;font-size:13px}
+.nt-s .chip .cnt{font-size:12px;color:var(--ink-3);margin:12px 0 6px;display:flex;justify-content:space-between;gap:8px}
+.lmsee{cursor:pointer}
 .lmk{font-size:13px;color:var(--ink-3);text-align:center;margin:20px 0 16px}
 .lmw{text-align:center;margin:8px 0 28px}
 .lmw b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(36px,8vw,60px);line-height:1.1;overflow-wrap:anywhere}
@@ -919,6 +930,9 @@ body.fx #bgfx{opacity:1}
   .ctx-a .pill{flex:1;min-height:44px}
   .umodes{grid-template-columns:1fr 1fr}
   .umodes .main{grid-column:1/-1}
+  .nt-s{grid-template-columns:1fr}
+  .nt-h .row{width:100%}
+  .nt-h .row .pill{flex:1}
   .cvtop .row,.cvtools .seg{width:100%}
   .cvtop .row .pill,.cvtools .seg button{flex:1}
 }
@@ -1036,6 +1050,7 @@ body.fx #bgfx{opacity:1}
 
   <div id="cs-vok">
     <header class="phead"><div><h1 class="ptitle">Caesar-Vokabeln</h1><p class="plead" id="cvLead"></p></div></header>
+    <section class="panel cvnot" id="cvNot" aria-label="Notfallmodus"></section>
     <section class="panel cvtop" aria-label="Lernstand">
       <div><div class="cvnum"><b id="cvN"></b><span id="cvOf"></span></div><div class="mbar" id="cvBar"></div></div>
       <div class="row"><button class="pill primary" id="cvGo"></button><button class="pill secondary" id="cvDue"></button></div>
@@ -1686,12 +1701,26 @@ function renderCTexte(){
 /* Lerneinheit = Themenpaket aus dem Grundwortschatz oder Wortschatz eines Kapitels */
 const UNITS=CBASIS.map(k=>({key:k.id,mode:"cbasis",t:k.t,s:k.s,words:BWORDS.filter(w=>w.pack===k.id)}))
   .concat(CAESAR.map(c=>({key:c.id,mode:"caesar",t:`BG ${c.ref}`,s:c.de,words:CWORDS.filter(w=>w.fab===c.id)})));
+/* Notfallmodus: drei Stufen mit je 20 Basis- und 20 Caesar-Wörtern, beim Lernen abwechselnd */
+const NOT=CNOTFALL.map(n=>{const g=x=>n[x].split(", ").map(la=>byId["B-"+la]),b=g("basis"),c=g("caesar");
+  return{key:n.id,mode:"notfall",t:`Notfall ${n.t}`,s:n.s,groups:[["Basiswörter",b],["Caesar-Wörter",c]],words:b.flatMap((w,i)=>[w,c[i]])}});
+const NALL={key:"notall",mode:"notfall",t:"Notfallmodus",words:NOT.flatMap(u=>u.words)};
+UNITS.push(...NOT);
 const unit=k=>UNITS.find(u=>u.key===k);
 const known=w=>!!S.cards[w.id]&&S.cards[w.id].ivl>0;
 const nKnown=ws=>ws.filter(known).length;
+// im Notfall zählt alles, was heute noch fällig wird, nicht erst auf die Stunde genau
+const notDue=u=>u.words.filter(w=>known(w)&&S.cards[w.id].due<=eod()).map(w=>w.id);
+function renderNot(){const ex=examInfo(),n=nKnown(NALL.words),nx=NOT.find(u=>nKnown(u.words)<u.words.length),due=notDue(NALL);
+  $("cvNot").innerHTML=`<div class="nt-h"><div><h2 class="h3">Notfallmodus</h2><p>${ex?`${ex.days===0?"Heute ist die Arbeit.":ex.days===1?"Morgen ist die Arbeit.":`Noch ${ex.days} Tage bis zur Arbeit.`} `:"Bald Arbeit? "}Die ${NALL.words.length} wichtigsten Basis- und Caesar-Wörter, das Wichtigste zuerst. ${n} gelernt.</p></div>
+    <div class="row"><button class="pill primary" id="ntGo">${nx?`${nx.t.replace("Notfall ","")} lernen`:"Noch einmal festigen"}</button>${due.length?`<button class="pill secondary" id="ntDue">${due.length} wiederholen</button>`:""}<button class="pill secondary" id="ntTest">Testlauf</button></div></div>
+    <div class="nt-s">${NOT.map(u=>{const k=nKnown(u.words);return `<button class="chip" data-u="${u.key}"><span class="num">${esc(u.t.replace("Notfall ",""))}</span><span class="sub">${esc(u.s)}</span><span class="cnt"><span>${u.words.length} Wörter</span><span>${k?`${k} gelernt`:"neu"}</span></span><span class="bar" style="display:block"><i style="width:${Math.round(k/u.words.length*100)}%"></i></span></button>`}).join("")}</div>`;
+  $("ntGo").onclick=()=>startLern((nx||NOT[0]).key);$("ntTest").onclick=()=>startTest(NALL);if(due.length)$("ntDue").onclick=()=>startSession(due);
+  $("cvNot").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>openUnit(b.dataset.u))}
 function pickWords(u){S.sel.mode=u.mode;S.sel[u.mode]=[u.key];save()}
 const wordLi=(w,src)=>`<li><i class="dot s${status(w.id)}"></i><div><div class="w1">${esc(w.la)} <span class="f">${esc(w.f)}</span></div><div class="d">${esc(w.de)}</div>${w.h?`<div class="h">${esc(w.h)}</div>`:""}${src?`<div class="f">${esc(wordSrc(w))}</div>`:""}</div></li>`;
 function renderCVok(){
+  renderNot();
   const kap=S.cvsrc==="kap",pool=kap?CWORDS:BWORDS,units=UNITS.filter(u=>u.mode===(kap?"caesar":"cbasis")),k=nKnown(pool),now=Date.now();
   const due=BWORDS.concat(CWORDS).filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).map(w=>w.id);
   const nx=units.find(u=>nKnown(u.words)&&nKnown(u.words)<u.words.length)||units.find(u=>nKnown(u.words)<u.words.length);
@@ -1710,41 +1739,53 @@ function renderCVok(){
 document.querySelectorAll("#cvSeg button").forEach(b=>b.onclick=()=>{S.cvsrc=b.dataset.s;$("cvSearch").value="";save();renderCVok()});
 $("cvSearch").oninput=renderCVok;
 
-let UHIDE=false;
 function openUnit(key){const u=unit(key),n=nKnown(u.words),now=Date.now(),due=u.words.filter(w=>S.cards[w.id]&&S.cards[w.id].due<=now).length,fresh=u.words.filter(w=>!S.cards[w.id]).length;
   S.csub="vok";S.cvsrc=u.mode==="caesar"?"kap":"basis";save();show("unit");markTab("cae");
   $("uTitle").textContent=u.t;$("uLead").textContent=u.s;$("uInfo").textContent=`${u.words.length} Wörter · ${n} gelernt`;
   const left=u.words.length-n,cards=due+Math.min(fresh,S.settings.newPer);
-  $("uModes").innerHTML=`<button class="panel main" data-m="lern"><b>Lernmodus</b><p>${left?`Ansehen, erkennen, schreiben. ${Math.min(LMN,left)} neue Wörter pro Runde, noch ${left} offen.`:"Alle Wörter gelernt. Hier kannst du sie noch einmal festigen."}</p></button>
+  $("uModes").innerHTML=`<button class="panel main" data-m="lern"><b>Lernmodus</b><p>${left?`${u.mode==="notfall"?"Überlegen, erkennen, aus dem Kopf wissen.":"Überlegen, erkennen, schreiben."} ${Math.min(lmn(u),left)} neue Wörter pro Runde, noch ${left} offen.`:"Alle Wörter gelernt. Hier kannst du sie noch einmal festigen."}</p></button>
     <button class="panel" data-m="karten"${cards?"":" disabled"}><b>Karteikarten</b><p>${cards?`${due} fällig, ${Math.min(fresh,S.settings.newPer)} neu`:"Gerade ist nichts fällig"}</p></button>
     <button class="panel" data-m="blitz"><b>Blitzrunde</b><p>60 Sekunden gegen die Uhr</p></button>`;
-  const M={lern:()=>startLern(key),karten:()=>{pickWords(u);startSession()},blitz:()=>{pickWords(u);startBlitz()}};
+  if(u.mode==="notfall"){const d=notDue(u).length;$("uModes").children[1].outerHTML=`<button class="panel" data-m="faellig"${d?"":" disabled"}><b>Wiederholen</b><p>${d?`${d} heute fällig`:"Heute ist nichts fällig"}</p></button>`;
+    $("uModes").children[2].outerHTML=`<button class="panel" data-m="test"><b>Testlauf</b><p>20 Wörter schreiben, mit Ergebnis</p></button>`}
+  const M={faellig:()=>startSession(notDue(u)),test:()=>startTest(u),lern:()=>startLern(key),karten:()=>{pickWords(u);startSession()},blitz:()=>{pickWords(u);startBlitz()}};
   $("uModes").querySelectorAll("button").forEach(b=>b.onclick=()=>M[b.dataset.m]());
-  const list=$("uList"),hide=()=>{list.classList.toggle("hide",UHIDE);$("uHide").textContent=UHIDE?"Deutsch einblenden":"Deutsch verdecken"};
-  list.innerHTML=u.words.map(w=>wordLi(w)).join("");hide();
-  list.querySelectorAll("li").forEach(li=>li.onclick=()=>{if(UHIDE)li.classList.toggle("open")});
-  $("uHide").onclick=()=>{UHIDE=!UHIDE;list.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));hide()};
+  const list=$("uList"),hide=()=>{const on=S.uhide!==false;list.classList.toggle("hide",on);$("uHide").textContent=on?"Deutsch einblenden":"Deutsch verdecken"};
+  list.innerHTML=(u.groups||[["",u.words]]).map(([t,ws])=>(t?`<li class="ulh">${t}</li>`:"")+ws.map(w=>wordLi(w)).join("")).join("");hide();
+  list.querySelectorAll("li").forEach(li=>li.onclick=()=>{if(S.uhide!==false)li.classList.toggle("open")});
+  $("uHide").onclick=()=>{S.uhide=S.uhide===false;save();list.querySelectorAll(".open").forEach(x=>x.classList.remove("open"));hide()};
   const same=UNITS.filter(x=>x.mode===u.mode),i=same.indexOf(u),rn=(x,l,c)=>x?`<button class="rn${c}" data-u="${x.key}"><small>${l}</small><span>${esc(x.t)}${x.mode==="caesar"?" · "+esc(x.s):""}</span></button>`:"<span></span>";
   $("uNav").innerHTML=rn(same[i-1],"Zurück","")+rn(same[i+1],"Weiter"," nx");
   $("uNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openUnit(b.dataset.u))}
 $("uBack").onclick=()=>caeSub("vok");
 
-/* Lernmodus: sechs Wörter erst ansehen, dann unter vier Antworten erkennen, dann selbst schreiben.
+/* Lernmodus: erst selbst überlegen und dann aufdecken, dann unter vier Antworten erkennen, dann schreiben.
+   Im Notfallmodus entfällt das Schreiben, dafür wird jedes Wort noch einmal aus dem Kopf abgefragt.
    Wer ein Wort schafft, findet es ab morgen bei den fälligen Karteikarten wieder. */
-const LMN=6;
+const lmn=u=>u.mode==="notfall"?8:6;
 let LM=null;
+function lmOpen(u,words,q,test){LM={u,words,q,test:!!test,done:0,err:{},skip:new Set()};show("lern");markTab("cae");lmNext()}
 function startLern(key){const u=unit(key),open=u.words.filter(w=>!known(w)),due=u.words.filter(w=>known(w)&&S.cards[w.id].due<=eod());
-  const words=open.length?open.slice(0,LMN):shuffle([...(due.length?due:u.words)]).slice(0,LMN),t=k=>words.map(w=>({w,k}));
-  LM={u,words,q:[...(open.length?t("see"):[]),...shuffle(t("pick")),...shuffle(t("write"))],done:0,err:{},skip:new Set()};
-  show("lern");markTab("cae");lmNext()}
+  const words=open.length?open.slice(0,lmn(u)):shuffle([...(due.length?due:u.words)]).slice(0,lmn(u)),t=k=>words.map(w=>({w,k}));
+  lmOpen(u,words,[...(open.length?t("see"):[]),...shuffle(t("pick")),...shuffle(t(u.mode==="notfall"?"flip":"write"))])}
+// Testlauf: 20 Wörter schreiben, jedes nur einmal. Was falsch ist, gilt danach wieder als offen.
+function startTest(u){const words=shuffle([...u.words]).slice(0,20);lmOpen(u,words,words.map(w=>({w,k:"write"})),true)}
+// Karte mit verdeckter Lösung. Erst nach dem Aufdecken erscheinen die Bewertungsknöpfe.
+function lmCard(w,label,btns){
+  $("lmBody").innerHTML=`<p class="lmk">${label}</p><div class="card lmsee" id="lmCard"><div class="meta">${esc(wordSrc(w))}</div><div class="front">${esc(w.la)}</div><div class="forms">${esc(w.f)}</div><div id="lmSol"></div></div>
+    <div class="row c" id="lmBtns"><button class="pill primary" id="lmShow">Lösung zeigen</button></div>`;
+  let open=false;const rev=()=>{if(open)return;open=true;
+    $("lmSol").innerHTML=`<div class="ans">${esc(w.de)}</div>${w.h?`<div class="extra">${esc(w.h)}</div>`:""}`;
+    $("lmBtns").innerHTML=btns.map(([t,c],i)=>`<button class="pill ${c}" data-i="${i}">${t}</button>`).join("");
+    $("lmBtns").querySelectorAll("button").forEach(b=>b.onclick=()=>btns[+b.dataset.i][2]());$("lmBtns").querySelector(".primary").focus({preventScroll:true})};
+  $("lmShow").onclick=$("lmCard").onclick=rev;$("lmShow").focus({preventScroll:true})}
 function lmNext(){if(!LM)return;const it=LM.q[0];if(!it)return lmEnd();
   const w=it.w,box=$("lmBody"),head=`<div class="lmw"><b>${esc(w.la)}</b><span>${esc(w.f)}</span></div>`;
-  $("lmCount").textContent=LM.u.t;$("lmBar").style.width=Math.round(LM.done/(LM.done+LM.q.length)*100)+"%";
-  if(it.k==="see"){
-    box.innerHTML=`<p class="lmk">Neues Wort: einprägen</p><div class="card lmsee"><div class="meta">${esc(wordSrc(w))}</div><div class="front">${esc(w.la)}</div><div class="forms">${esc(w.f)}</div><div class="ans">${esc(w.de)}</div>${w.h?`<div class="extra">${esc(w.h)}</div>`:""}</div>
-      <div class="row c"><button class="pill secondary" id="lmKnow">Kenne ich schon</button><button class="pill primary" id="lmGo">Weiter</button></div>`;
-    $("lmGo").onclick=()=>lmStep(true);$("lmGo").focus({preventScroll:true});
-    $("lmKnow").onclick=()=>{LM.skip.add(w.id);S.cards[w.id]=sched(S.cards[w.id],4,Date.now());lmLog();LM.q=LM.q.filter(x=>x.w!==w);lmNext()}}
+  $("lmCount").textContent=LM.test?`Testlauf · ${LM.words.length-LM.q.length+1} von ${LM.words.length}`:LM.u.t;$("lmBar").style.width=Math.round((LM.test?LM.words.length-LM.q.length:LM.done)/(LM.test?LM.words.length:LM.done+LM.q.length)*100)+"%";
+  if(it.k==="see")lmCard(w,"Neues Wort: Überleg kurz, was es heißt",[
+    ["Wusste ich schon","secondary",()=>{LM.skip.add(w.id);S.cards[w.id]=sched(S.cards[w.id],4,Date.now());lmLog();LM.q=LM.q.filter(x=>x.w!==w);lmNext()}],
+    ["Weiter lernen","primary",()=>lmStep(true)]]);
+  else if(it.k==="flip")lmCard(w,"Weißt du es noch?",[["Nicht gewusst","secondary",()=>lmStep(false)],["Gewusst","primary",()=>lmStep(true)]]);
   else if(it.k==="pick"){
     const own=new Set(wordCands(w)),fits=x=>x.id!==w.id&&!wordCands(x).some(c=>own.has(c)),opts=[w];
     for(const pool of [LM.u.words.filter(x=>x.p===w.p),LM.u.words,BWORDS.filter(x=>x.p===w.p),BWORDS])for(const x of shuffle(pool.filter(fits)))if(opts.length<4&&!opts.some(o=>o.id===x.id||o.de===x.de))opts.push(x);
@@ -1762,17 +1803,25 @@ function lmFb(html,ok,appeal){$("lmFb").innerHTML=`<div class="expl">${html}</di
   $("lmGo").onclick=()=>lmStep(ok);$("lmGo").focus({preventScroll:true});const a=$("lmOk");if(a)a.onclick=()=>lmStep(true)}
 function lmLog(){S.log[today()]=(S.log[today()]||0)+1;save()}
 function lmStep(ok){const it=LM.q.shift(),id=it.w.id;
-  if(!ok){LM.err[id]=(LM.err[id]||0)+1;const fw=LM.q.findIndex(x=>x.k==="write"),max=it.k==="pick"&&fw>=0?fw:LM.q.length;LM.q.splice(Math.min(3,max),0,it)}
-  else{LM.done++;if(it.k==="write"){const c=S.cards[id],now=Date.now();
+  if(!ok&&LM.test){LM.err[id]=1;S.cards[id]=sched(S.cards[id],1,Date.now());lmLog()}
+  else if(!ok){LM.err[id]=(LM.err[id]||0)+1;const fw=LM.q.findIndex(x=>x.k!=="see"&&x.k!=="pick"),max=it.k==="pick"&&fw>=0?fw:LM.q.length;LM.q.splice(Math.min(3,max),0,it)}
+  else{LM.done++;if(it.k==="write"||it.k==="flip"){const c=S.cards[id],now=Date.now();
     if(!c||c.ivl===0){let x=sched(c,3,now);if(x.ivl===0)x=sched(x,3,now);S.cards[id]=x}else if(c.due<=eod())S.cards[id]=sched(c,LM.err[id]?2:3,now);
     lmLog()}}
   lmNext()}
-function lmEnd(){const u=LM.u,left=u.words.filter(w=>!known(w)).length,all=!left,e=LM.err,ws=LM.words,skip=LM.skip;LM=null;$("lmBar").style.width="100%";$("lmCount").textContent=u.t;
-  $("lmBody").innerHTML=`<div class="center" style="padding-top:5vh"><h2 class="h2">${all?"Paket geschafft.":"Runde geschafft."}</h2><p class="lead" style="margin:14px auto 24px">${all?`Alle ${u.words.length} Wörter sind gelernt.`:`Noch ${left} ${left===1?"Wort":"Wörter"} in diesem Paket.`} Fällige Wörter wiederholst du mit den Karteikarten.</p>
-    <div class="row c">${all?"":`<button class="pill primary" id="lmMore">Nächste ${Math.min(LMN,left)===1?"Runde":Math.min(LMN,left)+" Wörter"}</button>`}<button class="pill ${all?"primary":"secondary"}" id="lmUnit">Zur Wortliste</button></div></div>
-    <ul class="lmres">${ws.map(w=>`<li><span><span class="l">${esc(w.la)}</span><span class="d">${esc(w.de)}</span></span><span class="x${e[w.id]?"":" ok"}">${skip.has(w.id)?"schon gekonnt":e[w.id]?`${e[w.id]}× falsch`:"sofort richtig"}</span></li>`).join("")}</ul>`;
+function lmRes(ws,e,skip){return `<ul class="lmres">${ws.map(w=>`<li><span><span class="l">${esc(w.la)}</span><span class="d">${esc(w.de)}</span></span><span class="x${e[w.id]?"":" ok"}">${skip.has(w.id)?"schon gekonnt":e[w.id]?`${e[w.id]}× falsch`:"sofort richtig"}</span></li>`).join("")}</ul>`}
+const lmBack=u=>UNITS.includes(u)?openUnit(u.key):caeSub("vok");
+function testEnd(){const {u,words,err,skip}=LM,n=words.length,ok=n-Object.keys(err).length;LM=null;$("lmBar").style.width="100%";$("lmCount").textContent="Testlauf";
+  $("lmBody").innerHTML=`<div class="center" style="padding-top:5vh"><h2 class="h2">${ok} von ${n} richtig.</h2><p class="lead" style="margin:14px auto 24px">${ok===n?"Alles gewusst.":"Die falschen Wörter stehen oben in der Liste und kommen beim Lernen wieder dran."}</p>
+    <div class="row c"><button class="pill secondary" id="lmMore">Neuer Testlauf</button><button class="pill primary" id="lmUnit">Zurück</button></div></div>${lmRes([...words].sort((a,b)=>(err[b.id]||0)-(err[a.id]||0)),err,skip)}`;
+  $("lmMore").onclick=()=>startTest(u);$("lmUnit").onclick=()=>lmBack(u);if(ok===n)setTimeout(confetti,250)}
+function lmEnd(){if(LM.test)return testEnd();const u=LM.u,left=u.words.filter(w=>!known(w)).length,all=!left,not=u.mode==="notfall",nx=all&&not&&NOT.find(x=>nKnown(x.words)<x.words.length),e=LM.err,ws=LM.words,skip=LM.skip;LM=null;$("lmBar").style.width="100%";$("lmCount").textContent=u.t;
+  $("lmBody").innerHTML=`<div class="center" style="padding-top:5vh"><h2 class="h2">${all?(not?`${esc(u.t)} geschafft.`:"Paket geschafft."):"Runde geschafft."}</h2><p class="lead" style="margin:14px auto 24px">${all?`Alle ${u.words.length} Wörter sind gelernt.`:`Noch ${left} ${left===1?"Wort":"Wörter"} ${not?"auf dieser Stufe":"in diesem Paket"}.`} Fällige Wörter wiederholst du mit den Karteikarten.</p>
+    <div class="row c">${all?"":`<button class="pill primary" id="lmMore">Nächste ${Math.min(lmn(u),left)===1?"Runde":Math.min(lmn(u),left)+" Wörter"}</button>`}${nx?`<button class="pill primary" id="lmNx">Weiter mit ${esc(nx.t)}</button>`:""}<button class="pill ${all&&!nx?"primary":"secondary"}" id="lmUnit">Zur Wortliste</button></div></div>
+    ${lmRes(ws,e,skip)}`;
+  if(nx)$("lmNx").onclick=()=>startLern(nx.key);
   const m=$("lmMore");if(m){m.onclick=()=>startLern(u.key);m.focus({preventScroll:true})}$("lmUnit").onclick=()=>openUnit(u.key);if(all)setTimeout(confetti,250)}
-function lmQuit(){const u=LM&&LM.u;LM=null;if(u)openUnit(u.key);else caeSub("vok")}
+function lmQuit(){const u=LM&&LM.u;LM=null;if(u)lmBack(u);else caeSub("vok")}
 $("lmQuit").onclick=lmQuit;
 
 const CGRAM=[

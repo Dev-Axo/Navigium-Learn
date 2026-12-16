@@ -703,3 +703,21 @@ nē … quidem||nicht einmal|das betonte Wort steht dazwischen
 etiam||auch, sogar; noch|
 `}
 ];
+
+/**
+ * Notfallmodus: 120 Wörter aus dem Grundwortschatz, nach Wichtigkeit in drei
+ * Stufen. Maßstab ist, wie oft ein Wort in den Caesar-Kapiteln der App steht,
+ * ergänzt um typische Caesar-Wörter, die in den Auszügen seltener sind.
+ * Die Wörter müssen genau so geschrieben sein wie oben.
+ */
+const CNOTFALL=[
+{id:"not1",t:"Stufe 1",s:"Muss sitzen",
+ basis:"et, atque / ac, neque / nec, sed, in, ad, ā / ab, ē / ex, cum (Präposition), cum (Konjunktion), ut, quod, sī, quī, is, hic, esse, posse, omnis, magnus",
+ caesar:"bellum, hostis, exercitus, legiō, mīles, castra, proelium, cīvitās, fīnis, rēs, homō, causa, flūmen, locus, pars, īnferre, cōnstituere, proficīscī, cōpia, iter"},
+{id:"not2",t:"Stufe 2",s:"Kommt ständig vor",
+ basis:"aut, dē, nē, nōn, inter, per, autem, enim, nam, itaque, ille, ipse, īdem, suus, reliquus, habēre, facere, dīcere, velle, quam",
+ caesar:"populus, imperium, rēgnum, prīnceps, virtūs, genus, numerus, multitūdō, ager, nāvis, eques, equitātus, lēgātus, impetus, gerere, cōnsistere, persuādēre, arbitrārī, iubēre, mittere"},
+{id:"not3",t:"Stufe 3",s:"Wenn noch Zeit ist",
+ basis:"prō, propter, apud, ob, trāns, tamen, etiam, nisi, ubi, undique, ferē, fierī, vidērī, alius, alter, tōtus, nūllus, quisque, summus, multī",
+ caesar:"cōgere, contendere, obtinēre, continēre, pertinēre, prohibēre, cōnficere, praeesse, praestāre, potīrī, cōnārī, exīstimāre, cōgnōscere, occupāre, ūtī, studēre, auctōritās, iniūria, cōnsilium, obsidēs"}
+];

@@ -22,7 +22,8 @@ keine externen Abhängigkeiten zur Laufzeit.
 **Caesar**
 - 14 Kapitel aus De bello Gallico mit Übersetzung, Aufbau, Stilmitteln und Klausurfragen
 - Grundwortschatz: 647 häufige Wörter des Bellum Gallicum in 23 Themenpaketen, dazu der Wortschatz jedes Kapitels
-- Lernmodus in Sechserrunden: ansehen, erkennen, schreiben
+- Lernmodus in Sechserrunden: überlegen und aufdecken, erkennen, schreiben
+- Notfallmodus vor der Arbeit: 120 wichtige Wörter in drei Stufen, dazu ein Testlauf
 - Grammatikseiten und Aufgaben direkt an Caesars Sätzen
 - Lernplan, der die offenen Schritte bis zur Klassenarbeit verteilt
 

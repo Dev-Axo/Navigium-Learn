@@ -1,5 +1,11 @@
 # Änderungen
 
+## 1.7.0
+
+- Notfallmodus unter Caesar, Vokabeln: 120 wichtige Basis- und Caesar-Wörter in drei Stufen, mit schnellen Achterrunden und Testlauf
+- Behoben: Der Lernmodus zeigte bei neuen Wörtern sofort die Lösung. Jetzt überlegst du erst und deckst sie dann auf
+- In den Caesar-Wortlisten ist das Deutsche anfangs verdeckt; antippen zeigt ein Wort, der Knopf alle
+
 ## 1.6.0
 
 **Caesar-Bereich**

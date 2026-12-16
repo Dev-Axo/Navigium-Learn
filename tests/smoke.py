@@ -76,6 +76,11 @@ const seen=new Set();
 for(const k of K)for(const l of k.w.trim().split('\n')){const c=l.split('|');
   if(c.length!==4||!c[0]||!c[2])bad.push('Grundwortschatz '+k.id+': Zeile "'+l+'"');
   if(seen.has(c[0]))bad.push('Grundwortschatz doppelt: '+c[0]);seen.add(c[0])}
+// Notfallmodus: 3 x (20 + 20) Wörter, alle im Grundwortschatz, keines doppelt
+const N=new Function(fs.readFileSync('src/data/caesar-basis.js','utf8')+';return CNOTFALL')(),nw=N.flatMap(n=>[n.basis,n.caesar].map(x=>x.split(', ')));
+if(nw.length!==6||nw.some(x=>x.length!==20))bad.push('Notfallmodus: nicht 20 Wörter pro Gruppe: '+nw.map(x=>x.length));
+for(const x of nw.flat())if(!seen.has(x))bad.push('Notfallwort fehlt im Grundwortschatz: '+x);
+if(new Set(nw.flat()).size!==nw.flat().length)bad.push('Notfallwort doppelt');
 if(new Set(K.map(k=>k.id)).size!==K.length)bad.push('doppelte Paket-ID');
 let ex=0;
 for(const pg of W){
@@ -121,7 +126,12 @@ with sync_playwright() as p:
         if pg.eval_on_selector_all(sel, "e=>e.length") == 0: fail(f"Caesar {sub}: {sel} leer")
     pg.evaluate("startLern('heer')")
     if not pg.inner_text("#lmBody .front").strip(): fail("Lernmodus ohne Inhalt")
+    if pg.locator("#lmBody .ans").count(): fail("Lernmodus zeigt die Lösung sofort")
+    pg.click("#lmShow")
+    if not pg.inner_text("#lmBody .ans").strip(): fail("Lösung fehlt nach dem Aufdecken")
     pg.click("#lmQuit"); pg.wait_for_timeout(150)
+    pg.evaluate("openUnit('not1')")
+    if pg.eval_on_selector_all("#uList li:not(.ulh)", "e=>e.length") != 40: fail("Notfall Stufe 1 unvollständig")
     # eine Lernrunde
     pg.click('.tabs button[data-tab=vok]'); pg.wait_for_timeout(300)
     pg.eval_on_selector("#heroStart", "e=>e.click()"); pg.wait_for_timeout(400)
