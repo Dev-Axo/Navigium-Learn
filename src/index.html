@@ -1045,6 +1045,11 @@ body.fx #bgfx{opacity:1}
 
   <div id="cs-texte">
     <header class="phead"><div><h1 class="ptitle">Caesar-Texte</h1><p class="plead" id="ctLead"></p></div><div class="row"><button class="pill primary" id="ctGo"></button></div></header>
+    <section aria-labelledby="ctCandTitle">
+      <div class="bookh"><h2 class="h2" id="ctCandTitle">Mögliche Klausurtexte</h2></div>
+      <p class="muted">11 Ausschnitte zum Üben. Die drei Favoriten stehen zuerst. Die Auswahl ist keine sichere Vorhersage.</p>
+      <div class="fablist" id="ctCandidates"></div>
+    </section>
     <div id="ctList"></div>
   </div>
 
@@ -1071,6 +1076,7 @@ body.fx #bgfx{opacity:1}
       <div class="eyebrow">Caesar-Lernplan</div>
       <h1 class="ptitle" id="caeT">De bello Gallico</h1>
       <p class="plead" id="caeLead"></p>
+      <button class="pill secondary" id="caeCandidatesGo">Mögliche Klausurtexte</button>
       <div class="cprog"><div class="cbar"><i id="caeBar"></i></div><span id="caeProgT"></span></div>
       <div class="cnext" id="caeNextBox"></div>
     </div>
@@ -1176,7 +1182,7 @@ body.fx #bgfx{opacity:1}
   <div class="rhead"><div class="ref" id="rRef"></div><div class="la" id="rLa"></div><div class="de" id="rDe"></div></div>
   <div class="seg rtabs" id="rTabs"><button data-r="text">Text</button><button data-r="aufbau">Aufbau</button><button data-r="stil">Stilmittel</button><button data-r="fragen">Fragen</button><button data-r="voc">Vokabeln</button></div>
   <div id="rBody"></div>
-  <div class="row" style="margin-top:32px"><button class="pill primary" id="rGram">Grammatik zu diesem Text</button><button class="pill secondary" id="rVoc">Vokabeln lernen</button><button class="pill secondary" id="rExam">Als Probeklausur</button></div>
+  <div class="row" id="rActions" style="margin-top:32px"><button class="pill primary" id="rGram">Grammatik zu diesem Text</button><button class="pill secondary" id="rVoc">Vokabeln lernen</button><button class="pill secondary" id="rExam">Als Probeklausur</button></div>
   <div id="rPlan"></div>
   <div class="rnav" id="rNav"></div>
 </div></main>
@@ -1280,7 +1286,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const strip=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const TEXTS=CAESAR.concat(FABLES);
+const TEXTS=CAESAR.concat(FABLES,CAESAR_CANDIDATES);
 const FAB=Object.fromEntries(TEXTS.map(f=>[f.id,f]));
 const isC=f=>!!f&&f.id[0]==="c";
 const UNIT=f=>isC(f)?"Satz":"V.";
@@ -1539,14 +1545,15 @@ function openFable(id,from){RF=FAB[id];RT="text";RFROM=from||"plan";show("read")
   $("rRef").textContent=c?`Caesar, De bello Gallico ${RF.ref} · ${RF.type}`:`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;
   $("rBack").textContent=c?(RFROM==="texte"?"← Alle Caesar-Texte":`← BG ${RF.ref} im Lernplan`):"← Alle Fabeln";
   if(c){S.read[RF.id]=S.read[RF.id]||today();save()}
-  const list=c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
+  $("rTabs").classList.toggle("hidden",!!RF.candidate);$("rActions").classList.toggle("hidden",!!RF.candidate);
+  const list=RF.candidate?CAESAR_CANDIDATES:c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
   $("rNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Zurück</small><span>${esc(c?pv.ref+" · "+pv.de:pv.la)}</span></button>`:"<span></span>"}${nx?`<button class="rn nx" data-f="${nx.id}"><small>Weiter</small><span>${esc(c?nx.ref+" · "+nx.de:nx.la)}</span></button>`:""}`;
   $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f,RFROM));
   renderReader()}
 $("rBack").onclick=()=>!isC(RF)?tab("fab"):RFROM==="texte"?caeSub("texte"):openChapter(RF.id);
 function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.r===RT));let h="";
   const c=isC(f),un=c?"Satz":"Vers";
-  if(RT==="text"){h=`<div class="toolbar"><span>Tippe auf ein Wort für die Vokabelhilfe, auf die ${un}nummer für die Übersetzung</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}
+  if(RT==="text"){h=`<div class="toolbar"><span>${f.candidate?"Übersetze den Ausschnitt zuerst selbst.":"Tippe auf ein Wort für die Vokabelhilfe, auf die "+un+"nummer für die Übersetzung"}</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol>${f.candidate?"":`<div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}`}
   if(RT==="aufbau")h=`<div class="tbl">${f.aufbau.map(a=>`<div class="it"><div class="k">${esc(a[0])}<small>${c?"Satz":"V."} ${a[1]}</small></div><div><p style="margin:0">${esc(a[2])}</p></div></div>`).join("")}</div><div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`;
   if(RT==="stil")h=`<div class="tbl">${f.stil.map(a=>`<div class="it"><div class="k">${esc(a[0])}</div><div><div class="src">${esc(a[1])}</div><p>${esc(a[2])}</p></div></div>`).join("")}</div><p class="muted" style="font-size:13px;margin-top:16px">Klausur-Tipp: Stilmittel immer mit Fachbegriff, Textstelle und Wirkung nennen</p><button class="ghost wlink" data-wiki="${c&&GWISSEN.some(p=>p.id==="caesar-stil")?"caesar-stil":"stil"}">${c?"Caesars Stil und Absicht":"Alle Stilmittel mit Eselsbrücken"}</button>`;
   if(RT==="fragen")h=f.fragen.map((q,i)=>`<div class="qa"><div class="q">${i+1}. ${esc(q[0])}</div><button class="pill secondary" data-qa="${i}" style="padding:9px 16px;font-size:13.5px">Musterlösung zeigen</button><div class="a hidden" id="qa${i}">${esc(q[1])}</div></div>`).join("");
@@ -1687,7 +1694,14 @@ function renderCae(){const k=csub();CSUBS.forEach(x=>$("cs-"+x).classList.toggle
   ({texte:renderCTexte,vok:renderCVok,gram:renderCGram,plan:renderCPlan})[k]()}
 
 function chapterQuiz(id,back){PLAN={cid:id,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===id)).map(normG),"gram",back)}
+$("caeCandidatesGo").onclick=()=>caeSub("texte");
 function renderCTexte(){
+  const candidates=$("ctCandidates");
+  candidates.innerHTML=CAESAR_CANDIDATES.map(f=>`<button class="fab" data-read="${f.id}">
+    <span class="cand${f.candidate==="Favorit"?" top":""}">${esc(f.candidate)}</span>
+    <span class="ref">BG ${esc(f.ref)} · ${fwords(f)} Wörter</span><span class="de">${esc(f.de)}</span>
+  </button>`).join("");
+  candidates.querySelectorAll("[data-read]").forEach(b=>b.onclick=()=>openFable(b.dataset.read,"texte"));
   const nx=CAESAR.find(c=>!S.read[c.id]),n=CAESAR.filter(c=>S.read[c.id]).length;
   $("ctLead").textContent=`${CAESAR.length} Kapitel aus De bello Gallico mit Übersetzung Satz für Satz, Aufbau, Stilmitteln und Klausurfragen. ${n?`${n} davon hast du schon geöffnet.`:"Tippe beim Lesen auf ein Wort, dann siehst du seine Bedeutung."}`;
   $("ctGo").textContent=nx?`${n?"Weiterlesen":"Anfangen"}: BG ${nx.ref}`:"Von vorn lesen";$("ctGo").onclick=()=>openFable((nx||CAESAR[0]).id,"texte");
@@ -1838,7 +1852,7 @@ function renderCGram(){
     CGRAM.map(([h,sub,l])=>`<div class="bookh"><h2 class="h2">${h}</h2><span class="muted">${sub}</span></div><div class="cvp">${l.map(id=>GWISSEN.find(p=>p.id===id)).filter(Boolean).map(p=>`<button class="chip" data-w="${p.id}"><span class="num">${esc(p.t)}</span><span class="sub">${esc(p.sub)}</span></button>`).join("")}</div>`).join("");
   $("cgList").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>quiz(topics.find(x=>x[0]===b.dataset.t)[1]));
   $("cgList").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>openWiki(b.dataset.w,"cae"))}
-function renderPlanBar(){const box=$("rPlan");if(!box)return;if(!isC(RF)||RT==="voc"){box.innerHTML="";return}
+function renderPlanBar(){const box=$("rPlan");if(!box)return;if(!isC(RF)||RF.candidate||RT==="voc"){box.innerHTML="";return}
   const id=RF.id,k=RT==="text"?"read":"inter",s=CSTEPS.find(x=>x.k===k),d=stepDone(id,k);
   box.innerHTML=`<div class="rplan${d?" done":""}"><span class="cnum">${d?CHECK:cSteps(id).indexOf(s)+1}</span><div><b>${d?"Erledigt: ":"Lernplan: "}${s.t}</b><small>${d?"Weiter geht es im Kapitel mit dem nächsten Schritt":k==="read"?"Fertig übersetzt und mit der Übersetzung verglichen? Dann abhaken":"Aufbau, Stilmittel und Fragen durchgegangen? Dann abhaken"}</small></div><button class="pill ${d?"secondary":"primary"}" id="rPlanBtn">${d?"Zum Kapitel":"Abhaken"}</button></div>`;
   $("rPlanBtn").onclick=()=>{if(!d){cp(id)[k]=1;save()}openChapter(id)}}
