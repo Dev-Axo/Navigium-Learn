@@ -889,6 +889,17 @@ body.fx #bgfx{opacity:1}
 .ul.hide li{cursor:pointer}
 .ul.hide li.open .d,.ul.hide li.open .h{visibility:visible}
 .ul .ulh{grid-column:1/-1;font-weight:600;font-size:17px;padding-top:24px;cursor:default}
+.em-entry{display:flex;justify-content:flex-end;margin:12px 0}
+.em-mode .phead{margin-bottom:16px}
+.em-mode .em-section{margin:28px 0}
+.em-mode .em-section .panel,.em-mode .fablist{margin:10px 0}
+.em-mode .em-route :last-child{margin-bottom:0}
+.em-mode details summary{cursor:pointer;font-weight:600}
+.em-mode .em-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.em-mode .em-grid .panel{margin:0;display:flex;flex-direction:column;align-items:flex-start}
+.em-mode .em-grid .panel h3{margin:0}
+.em-mode .em-grid .panel p{flex:1}
+@media(max-width:620px){.em-mode .em-grid{grid-template-columns:1fr}}
 .cvnot{margin-bottom:12px;box-shadow:0 0 0 2px var(--gold)}
 .nt-h{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 .nt-h>div:first-child{flex:1 1 320px}
@@ -1042,6 +1053,68 @@ body.fx #bgfx{opacity:1}
 <!-- CAESAR -->
 <main id="v-cae" class="view hidden"><div class="wrap">
   <div class="seg cseg" role="group" aria-label="Caesar-Bereiche"><button data-csub="texte">Texte</button><button data-csub="vok">Vokabeln</button><button data-csub="gram">Grammatik</button><button data-csub="plan">Lernplan</button></div>
+
+  <div id="caeEmergencyBar" class="em-entry"><button class="pill secondary" id="caeEmergencyGo">Klausur-Notfallmodus · 30 Min.</button></div>
+  <div id="cs-notfall" class="hidden em-mode">
+    <header class="phead">
+      <div><div class="eyebrow">Caesar · Klausurvorbereitung</div><h1 class="ptitle">Klausur-Notfallmodus</h1>
+      <p class="plead">Wiederhole, was du beim nächsten Satz sofort anwenden kannst. Nimm dir einen Text wirklich vor, statt alle nur durchzulesen.</p></div>
+      <div class="row"><button class="pill primary" id="emCheck">6 Aufgaben · Kurztest</button></div>
+    </header>
+    <div class="panel em-route"><b>Deine 30-Minuten-Runde</b><p><strong>5 Min.</strong> Endungen · <strong>8 Min.</strong> Satzebenen und Konstruktionen · <strong>12 Min.</strong> einen Ausschnitt bearbeiten · <strong>5 Min.</strong> Vokabeln.</p><p><b>Nur 10 Minuten?</b> Gliedere den langen Satz aus BG 1,5 und korrigiere danach genau die zwei Stellen, an denen du hängen geblieben bist.</p></div>
+    <section class="em-section" aria-labelledby="emEnds">
+      <h2 class="h3" id="emEnds">1. Endungen erkennen</h2>
+      <p class="muted">Sag die Reihen einmal aus dem Kopf auf, dann klapp sie auf.</p>
+      <details class="panel"><summary>Verbendungen · Wer handelt?</summary>
+        <ul><li><b>Aktiv:</b> -o/-m, -s, -t, -mus, -tis, -nt. <i lang="la">mittunt</i> = sie schicken.</li>
+        <li><b>Passiv:</b> -r, -ris/-re, -tur, -mur, -mini, -ntur. <i lang="la">renuntiatur</i> = es wird gemeldet. Deponentien sehen passiv aus, werden aber aktiv übersetzt: <i lang="la">conantur</i> = sie versuchen.</li>
+        <li><b>Perfekt Aktiv:</b> -i, -isti, -it, -imus, -istis, -erunt/-ere. <i lang="la">miserunt</i> = sie schickten / haben geschickt. Stamm und Kontext mitprüfen; einzelne Endungen sind mehrdeutig.</li></ul>
+      </details>
+      <details class="panel"><summary>Tempus und Konjunktiv · Was fällt auf?</summary>
+        <ul><li><b>-ba-</b> zeigt häufig Imperfekt (<i lang="la">habebant</i>), <b>-era-</b> nach dem Perfektstamm Plusquamperfekt (<i lang="la">constituerant</i>).</li>
+        <li><b>Konjunktiv Imperfekt Aktiv:</b> Oft sieht die Form wie Infinitiv + Personalendung aus (<i lang="la">posse</i> → <i lang="la">posset</i>).</li>
+        <li><b>Konjunktiv Plusquamperfekt Aktiv:</b> <i lang="la">perfēcisse</i> → <i lang="la">perfēcisset</i>. Prüfe den Einleiter: Ein Konjunktiv im lateinischen Nebensatz wird im Deutschen nicht automatisch zum Konjunktiv.</li></ul>
+      </details>
+      <details class="panel"><summary>Kasusendungen · a-, o- und 3. Deklination</summary>
+        <p>Kurzauswahl in der Reihenfolge <b>Genitiv / Dativ / Akkusativ / Ablativ</b>. Die o-Reihe zeigt hier maskuline Formen.</p>
+        <div class="tscroll"><table class="gt"><thead><tr><th>Reihe</th><th>Singular</th><th>Plural</th></tr></thead><tbody>
+        <tr><th scope="row">a</th><td>-ae / -ae / -am / -ā</td><td>-arum / -is / -as / -is</td></tr>
+        <tr><th scope="row">o, maskulin</th><td>-i / -o / -um / -o</td><td>-orum / -is / -os / -is</td></tr>
+        <tr><th scope="row">3., m./f., Grundmuster</th><td>-is / -i / -em / -e</td><td>-um oder -ium / -ibus / -es / -ibus</td></tr></tbody></table></div>
+        <p><b>Neutrum:</b> Nominativ = Akkusativ. Im Plural oft -a, bei Neutra der i-Deklination -ia. <b>Falle:</b> Eine Endung kann zu mehreren Kasus passen. Prüfe Präposition, Bezugswort und Aufgabe im Satz.</p>
+      </details>
+      <div class="row"><button class="pill secondary" data-em-w="formen">Verbformen</button><button class="pill secondary" data-em-w="deklinationen">Alle Deklinationen</button></div>
+    </section>
+    <section class="em-section" aria-labelledby="emDecode">
+      <h2 class="h3" id="emDecode">2. Einen langen Satz dekodieren</h2>
+      <div class="panel em-route"><ol class="steps">
+        <li><b>Überblick:</b> Wer handelt? Markiere Konnektoren und Rückverweise auch über die Satzgrenze hinweg.</li>
+        <li><b>Finite Verben finden:</b> Klammer mehrteilige Formen zusammen, z. B. <i lang="la">arbitrati sunt</i>. Unterstreiche den Hauptsatzkern.</li>
+        <li><b>Satzebenen einrücken:</b> Hauptsatz = 0; direkter Nebensatz = 1; Nebensatz davon = 2 usw. Prüfe bei Relativsätzen, in welchem Satz ihr Bezugswort steht. Nach einem Einschub zurückrücken.</li>
+        <li><b>Konstruktionen markieren:</b> AcI, PC und Abl. abs. ihrem Trägersatz zuordnen. Dann erst eine deutsche Rohübersetzung bauen und auf Sinn prüfen.</li></ol>
+      <button class="pill primary" data-em-w="transphrastisch">Satzebenen an deinem Caesar-Text üben</button></div>
+    </section>
+    <section class="em-section" aria-labelledby="emGram">
+      <h2 class="h3" id="emGram">3. Grammatik, die beim Übersetzen hilft</h2>
+      <div class="em-grid">
+        <article class="panel"><h3>AcI</h3><p>Akkusativ + Infinitiv, etwa nach Verben des Sagens, Denkens oder Wahrnehmens. <i lang="la">se paratos esse</i> → „dass sie bereit seien“. Präsensinfinitiv = gleichzeitig, Perfektinfinitiv = vorzeitig, Futurinfinitiv = nachzeitig zum übergeordneten Verb.</p><button class="pill secondary" data-em-w="aci">AcI nachschlagen</button></article>
+        <article class="panel"><h3>Abl. abs. oder PC?</h3><p><i lang="la">spe sublata</i>: Nomen + Partizip im Ablativ, ohne Satzgliedfunktion außerhalb der Konstruktion → „nachdem die Hoffnung genommen war“. Beim <b>PC</b> hat das Bezugswort eine Funktion im Trägersatz. Prüfe Kasus, Numerus und Genus.</p><div class="row"><button class="pill secondary" data-em-w="ablabs">Abl. abs.</button><button class="pill secondary" data-em-w="pc">PC</button></div></article>
+        <article class="panel"><h3>PPA, PPP, PFA</h3><p><b>PPA:</b> -ns/-nt- → gleichzeitig, aktiv. <b>PPP:</b> z. B. <i lang="la">missus</i> → typischerweise vorzeitig, passiv. <b>PFA:</b> -urus/-ura/-urum → nachzeitig, aktiv. <i lang="la">portaturi erant</i> heißt hier „sie wollten mitnehmen“, kein PPA.</p><button class="pill secondary" data-em-w="part">Partizipien</button></article>
+        <article class="panel"><h3>ut, cum und Relativsätze</h3><p><i lang="la">ut</i> + Konjunktiv kann Zweck („damit“), Folge („sodass“) oder Inhalt („dass“) ausdrücken. <i lang="la">cum</i> kann zeitlich, kausal oder konzessiv sein. Beim Relativpronomen kommen Genus und Numerus vom Bezugswort, der Kasus aus dem Relativsatz.</p><button class="pill secondary" data-em-w="neben">Nebensätze</button></article>
+      </div>
+    </section>
+    <section class="em-section" aria-labelledby="emTexts">
+      <h2 class="h3" id="emTexts">4. Beste Übungstexte</h2>
+      <p class="muted">Die drei Favoriten aus der bisherigen Auswahl plus der Text vom Foto. Keine sichere Vorhersage. Erst gliedern und übersetzen, dann die Lösung öffnen.</p>
+      <div class="fablist" id="emCandidates"></div>
+      <button class="pill secondary" id="emAllTexts">Alle Caesar-Texte</button>
+    </section>
+    <section class="em-section panel" aria-labelledby="emVocTitle">
+      <h2 class="h3" id="emVocTitle">5. Vokabel-Endspurt</h2>
+      <p>Nutze die vorhandenen Notfall-Stufen. Starte mit einer kurzen Runde in Stufe 1, nicht mit der ganzen Liste.</p>
+      <button class="pill primary" id="emVocab">Zum Vokabel-Notfallmodus</button>
+    </section>
+  </div>
 
   <div id="cs-texte">
     <header class="phead"><div><h1 class="ptitle">Caesar-Texte</h1><p class="plead" id="ctLead"></p></div><div class="row"><button class="pill primary" id="ctGo"></button></div></header>
@@ -1543,14 +1616,14 @@ function renderFab(){
 let RF=null,RT="text",RFROM="plan";
 function openFable(id,from){RF=FAB[id];RT="text";RFROM=from||"plan";show("read");const c=isC(RF);if(c)S.csub=RFROM;markTab(c?"cae":"fab");
   $("rRef").textContent=c?`Caesar, De bello Gallico ${RF.ref} · ${RF.type}`:`Phaedrus, Fabeln ${RF.ref} · Lehre als ${RF.type}`;$("rLa").textContent=RF.la;$("rDe").textContent=RF.de;
-  $("rBack").textContent=c?(RFROM==="texte"?"← Alle Caesar-Texte":`← BG ${RF.ref} im Lernplan`):"← Alle Fabeln";
+  $("rBack").textContent=c?(RFROM==="notfall"?"← Klausur-Notfallmodus":RFROM==="texte"?"← Alle Caesar-Texte":`← BG ${RF.ref} im Lernplan`):"← Alle Fabeln";
   if(c){S.read[RF.id]=S.read[RF.id]||today();save()}
   $("rTabs").classList.toggle("hidden",!!RF.candidate);$("rActions").classList.toggle("hidden",!!RF.candidate);
   const list=RF.candidate?CAESAR_CANDIDATES:c?CAESAR:FABLES,i=list.indexOf(RF),pv=list[i-1],nx=list[i+1];
   $("rNav").innerHTML=`${pv?`<button class="rn" data-f="${pv.id}"><small>Zurück</small><span>${esc(c?pv.ref+" · "+pv.de:pv.la)}</span></button>`:"<span></span>"}${nx?`<button class="rn nx" data-f="${nx.id}"><small>Weiter</small><span>${esc(c?nx.ref+" · "+nx.de:nx.la)}</span></button>`:""}`;
   $("rNav").querySelectorAll(".rn").forEach(b=>b.onclick=()=>openFable(b.dataset.f,RFROM));
   renderReader()}
-$("rBack").onclick=()=>!isC(RF)?tab("fab"):RFROM==="texte"?caeSub("texte"):openChapter(RF.id);
+$("rBack").onclick=()=>!isC(RF)?tab("fab"):RFROM==="notfall"||RFROM==="texte"?caeSub(RFROM):openChapter(RF.id);
 function renderReader(){const f=RF;document.querySelectorAll("#rTabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.r===RT));let h="";
   const c=isC(f),un=c?"Satz":"Vers";
   if(RT==="text"){h=`<div class="toolbar"><span>${f.candidate?"Übersetze den Ausschnitt zuerst selbst.":"Tippe auf ein Wort für die Vokabelhilfe, auf die "+un+"nummer für die Übersetzung"}</span><button class="ghost" id="trAll">Übersetzung einblenden</button></div><ol class="verses${c?" prose":""}" id="vs">${f.v.map((v,i)=>`<li><button class="n" data-i="${i}" aria-label="Übersetzung ${un} ${i+1}">${i+1}</button><div class="lat">${tokenize(v[0],f.id)}</div><div class="tr">${esc(v[1])}</div></li>`).join("")}</ol>${f.candidate?"":`<div class="moral${c?" kern":""}">${c?"<small>Kernaussage</small>":""}${esc(f.moral)}</div>`}`}
@@ -1685,13 +1758,29 @@ function openChapter(id,hint){const f=FAB[id];if(!f)return;CCH=id;S.csub="plan";
   $("cchNav").querySelectorAll(".rn").forEach(x=>x.onclick=()=>openChapter(x.dataset.f))}
 $("cchBack").onclick=()=>caeSub("plan");
 /* ---------- Caesar-Bereich: Texte, Vokabeln, Grammatik ---------- */
-const CSUBS=["texte","vok","gram","plan"];
+const CSUBS=["texte","vok","gram","plan","notfall"];
 const csub=()=>CSUBS.includes(S.csub)?S.csub:"texte";
 function markSub(){document.querySelectorAll("[data-csub]").forEach(b=>{const on=TAB==="cae"&&b.dataset.csub===csub();b.setAttribute("aria-current",on);b.setAttribute("aria-selected",on)})}
 function caeSub(k){S.csub=k;save();tab("cae")}
 document.querySelectorAll("[data-csub]").forEach(b=>b.onclick=()=>caeSub(b.dataset.csub));
+$("caeEmergencyGo").onclick=()=>caeSub("notfall");
 function renderCae(){const k=csub();CSUBS.forEach(x=>$("cs-"+x).classList.toggle("hidden",x!==k));
-  ({texte:renderCTexte,vok:renderCVok,gram:renderCGram,plan:renderCPlan})[k]()}
+  $("caeEmergencyBar").classList.toggle("hidden",k==="notfall");
+  ({texte:renderCTexte,vok:renderCVok,gram:renderCGram,plan:renderCPlan,notfall:renderCEmergency})[k]()}
+
+const CRESCUE_CHECK = [{"q":"Was verrät „renuntiatur“ am Satzende?","o":["3. Person Singular Passiv","3. Person Plural Aktiv","Infinitiv Präsens Passiv","2. Person Singular Passiv"],"a":0,"x":"-tur ist die Personalendung der 3. Person Singular Passiv: „es wird gemeldet“.","t":"Formen"},{"q":"Welche Form steckt in „constituerant“?","o":["Imperfekt Aktiv","Plusquamperfekt Aktiv","Futur II Aktiv","Perfekt Passiv"],"a":1,"x":"Der Perfektstamm constitu- plus -erant ergibt das Plusquamperfekt: „sie hatten beschlossen“.","t":"Formen"},{"q":"„se … paratos esse arbitrati sunt“: Wie hängen die Teile zusammen?","o":["Ein PC zu sunt","Zwei gleichrangige Hauptsätze","AcI abhängig von arbitrati sunt","Abl. abs. mit paratos"],"a":2,"x":"Se ist der Subjektsakkusativ, paratos esse der Infinitivteil. Der ganze AcI hängt von arbitrati sunt („sie glaubten“) ab.","t":"AcI & NcI"},{"q":"Was ist „spe sublata“ in BG 1,5?","o":["Relativsatz auf Ebene 1","PPA mit Bezugswort im Nominativ","Gerundivum im Akkusativ","Abl. abs. mit PPP"],"a":3,"x":"Spe und sublata stehen im Ablativ. Die Konstruktion heißt hier sinngemäß „nachdem die Hoffnung genommen war“.","t":"Ablativus absolutus"},{"q":"Ein Relativsatz bezieht sich auf ein Nomen innerhalb eines Nebensatzes der Ebene 2. Welche Ebene hat der Relativsatz?","o":["3","2","1","0"],"a":0,"x":"Er hängt von einem Satzglied auf Ebene 2 ab. Deshalb eine Stufe tiefer: Ebene 3.","t":"Texterschließung"},{"q":"Was drückt „ut … paratiores … essent“ nach „comburunt“ in BG 1,5 aus?","o":["Einen Zeitpunkt","Den Zweck","Einen Gegensatz","Eine Frage"],"a":1,"x":"Die Helvetier verbrennen das Getreide absichtlich, damit sie eher bereit sind, Gefahren auf sich zu nehmen. Hier ist ut final.","t":"Nebensätze"}];
+function renderCEmergency(){
+  const box=$("emCandidates"), ids=["ccand1","ccand2","ccand3","ccand12"];
+  box.innerHTML=ids.map(id=>FAB[id]).filter(Boolean).map(f=>`<button class="fab" data-em-read="${f.id}">
+    <span class="cand${f.candidate==="Favorit"?" top":""}">${f.id==="ccand12"?"Text vom Foto":"Favorit"}</span>
+    <span class="ref">BG ${esc(f.ref)} · ${fwords(f)} Wörter</span><span class="de">${esc(f.de)}</span>
+  </button>`).join("");
+  box.querySelectorAll("[data-em-read]").forEach(b=>b.onclick=()=>openFable(b.dataset.emRead,"notfall"));
+  $("cs-notfall").querySelectorAll("[data-em-w]").forEach(b=>b.onclick=()=>openWiki(b.dataset.emW,"cae"));
+  $("emAllTexts").onclick=()=>caeSub("texte");
+  $("emVocab").onclick=()=>caeSub("vok");
+  $("emCheck").onclick=()=>startQuiz(CRESCUE_CHECK.map(normG),"gram",()=>caeSub("notfall"));
+}
 
 function chapterQuiz(id,back){PLAN={cid:id,k:"gram"};startQuiz(shuffle(GRAM.filter(g=>g.f===id)).map(normG),"gram",back)}
 $("caeCandidatesGo").onclick=()=>caeSub("texte");
@@ -2209,8 +2298,9 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="Enter"&&QZ.answered){e.preventDefault();qNext()}}
   if(e.key==="Escape")hideSheet();
 });
-tab(S.profile.exam&&S.profile.exam.what==="cae"?"cae":"vok");
-if(!S.profile.onboarded)setTimeout(onboard,400);
+const fromEmergency=new URLSearchParams(location.search).get("mode")==="notfall";
+if(fromEmergency)caeSub("notfall");else tab(S.profile.exam&&S.profile.exam.what==="cae"?"cae":"vok");
+if(!S.profile.onboarded&&!fromEmergency)setTimeout(onboard,400);
 </script>
 <script type="module">
 /* Papierstruktur mit Shaders (WebGPU, shaders.com, MIT). Wird einmal gezeichnet und dann angehalten,
