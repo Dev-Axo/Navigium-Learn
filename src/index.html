@@ -1047,7 +1047,7 @@ body.fx #bgfx{opacity:1}
     <header class="phead"><div><h1 class="ptitle">Caesar-Texte</h1><p class="plead" id="ctLead"></p></div><div class="row"><button class="pill primary" id="ctGo"></button></div></header>
     <section aria-labelledby="ctCandTitle">
       <div class="bookh"><h2 class="h2" id="ctCandTitle">Mögliche Klausurtexte</h2></div>
-      <p class="muted">11 Ausschnitte zum Üben. Die drei Favoriten stehen zuerst. Die Auswahl ist keine sichere Vorhersage.</p>
+      <p class="muted"><span id="ctCandN"></span> Ausschnitte zum Üben. Die drei Favoriten stehen zuerst. Die Auswahl ist keine sichere Vorhersage.</p>
       <div class="fablist" id="ctCandidates"></div>
     </section>
     <div id="ctList"></div>
@@ -1697,6 +1697,7 @@ function chapterQuiz(id,back){PLAN={cid:id,k:"gram"};startQuiz(shuffle(GRAM.filt
 $("caeCandidatesGo").onclick=()=>caeSub("texte");
 function renderCTexte(){
   const candidates=$("ctCandidates");
+  $("ctCandN").textContent=CAESAR_CANDIDATES.length;
   candidates.innerHTML=CAESAR_CANDIDATES.map(f=>`<button class="fab" data-read="${f.id}">
     <span class="cand${f.candidate==="Favorit"?" top":""}">${esc(f.candidate)}</span>
     <span class="ref">BG ${esc(f.ref)} · ${fwords(f)} Wörter</span><span class="de">${esc(f.de)}</span>
