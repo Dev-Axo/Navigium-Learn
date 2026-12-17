@@ -406,46 +406,117 @@ const GWISSEN=[
  ]},
 {
   "id": "transphrastisch",
-  "t": "Transphrastische Dekodierung",
-  "sub": "Texterschließung · Erst den Zusammenhang, dann den Satz",
+  "t": "Satzebenen bei langen Sätzen",
+  "sub": "Hauptsatz · 1., 2. und 3. Nebensatzebene · Einrückmethode",
   "quiz": "Texterschließung",
   "forms": true,
-  "kurz": "Transphrastisch heißt **satzübergreifend**. Bevor du ausführlich übersetzt, verfolgst du Personen, Signalwörter und Handlungen über mehrere Sätze hinweg. Daraus machst du einen vorläufigen Sinnentwurf. Beim genauen Übersetzen prüfst du, ob er stimmt.",
+  "kurz": "**Satzebenen zeigen die Abhängigkeit.** Der Hauptsatz steht auf Ebene 0. Hängt ein Nebensatz direkt davon ab, steht er auf Ebene 1. Hängt ein Nebensatz von einem anderen Nebensatz ab, rückst du eine Ebene tiefer.",
   "s": [
     {
-      "h": "Der 90-Sekunden-Scan",
+      "h": "So zeichnest du die Satzebenen",
       "steps": [
-        "**Wer handelt?** Kreise Namen und Handlungsträger ein. Verbinde Rückverweise wie _eius_ oder _is_ mit einem möglichen Bezugswort, auch im Satz davor. Prüfe, ob Form und Sinn passen.",
-        "**Wie hängen die Sätze zusammen?** Markiere Übergänge und ordne sie zu: _post_ oder _ubi_ zeigen hier Zeit, _nihilominus_ einen Gegensatz zur Erwartung. _Ut_ musst du aus dem Satzbau deuten.",
-        "**Was passiert wann?** Unterstreiche die tragenden Verben und achte auf Tempuswechsel. Ein historisches Präsens kann die Handlung einer vergangenen Geschichte weitererzählen.",
-        "**Was gehört zusammen?** Sammle zwei bis drei Wörter aus einem Sachfeld und schreibe einen Satz als Sinnentwurf. Prüfe ihn danach an den Prädikaten und Nebensätzen."
+        "**Finite Verben markieren:** Suche gebeugte Verbformen. Ein mehrteiliger Verbkomplex wie _arbitrati sunt_ zählt als eine Einheit. Ein Infinitiv oder Partizip allein eröffnet keine finite Nebensatzebene.",
+        "**Hauptsatz finden:** Suche den übergeordneten Satzkern und setze ihn auf Ebene 0. Ein Nebensatz kann davorstehen oder den Hauptsatz unterbrechen.",
+        "**Elternsatz bestimmen:** Hängt der Nebensatz direkt am Hauptsatz? Ebene 1. Hängt er an einem Nebensatz der Ebene 1? Ebene 2. So geht es weiter. Bei Relativsätzen hilft das Bezugswort: In welchem Satz steht es?",
+        "**In Textreihenfolge einrücken:** Beginnt ein eingeschobener Nebensatz, rückst du tiefer ein. Setzt sich danach der übergeordnete Satz fort, rückst du wieder zurück. Gleichrangige Nebensätze stehen auf derselben Ebene.",
+        "**Alles zuordnen:** Nummeriere die Satzteile und prüfe, dass jedes Wort genau einem Abschnitt zugeordnet ist. Markiere AcI, PC und Ablativus absolutus zusätzlich als Konstruktionen in ihrem Trägersatz."
       ],
-      "note": "Merksatz: Wer? Was? Wie hängt es zusammen? Erst dann Satz für Satz übersetzen."
+      "note": "Ebene = Abhängigkeit, nicht Reihenfolge. Ein zweiter Nebensatz ist nicht automatisch Ebene 2."
     },
     {
-      "h": "Caesar 1,5: Erst selbst versuchen",
+      "h": "Caesar 1,7: Bis zur 3. Nebensatzebene",
       "p": [
-        "_Post eius mortem nihilominus Helvetii id, quod constituerant, facere conantur … Ubi iam se ad eam rem paratos esse arbitrati sunt … incendunt … comburunt, ut … paratiores … essent._",
-        "**Deine Aufgabe:** Wer handelt? Was greifen _eius_ und _eam rem_ auf? Trenne den früheren Beschluss von der eigentlichen Handlung. Formuliere einen Sinnentwurf in einem deutschen Satz, ohne alles zu übersetzen."
+        "_Tamen, ut spatium intercedere posset dum milites quos imperaverat convenirent, legatis respondit diem se ad deliberandum sumpturum._",
+        "Unterstreiche zuerst die vier finiten Verben. Zeichne die Ebenen und markiere den AcI, bevor du die Lösung öffnest."
       ],
       "check": {
-        "label": "Musterlösung zur Texterschließung zeigen",
+        "label": "Satzebenen für Caesar 1,7 zeigen",
+        "tree": [
+          [
+            0,
+            "Tamen",
+            "Hauptsatz beginnt: „Dennoch …“"
+          ],
+          [
+            1,
+            "ut spatium intercedere posset",
+            "Finalsatz: Wozu antwortete Caesar so? Um Zeit zu gewinnen."
+          ],
+          [
+            2,
+            "dum milites",
+            "Temporalsatz innerhalb des Finalsatzes: Bis wann sollte Zeit verstreichen?"
+          ],
+          [
+            3,
+            "quos imperaverat",
+            "Relativsatz zu milites auf Ebene 2."
+          ],
+          [
+            2,
+            "convenirent",
+            "Der dum-Satz wird fortgesetzt: „bis die Soldaten zusammenkämen“."
+          ],
+          [
+            0,
+            "legatis respondit diem se ad deliberandum sumpturum",
+            "Hauptsatz fortgesetzt: respondit. Diem se ad deliberandum sumpturum (esse) ist davon abhängiger AcI, keine weitere finite Nebensatzebene."
+          ]
+        ],
         "lines": [
-          "**Akteure und Rückverweise:** Die Helvetier handeln. _Eius_ verweist auf Orgetorix, von dessen Tod zuvor die Rede war (BG 1,4). _Eam rem_ greift den Plan auf, das eigene Gebiet zu verlassen.",
-          "**Zeit und Zusammenhang:** _Constituerant_ (Plusquamperfekt) liegt vor _conantur_. _Nihilominus_ zeigt: Trotz des Todes machen sie weiter. _Ubi_ leitet den Zeitpunkt ein, an dem sie sich bereit glauben. _Incendunt_ und _comburunt_ treiben die Erzählung im historischen Präsens voran. _Ut … essent_ gibt hier den Zweck an.",
-          "**Sinnentwurf:** Trotz Orgetorix’ Tod halten die Helvetier am Auswanderungsplan fest und zerstören Besitz und Vorräte, um sich die Rückkehr zu erschweren und sich für den Aufbruch zu wappnen."
+          "**Kontrolle:** _respondit_ → _posset_ → _convenirent_ → _imperaverat_. Das ist die Abhängigkeitskette, nicht die Reihenfolge der Verben im Text."
         ]
       }
     },
     {
-      "h": "So schreibst du es in der Arbeit",
+      "h": "Dein Foto: Den langen Satz aus Caesar 1,5 gliedern",
       "p": [
-        "**Nicht nur markieren, sondern erklären:** „_Nihilominus_ verbindet den Tod des Orgetorix mit dem weiteren Handeln der Helvetier. Es zeigt, dass sein Tod sie nicht von ihrem Plan abbringt.“"
+        "_Ubi iam se ad eam rem paratos esse arbitrati sunt, oppida sua omnia, numero ad duodecim, vicos ad quadringentos, reliqua privata aedificia incendunt, frumentum omne, praeter quod secum portaturi erant, comburunt, ut domum reditionis spe sublata paratiores ad omnia pericula subeunda essent._",
+        "**Aufgabe:** Ordne den gesamten Satz zu. Welche drei Nebensätze stehen auf derselben Ebene? Wo gehören der AcI und der Abl. abs. hin?"
       ],
-      "list": [
-        "Eine Vermutung nicht als fertige Übersetzung behandeln. Prüfe sie am Wortlaut und korrigiere sie bei Bedarf.",
-        "Nicht jedes _ut_ mit „damit“ übersetzen. In _id … facere conantur, ut … exeant_ erläutert es den Inhalt des Vorhabens. In _comburunt, ut … essent_ nennt es den Zweck.",
-        "Nicht aus einem Präsens schließen, dass der Text in der Gegenwart spielt. Im erzählten Zusammenhang kann es historisches Präsens sein."
+      "check": {
+        "label": "Vollständige Einrückung für Caesar 1,5 zeigen",
+        "tree": [
+          [
+            1,
+            "Ubi iam se ad eam rem paratos esse arbitrati sunt",
+            "Temporalsatz. Se … paratos esse ist der AcI innerhalb dieses Nebensatzes."
+          ],
+          [
+            0,
+            "oppida sua omnia, numero ad duodecim, vicos ad quadringentos, reliqua privata aedificia incendunt",
+            "Erster Hauptsatz."
+          ],
+          [
+            0,
+            "frumentum omne",
+            "Objekt zu comburunt. Zweiter Hauptsatz beginnt."
+          ],
+          [
+            1,
+            "praeter quod secum portaturi erant",
+            "Einschub mit Relativsatz: Ausnahme vom Getreide, das sie verbrannten."
+          ],
+          [
+            0,
+            "comburunt",
+            "Zweiter Hauptsatz wird fortgesetzt."
+          ],
+          [
+            1,
+            "ut domum reditionis spe sublata paratiores ad omnia pericula subeunda essent",
+            "Finalsatz. Spe sublata ist der Abl. abs. innerhalb dieses Nebensatzes."
+          ]
+        ],
+        "lines": [
+          "**Kontrolle:** _ubi_, _praeter quod_ und _ut_ gehören jeweils direkt zum Hauptsatz bzw. zu einem Satzglied darin. Sie stehen deshalb alle auf Ebene 1, auch wenn sie nacheinander erscheinen."
+        ]
+      }
+    },
+    {
+      "h": "Unterschied zur transphrastischen Dekodierung",
+      "p": [
+        "**Satzebenen** zeigen, welche Teilsätze innerhalb eines langen Satzes wovon abhängen. **Transphrastisch** heißt dagegen satzübergreifend: Du verfolgst zum Beispiel, auf wen sich _eius_ aus einem früheren Satz bezieht. Beide Methoden helfen beim Dekodieren, beantworten aber verschiedene Fragen."
       ]
     }
   ]

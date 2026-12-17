@@ -1938,7 +1938,7 @@ function openWiki(id,from){const p=GWISSEN.find(x=>x.id===id);if(!p)return;WCUR=
   p.s.forEach((x,i)=>{h+=`<section class="wsec" id="${slug(x.h,i)}"><h3>${esc(x.h)}</h3>`;
     if(x.p)h+=x.p.map(t=>`<p>${fmtTxt(t)}</p>`).join("");
     if(x.table)h+=`<div class="tscroll"><table class="gt" style="min-width:${Math.max(440,x.table.head.length*180)}px"><thead><tr>${x.table.head.map(c=>`<th>${fmtTxt(c)}</th>`).join("")}</tr></thead><tbody>${x.table.rows.map(r=>`<tr>${r.map(c=>`<td>${fmtTxt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    if(x.check)h+=`<details class="panel"><summary>${esc(x.check.label)}</summary>${x.check.lines.map(t=>`<p>${fmtTxt(t)}</p>`).join("")}</details>`;
+    if(x.check)h+=`<details class="panel"><summary>${esc(x.check.label)}</summary>${x.check.tree?`<ol aria-label="Eingerückte Satzebenen" style="list-style:none;padding:0">${x.check.tree.map(([d,lat,note])=>`<li style="margin-inline-start:${d}rem;border-inline-start:2px solid var(--line-2);padding:6px 0 6px 8px"><b>${d?d+". Nebensatzebene":"Hauptsatz · Ebene 0"}</b><br><i lang="la">${esc(lat)}</i><br><small class="muted">${esc(note)}</small></li>`).join("")}</ol>`:""}${x.check.lines.map(t=>`<p>${fmtTxt(t)}</p>`).join("")}</details>`;
     if(x.note)h+=`<p class="tnote">${fmtTxt(x.note)}</p>`;
     if(x.tips)h+=`<ul class="tipbox">${x.tips.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ul>`;
     if(x.steps)h+=`<ol class="steps">${x.steps.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ol>`;
