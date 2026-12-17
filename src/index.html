@@ -1582,7 +1582,7 @@ const CBASICS=[
   {k:"leben",t:"Caesar und der Gallische Krieg",d:"Wer Caesar war, warum er den Krieg führte und was die Commentarii sind",w:"caesar-leben"},
   {k:"tipps",t:"So übersetzt du Caesar",d:"Methode für lange Sätze, Signalwörter und feste Wendungen",w:"caesar-tipps"},
   {k:"check",t:"Wissens-Check",d:"20 Fragen zu Caesar und dem Gallischen Krieg. Geschafft ab 14 richtigen"}];
-const CTOOLS=["ablabs","pc","aci","oo","gerund","caesar-stil"];
+const CTOOLS=["transphrastisch","ablabs","pc","aci","oo","gerund","caesar-stil"];
 const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 if(CAESAR_FACTS.length&&!GWISSEN.some(p=>p.id==="caesar-leben"))GWISSEN.push({id:"caesar-leben",t:"Caesar und der Gallische Krieg",sub:"Leben · Laufbahn · Commentarii",quiz:"Caesar",
   kurz:"Was du über Caesar wissen musst, bevor du seine Texte liest: wer er war, warum er in Gallien Krieg führte und warum er selbst darüber schrieb.",
@@ -1840,6 +1840,7 @@ function lmQuit(){const u=LM&&LM.u;LM=null;if(u)lmBack(u);else caeSub("vok")}
 $("lmQuit").onclick=lmQuit;
 
 const CGRAM=[
+  ["Texterschließung","Erst den Zusammenhang erkennen, dann übersetzen",["transphrastisch"]],
   ["Beim Übersetzen","Satzbau, der bei Caesar ständig vorkommt",["caesar-tipps","ablabs","pc","part","aci","oo","gerund"]],
   ["Nebensätze, Konjunktiv, Kasus","Für die langen Perioden",["neben","konjuse","konjform","kasus"]],
   ["Interpretation","Was Caesar mit seinem Text erreichen will",["caesar-leben","caesar-stil","stil"]],
@@ -1937,6 +1938,7 @@ function openWiki(id,from){const p=GWISSEN.find(x=>x.id===id);if(!p)return;WCUR=
   p.s.forEach((x,i)=>{h+=`<section class="wsec" id="${slug(x.h,i)}"><h3>${esc(x.h)}</h3>`;
     if(x.p)h+=x.p.map(t=>`<p>${fmtTxt(t)}</p>`).join("");
     if(x.table)h+=`<div class="tscroll"><table class="gt" style="min-width:${Math.max(440,x.table.head.length*180)}px"><thead><tr>${x.table.head.map(c=>`<th>${fmtTxt(c)}</th>`).join("")}</tr></thead><tbody>${x.table.rows.map(r=>`<tr>${r.map(c=>`<td>${fmtTxt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if(x.check)h+=`<details class="panel"><summary>${esc(x.check.label)}</summary>${x.check.lines.map(t=>`<p>${fmtTxt(t)}</p>`).join("")}</details>`;
     if(x.note)h+=`<p class="tnote">${fmtTxt(x.note)}</p>`;
     if(x.tips)h+=`<ul class="tipbox">${x.tips.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ul>`;
     if(x.steps)h+=`<ol class="steps">${x.steps.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ol>`;

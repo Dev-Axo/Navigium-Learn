@@ -403,5 +403,51 @@ const GWISSEN=[
    "Nur den Namen nennen, ohne Zitat und Wirkung.",
    "Jede Wiederholung „Anapher“ nennen – die Anapher steht am Anfang von Satzgliedern.",
    "Hyperbaton und Chiasmus verwechseln: Beim Hyperbaton wird ein Paar getrennt, beim Chiasmus werden zwei Paare gekreuzt."]}
- ]}
+ ]},
+{
+  "id": "transphrastisch",
+  "t": "Transphrastische Dekodierung",
+  "sub": "Texterschließung · Erst den Zusammenhang, dann den Satz",
+  "quiz": "Texterschließung",
+  "forms": true,
+  "kurz": "Transphrastisch heißt **satzübergreifend**. Bevor du ausführlich übersetzt, verfolgst du Personen, Signalwörter und Handlungen über mehrere Sätze hinweg. Daraus machst du einen vorläufigen Sinnentwurf. Beim genauen Übersetzen prüfst du, ob er stimmt.",
+  "s": [
+    {
+      "h": "Der 90-Sekunden-Scan",
+      "steps": [
+        "**Wer handelt?** Kreise Namen und Handlungsträger ein. Verbinde Rückverweise wie _eius_ oder _is_ mit einem möglichen Bezugswort, auch im Satz davor. Prüfe, ob Form und Sinn passen.",
+        "**Wie hängen die Sätze zusammen?** Markiere Übergänge und ordne sie zu: _post_ oder _ubi_ zeigen hier Zeit, _nihilominus_ einen Gegensatz zur Erwartung. _Ut_ musst du aus dem Satzbau deuten.",
+        "**Was passiert wann?** Unterstreiche die tragenden Verben und achte auf Tempuswechsel. Ein historisches Präsens kann die Handlung einer vergangenen Geschichte weitererzählen.",
+        "**Was gehört zusammen?** Sammle zwei bis drei Wörter aus einem Sachfeld und schreibe einen Satz als Sinnentwurf. Prüfe ihn danach an den Prädikaten und Nebensätzen."
+      ],
+      "note": "Merksatz: Wer? Was? Wie hängt es zusammen? Erst dann Satz für Satz übersetzen."
+    },
+    {
+      "h": "Caesar 1,5: Erst selbst versuchen",
+      "p": [
+        "_Post eius mortem nihilominus Helvetii id, quod constituerant, facere conantur … Ubi iam se ad eam rem paratos esse arbitrati sunt … incendunt … comburunt, ut … paratiores … essent._",
+        "**Deine Aufgabe:** Wer handelt? Was greifen _eius_ und _eam rem_ auf? Trenne den früheren Beschluss von der eigentlichen Handlung. Formuliere einen Sinnentwurf in einem deutschen Satz, ohne alles zu übersetzen."
+      ],
+      "check": {
+        "label": "Musterlösung zur Texterschließung zeigen",
+        "lines": [
+          "**Akteure und Rückverweise:** Die Helvetier handeln. _Eius_ verweist auf Orgetorix, von dessen Tod zuvor die Rede war (BG 1,4). _Eam rem_ greift den Plan auf, das eigene Gebiet zu verlassen.",
+          "**Zeit und Zusammenhang:** _Constituerant_ (Plusquamperfekt) liegt vor _conantur_. _Nihilominus_ zeigt: Trotz des Todes machen sie weiter. _Ubi_ leitet den Zeitpunkt ein, an dem sie sich bereit glauben. _Incendunt_ und _comburunt_ treiben die Erzählung im historischen Präsens voran. _Ut … essent_ gibt hier den Zweck an.",
+          "**Sinnentwurf:** Trotz Orgetorix’ Tod halten die Helvetier am Auswanderungsplan fest und zerstören Besitz und Vorräte, um sich die Rückkehr zu erschweren und sich für den Aufbruch zu wappnen."
+        ]
+      }
+    },
+    {
+      "h": "So schreibst du es in der Arbeit",
+      "p": [
+        "**Nicht nur markieren, sondern erklären:** „_Nihilominus_ verbindet den Tod des Orgetorix mit dem weiteren Handeln der Helvetier. Es zeigt, dass sein Tod sie nicht von ihrem Plan abbringt.“"
+      ],
+      "list": [
+        "Eine Vermutung nicht als fertige Übersetzung behandeln. Prüfe sie am Wortlaut und korrigiere sie bei Bedarf.",
+        "Nicht jedes _ut_ mit „damit“ übersetzen. In _id … facere conantur, ut … exeant_ erläutert es den Inhalt des Vorhabens. In _comburunt, ut … essent_ nennt es den Zweck.",
+        "Nicht aus einem Präsens schließen, dass der Text in der Gegenwart spielt. Im erzählten Zusammenhang kann es historisches Präsens sein."
+      ]
+    }
+  ]
+}
 ];

@@ -1644,7 +1644,7 @@ const WISSEN=[
 ["Worauf antwortet Phaedrus im Prolog Kritikern, die sich über sprechende Bäume und Tiere wundern?",["Es seien wahre Geschichten.","Es sind erfundene Fabeln zum Scherzen (fictis iocari fabulis).","Die Götter hätten es so gewollt.","Es sei ein Übersetzungsfehler."],1,"Die Fiktion ist Absicht – sie macht die Lehre übertragbar."]
 ];
 
-const GTOPICS=["Formen","Partizipien","Ablativus absolutus","AcI & NcI","Konjunktiv","Nebensätze","Kasusfunktionen","Stilmittel"];
+const GTOPICS=["Formen","Partizipien","Ablativus absolutus","AcI & NcI","Konjunktiv","Nebensätze","Kasusfunktionen","Stilmittel","Texterschließung"];
 const GRAM=[
 // f1 Lupus et agnus
 {f:"f1",v:0,h:"venerant",t:"Formen",q:"Bestimme die Form von „venerant“.",o:["3. Pl. Perfekt Aktiv","3. Pl. Plusquamperfekt Aktiv","3. Pl. Imperfekt Aktiv","3. Pl. Futur II Aktiv"],a:1,x:"Perfektstamm ven- + Endung -erant = Plusquamperfekt: „sie waren gekommen“."},
@@ -1861,10 +1861,12 @@ const GRAM=[
 {"t":"Ablativus absolutus","q":"„Cicerone consule“ – was liegt vor?","o":["Nominaler Abl. abs.: „als Cicero Konsul war“","Ablativus instrumenti: „mit Cicero als Konsul“","Dativ: „für den Konsul Cicero“","Participium coniunctum"],"a":0,"x":"Zwei Nomen im Ablativ ohne Partizip: nominaler Abl. abs. Man ergänzt im Deutschen „war“: „unter dem Konsulat Ciceros“."},
 {"t":"Ablativus absolutus","q":"„Caesar hostibus victis in castra rediit.“ – welche Übersetzung ist am besten?","o":["Nachdem Caesar die Feinde besiegt hatte, kehrte er ins Lager zurück.","Caesar kehrte mit den besiegten Feinden ins Lager zurück.","Caesar wurde von den Feinden besiegt und kehrte zurück.","Während die Feinde besiegt werden, kehrt Caesar zurück."],"a":0,"x":"Das logische Subjekt des Abl. abs. ist hier Caesar. Deshalb klingt die aktive Übersetzung am natürlichsten: „Nachdem Caesar die Feinde besiegt hatte …“"},
 {"t":"Ablativus absolutus","q":"Abl. abs. oder PC? „Canis carnem ferens flumen transit.“","o":["PC – ferens gehört zum Subjekt canis, steht im Nominativ","Abl. abs. – ferens steht im Ablativ","Abl. abs. – carnem ist das Bezugswort","Keins von beiden"],"a":0,"x":"Ein Abl. abs. steht immer im Ablativ und sein Bezugswort hat keine Aufgabe im Hauptsatz. _ferens_ ist Nominativ und hängt am Subjekt _canis_ → Participium coniunctum."},
-{"t":"Ablativus absolutus","q":"„me invito“ – wie übersetzt du?","o":["gegen meinen Willen","mit mir als Einladendem","nachdem ich eingeladen worden war","ich lade ein"],"a":0,"x":"Nominaler Abl. abs. mit dem Adjektiv _invitus_: „während ich unwillig bin“ = „gegen meinen Willen“."}
-
+{"t":"Ablativus absolutus","q":"„me invito“ – wie übersetzt du?","o":["gegen meinen Willen","mit mir als Einladendem","nachdem ich eingeladen worden war","ich lade ein"],"a":0,"x":"Nominaler Abl. abs. mit dem Adjektiv _invitus_: „während ich unwillig bin“ = „gegen meinen Willen“."},
+{"t":"Texterschließung","w":"transphrastisch","q":"Worauf verweist „eius“ in „Post eius mortem“ (Caesar 1,5)?","o":["Auf Orgetorix im vorherigen Kapitel","Auf das Getreide","Auf die Helvetier als Gruppe","Auf Caesar"],"a":0,"x":"Der Bezug steht davor: Orgetorix stirbt am Ende von BG 1,4. Eius ist Genitiv Singular; die Helvetier sind Plural."},
+{"t":"Texterschließung","w":"transphrastisch","q":"Welche Beziehung zeigt „nihilominus“ in BG 1,5?","o":["Eine Ursache: deshalb","Einen Gegensatz zur Erwartung: trotzdem","Eine Reihenfolge: danach","Einen Zweck: damit"],"a":1,"x":"Trotz Orgetorix’ Tod halten die Helvetier an ihrem Vorhaben fest."},
+{"t":"Texterschließung","w":"transphrastisch","q":"Was geschah zuerst? „Helvetii id, quod constituerant, facere conantur.“","o":["Der Versuch, den Plan auszuführen","Beides geschah gleichzeitig","Die Helvetier beschlossen den Plan","Das Tempus lässt keinen Vergleich zu"],"a":2,"x":"Constituerant ist Plusquamperfekt. Der Beschluss liegt vor dem in conantur erzählten Versuch."},
+{"t":"Texterschließung","w":"transphrastisch","q":"„Ubi iam se ad eam rem paratos esse arbitrati sunt …“ Worauf bezieht sich „eam rem“?","o":["Auf Orgetorix’ Tod","Auf einen Angriff Caesars","Auf die Menge der Vorräte","Auf die geplante Auswanderung"],"a":3,"x":"Eam rem greift das vorher genannte Vorhaben auf, das eigene Gebiet zu verlassen. Genau das ist ein Rückverweis über die Satzgrenze hinweg."}
 ];
-
 
 /**
  * Partizipien in den Klausur-Kandidaten, von Hand geprüft.
@@ -2342,7 +2344,53 @@ const GWISSEN=[
    "Nur den Namen nennen, ohne Zitat und Wirkung.",
    "Jede Wiederholung „Anapher“ nennen – die Anapher steht am Anfang von Satzgliedern.",
    "Hyperbaton und Chiasmus verwechseln: Beim Hyperbaton wird ein Paar getrennt, beim Chiasmus werden zwei Paare gekreuzt."]}
- ]}
+ ]},
+{
+  "id": "transphrastisch",
+  "t": "Transphrastische Dekodierung",
+  "sub": "Texterschließung · Erst den Zusammenhang, dann den Satz",
+  "quiz": "Texterschließung",
+  "forms": true,
+  "kurz": "Transphrastisch heißt **satzübergreifend**. Bevor du ausführlich übersetzt, verfolgst du Personen, Signalwörter und Handlungen über mehrere Sätze hinweg. Daraus machst du einen vorläufigen Sinnentwurf. Beim genauen Übersetzen prüfst du, ob er stimmt.",
+  "s": [
+    {
+      "h": "Der 90-Sekunden-Scan",
+      "steps": [
+        "**Wer handelt?** Kreise Namen und Handlungsträger ein. Verbinde Rückverweise wie _eius_ oder _is_ mit einem möglichen Bezugswort, auch im Satz davor. Prüfe, ob Form und Sinn passen.",
+        "**Wie hängen die Sätze zusammen?** Markiere Übergänge und ordne sie zu: _post_ oder _ubi_ zeigen hier Zeit, _nihilominus_ einen Gegensatz zur Erwartung. _Ut_ musst du aus dem Satzbau deuten.",
+        "**Was passiert wann?** Unterstreiche die tragenden Verben und achte auf Tempuswechsel. Ein historisches Präsens kann die Handlung einer vergangenen Geschichte weitererzählen.",
+        "**Was gehört zusammen?** Sammle zwei bis drei Wörter aus einem Sachfeld und schreibe einen Satz als Sinnentwurf. Prüfe ihn danach an den Prädikaten und Nebensätzen."
+      ],
+      "note": "Merksatz: Wer? Was? Wie hängt es zusammen? Erst dann Satz für Satz übersetzen."
+    },
+    {
+      "h": "Caesar 1,5: Erst selbst versuchen",
+      "p": [
+        "_Post eius mortem nihilominus Helvetii id, quod constituerant, facere conantur … Ubi iam se ad eam rem paratos esse arbitrati sunt … incendunt … comburunt, ut … paratiores … essent._",
+        "**Deine Aufgabe:** Wer handelt? Was greifen _eius_ und _eam rem_ auf? Trenne den früheren Beschluss von der eigentlichen Handlung. Formuliere einen Sinnentwurf in einem deutschen Satz, ohne alles zu übersetzen."
+      ],
+      "check": {
+        "label": "Musterlösung zur Texterschließung zeigen",
+        "lines": [
+          "**Akteure und Rückverweise:** Die Helvetier handeln. _Eius_ verweist auf Orgetorix, von dessen Tod zuvor die Rede war (BG 1,4). _Eam rem_ greift den Plan auf, das eigene Gebiet zu verlassen.",
+          "**Zeit und Zusammenhang:** _Constituerant_ (Plusquamperfekt) liegt vor _conantur_. _Nihilominus_ zeigt: Trotz des Todes machen sie weiter. _Ubi_ leitet den Zeitpunkt ein, an dem sie sich bereit glauben. _Incendunt_ und _comburunt_ treiben die Erzählung im historischen Präsens voran. _Ut … essent_ gibt hier den Zweck an.",
+          "**Sinnentwurf:** Trotz Orgetorix’ Tod halten die Helvetier am Auswanderungsplan fest und zerstören Besitz und Vorräte, um sich die Rückkehr zu erschweren und sich für den Aufbruch zu wappnen."
+        ]
+      }
+    },
+    {
+      "h": "So schreibst du es in der Arbeit",
+      "p": [
+        "**Nicht nur markieren, sondern erklären:** „_Nihilominus_ verbindet den Tod des Orgetorix mit dem weiteren Handeln der Helvetier. Es zeigt, dass sein Tod sie nicht von ihrem Plan abbringt.“"
+      ],
+      "list": [
+        "Eine Vermutung nicht als fertige Übersetzung behandeln. Prüfe sie am Wortlaut und korrigiere sie bei Bedarf.",
+        "Nicht jedes _ut_ mit „damit“ übersetzen. In _id … facere conantur, ut … exeant_ erläutert es den Inhalt des Vorhabens. In _comburunt, ut … essent_ nennt es den Zweck.",
+        "Nicht aus einem Präsens schließen, dass der Text in der Gegenwart spielt. Im erzählten Zusammenhang kann es historisches Präsens sein."
+      ]
+    }
+  ]
+}
 ];
 
 /* Schulgrammatik: ausgeschriebene Paradigmen, ohne Vokallängenmarkierung.
@@ -6599,7 +6647,7 @@ const CBASICS=[
   {k:"leben",t:"Caesar und der Gallische Krieg",d:"Wer Caesar war, warum er den Krieg führte und was die Commentarii sind",w:"caesar-leben"},
   {k:"tipps",t:"So übersetzt du Caesar",d:"Methode für lange Sätze, Signalwörter und feste Wendungen",w:"caesar-tipps"},
   {k:"check",t:"Wissens-Check",d:"20 Fragen zu Caesar und dem Gallischen Krieg. Geschafft ab 14 richtigen"}];
-const CTOOLS=["ablabs","pc","aci","oo","gerund","caesar-stil"];
+const CTOOLS=["transphrastisch","ablabs","pc","aci","oo","gerund","caesar-stil"];
 const CHECK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 if(CAESAR_FACTS.length&&!GWISSEN.some(p=>p.id==="caesar-leben"))GWISSEN.push({id:"caesar-leben",t:"Caesar und der Gallische Krieg",sub:"Leben · Laufbahn · Commentarii",quiz:"Caesar",
   kurz:"Was du über Caesar wissen musst, bevor du seine Texte liest: wer er war, warum er in Gallien Krieg führte und warum er selbst darüber schrieb.",
@@ -6857,6 +6905,7 @@ function lmQuit(){const u=LM&&LM.u;LM=null;if(u)lmBack(u);else caeSub("vok")}
 $("lmQuit").onclick=lmQuit;
 
 const CGRAM=[
+  ["Texterschließung","Erst den Zusammenhang erkennen, dann übersetzen",["transphrastisch"]],
   ["Beim Übersetzen","Satzbau, der bei Caesar ständig vorkommt",["caesar-tipps","ablabs","pc","part","aci","oo","gerund"]],
   ["Nebensätze, Konjunktiv, Kasus","Für die langen Perioden",["neben","konjuse","konjform","kasus"]],
   ["Interpretation","Was Caesar mit seinem Text erreichen will",["caesar-leben","caesar-stil","stil"]],
@@ -6954,6 +7003,7 @@ function openWiki(id,from){const p=GWISSEN.find(x=>x.id===id);if(!p)return;WCUR=
   p.s.forEach((x,i)=>{h+=`<section class="wsec" id="${slug(x.h,i)}"><h3>${esc(x.h)}</h3>`;
     if(x.p)h+=x.p.map(t=>`<p>${fmtTxt(t)}</p>`).join("");
     if(x.table)h+=`<div class="tscroll"><table class="gt" style="min-width:${Math.max(440,x.table.head.length*180)}px"><thead><tr>${x.table.head.map(c=>`<th>${fmtTxt(c)}</th>`).join("")}</tr></thead><tbody>${x.table.rows.map(r=>`<tr>${r.map(c=>`<td>${fmtTxt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    if(x.check)h+=`<details class="panel"><summary>${esc(x.check.label)}</summary>${x.check.lines.map(t=>`<p>${fmtTxt(t)}</p>`).join("")}</details>`;
     if(x.note)h+=`<p class="tnote">${fmtTxt(x.note)}</p>`;
     if(x.tips)h+=`<ul class="tipbox">${x.tips.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ul>`;
     if(x.steps)h+=`<ol class="steps">${x.steps.map(t=>`<li>${fmtTxt(t)}</li>`).join("")}</ol>`;
